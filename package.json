@@ -1,0 +1,17 @@
+{
+  "name": "rdcdata",
+  "private": true,
+  "description": "rdcdata.org — portal de dados abertos sobre a RD Congo",
+  "type": "module",
+  "scripts": {
+    "etl": "uv run --project etl rdcdata-etl",
+    "etl:dry": "uv run --project etl rdcdata-etl --dry-run",
+    "db:migrate": "for db in rdcdata-population rdcdata-health rdcdata-economy; do wrangler d1 migrations apply $db --local || exit 1; done",
+    "dev": "wrangler dev --local",
+    "types": "wrangler types",
+    "deploy": "echo 'Bloqueado: nada em produção sem aprovação. Veja README.' && exit 1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.161.0"
+  }
+}

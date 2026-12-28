@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+worker-configuration.d.ts
+
+# ETL
+etl/.venv/
+__pycache__/
+*.pyc
+data/cache/
+data/out/

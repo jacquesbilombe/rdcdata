@@ -1,0 +1,37 @@
+// Configuração do Worker da API pública e dos bindings D1/R2.
+//
+// SOMENTE LOCAL por enquanto: os database_id abaixo são marcadores, não bancos reais.
+// Nenhum `wrangler deploy`, `d1 create` ou comando `--remote` sem aprovação explícita.
+// Quando formos para produção, `wrangler d1 create rdcdata-<tema>` gera os IDs reais.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rdcdata-api",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB_POPULATION",
+      "database_name": "rdcdata-population",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    },
+    {
+      "binding": "DB_HEALTH",
+      "database_name": "rdcdata-health",
+      "database_id": "00000000-0000-4000-8000-000000000002",
+      "migrations_dir": "migrations"
+    },
+    {
+      "binding": "DB_ECONOMY",
+      "database_name": "rdcdata-economy",
+      "database_id": "00000000-0000-4000-8000-000000000003",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "rdcdata-files"
+    }
+  ]
+}
