@@ -75,6 +75,14 @@ Layout no R2: `raw/{fonte}/{dataset}/{data-do-download}/{arquivo}` e `processed/
 4. COD-PS 2020, Equateur: população feminina = masculina (1 224 568), um provável artefato
    de estimativa. As colunas `*_adulte`/`*_agee` ficaram de fora porque a fonte não define as faixas etárias.
 
+## Licenças
+- **Código:** [Apache-2.0](LICENSE).
+- **Documentação:** CC BY 4.0.
+- **Dados:** cada dataset mantém a licença da fonte, registrada em `datasets.license_id`
+  (ex.: CC BY 4.0 no Banco Mundial, CC BY-IGO 3.0 no HDX). Os dados **não** são versionados
+  neste repositório (`data/` está no `.gitignore`). Fontes com redistribuição restrita
+  (ACLED, ou a parte CC BY-NC do SlaveVoyages) nunca entram no git.
+
 ## Próximos passos sugeridos
 - Indicador "canônico" (uma página por indicador) que agrupe séries de várias fontes.
 - Eixo de períodos históricos e flag `is_historical` (já no esquema) para a parte de história.
