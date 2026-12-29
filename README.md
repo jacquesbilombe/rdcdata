@@ -52,21 +52,22 @@ de l'économie informelle à la diaspora.
 
 ## Où en est le projet
 
-> **Phase de fondation.** Le site n'est pas encore en ligne ; tout fonctionne aujourd'hui en environnement de
+> **Fondation terminée.** Le site n'est pas encore en ligne ; tout fonctionne aujourd'hui en environnement de
 > développement.
 
 Déjà en place :
 
 - le **catalogue** : taxonomie complète, sources, licences, classifications, périodes historiques ;
 - le **référentiel territorial** : pays, 26 provinces, 165 villes et territoires, 519 zones de santé et
-  9 566 aires de santé, avec les correspondances entre anciens et nouveaux codes ;
+  9 566 aires de santé, avec leurs codes COD-AB et ceux du ministère de la Santé ;
 - un **pipeline de données** qui télécharge, contrôle, versionne et publie ;
 - une **API publique v1** et ses tests ;
 - les premiers jeux de données : population par province, sexe et âge ; indicateurs nationaux de démographie,
   de santé, de pauvreté et d'économie.
 
 Prochaine étape : une première version publique avec une trentaine d'indicateurs par province, l'axe historique et
-les premières fiches de connaissances. Détail dans la [feuille de route](docs/03-feuille-de-route.md).
+les premières fiches de connaissances. Le chemin est découpé en étapes, chacune avec ses conditions de sortie,
+dans la [feuille de route](docs/03-feuille-de-route.md).
 
 ## Comment c'est construit
 

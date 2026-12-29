@@ -16,6 +16,9 @@
 9. **Élections** : résultats seulement nationaux et provinciaux (proposé, rapport 11 rec. 7) ou aussi par circonscription ? (11, revue M14)
 10. **Financement et relève** : coût Workers Paid, temps de relecture humaine (7 à 18 jours-personne par annuaire), personnes de relève (revue §6).
 
+27. **Classe de licence des indicateurs agrégés DHS** : l'API impose la citation, sans clause contre la redistribution des agrégats (03 §2.2) ; le rapport 06 classe DHS en `contractual` tant que les conditions complètes n'ont pas été lues (06 R2, Q5). Vingt des trente indicateurs du MVP en dépendent (feuille de route, E1).
+28. **Périmètre du MVP et calendrier** : avec ses portes, le plan place le MVP technique fin avril 2027 ; tenir le T1 2027 demande de réduire le périmètre (feuille de route, §2).
+
 ## Démarches externes
 
 11. Convention de réutilisation avec l'**INS** (licence, fichiers Excel des annuaires, catalogue NADA) (06, 08, 10).

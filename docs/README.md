@@ -10,7 +10,7 @@
 | [`../catalog/README.md`](../catalog/README.md) | fichiers du catalogue et règles |
 | [`../catalog/themes.yml`](../catalog/themes.yml) | taxonomie v0.2.0 : 25 domaines, 164 thèmes, 550 sous-thèmes |
 | [`adr/`](adr/) | décisions d'architecture (ADR) |
-| [`03-feuille-de-route.md`](03-feuille-de-route.md) | phases et jalons |
+| [`03-feuille-de-route.md`](03-feuille-de-route.md) | plan par étapes (E0 à E10) : entrées, livrables, portes de sortie, calendrier |
 | [`04-questions-ouvertes.md`](04-questions-ouvertes.md) | décisions humaines en attente |
 | [`05-revues/`](05-revues/) | revues indépendantes : plan, puis code et documentation de la fondation |
 
