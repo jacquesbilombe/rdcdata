@@ -3,8 +3,7 @@ message: "Si vous utilisez rdcdata.org, merci de citer le logiciel et, pour les 
 title: "rdcdata.org — portail de données ouvertes sur la République démocratique du Congo"
 type: software
 authors:
-  - given-names: Jacques
-    family-names: Bilombe
+  - name: "RDCongoData"
 repository-code: "https://github.com/jacquesbilombe/rdcdata"
 license: Apache-2.0
 version: "0.2.0"
