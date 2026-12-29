@@ -5,7 +5,12 @@ organisations:
     nom: Institut national de la statistique (RDC)
     sigle: INS
     type: ins
-    url: https://ins.cd
+    url: https://ins.gouv.cd
+  - id: insp
+    nom: Institut national de santé publique (RDC)
+    sigle: INSP
+    type: ministere
+    url: https://insp.cd
   - id: ocha
     nom: Bureau de la coordination des affaires humanitaires des Nations unies
     sigle: OCHA

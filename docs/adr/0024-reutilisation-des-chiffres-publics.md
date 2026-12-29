@@ -1,6 +1,6 @@
 # ADR 0024 — Réutilisation des chiffres publics congolais sans entité juridique
 
-- Statut : accepté (2026-12-29)
+- Statut : accepté (2026-12-29) ; point 2 amendé pour l'INSP par l'ADR 0026
 - Décideurs : porteur du projet (demande de vérification de l'INS et des ministères) ; rédigé avec l'appui
   d'agents de recherche
 - Amende : ADR 0023, point 11 (règle de prudence)

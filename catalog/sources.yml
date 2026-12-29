@@ -41,3 +41,18 @@ sources:
     licence: CC-BY-4.0
     type: compilation
     nature: estimation_internationale
+  - id: insp.sitrep-ebola
+    producteur: insp
+    titre: Rapports de situation de la 17e épidémie de maladie à virus Ebola (SitRep)
+    citation: "Institut national de santé publique (INSP), Rapport de situation de la 17e épidémie de la maladie à virus Ebola, RDC (SitRep quotidien)."
+    attribution: "INSP (RDC), SitRep MVE-17, https://insp.cd/sitrep/"
+    url: https://insp.cd/sitrep/
+    licence: LicenseRef-INSP-RDC-non-specifiee
+    type: surveillance
+    nature: administratif
+    statut: prevu
+    avertissements: >-
+      PDF natif quotidien : cas et décès confirmés par province et par zone de santé (SitRep n° 227 du 27/12/2026
+      lu). Chaque valeur publiée renvoie au rapport d'origine (numéro, date, lien). Petits effectifs par zone de
+      santé masqués (ADR 0023, point 6). Collecte : une requête par jour, nouveaux PDF seulement, cache local
+      (rapport 13). Les noms des responsables cités dans les rapports ne sont pas repris.

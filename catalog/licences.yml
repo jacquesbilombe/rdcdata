@@ -108,6 +108,18 @@ licences:
     redistribution: link_only
     usage_commercial: false
     note: Portail ins.gouv.cd, « Tous droits réservés », sans conditions d'utilisation publiées. Chiffres repris comme faits avec citation, sans copie des documents ni téléchargement en masse (ADR 0024 ; rapport 13).
+  - id: LicenseRef-INSP-RDC-non-specifiee
+    nom: Publication de l'INSP sans licence déclarée
+    url: https://insp.cd
+    classe: unknown
+    redistribution: aggregate_only
+    usage_commercial: false
+    attribution: "Source : Institut national de santé publique (INSP), RDC — https://insp.cd"
+    note: >-
+      « Tous droits réservés » sans conditions d'utilisation publiées ; robots.txt autorise la collecte générique
+      (ai-train=no). Les séries que rdcdata construit à partir des rapports de l'INSP sont téléchargeables, avec le
+      crédit et le lien vers le rapport d'origine sur chaque ligne et chaque fichier ; les PDF eux-mêmes ne sont
+      jamais redistribués. Ni licence ouverte ni statistique officielle (ADR 0026 ; rapport 13).
   - id: LicenseRef-Non-specifiee
     nom: Licence non indiquée par la source
     classe: unknown
