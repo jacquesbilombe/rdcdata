@@ -28,6 +28,7 @@
 10. [Extraction documentaire et IA](01-etat-des-lieux/10-extraction-documentaire-ia.md)
 11. [Conflits, pouvoirs, épidémies](01-etat-des-lieux/11-conflits-pouvoirs-epidemies.md)
 12. [Culture, arts, religions, peuples, sciences](01-etat-des-lieux/12-culture-arts-religions.md)
+13. [Sources publiques congolaises : accès et réutilisation sans entité](01-etat-des-lieux/13-sources-publiques-congolaises.md)
 
 Conventions des rapports : **[confirmé]** (documentation officielle lue), **[extrait]**, **[source secondaire]**,
 **[non vérifié]**. Un rapport est une photographie datée ; les décisions vivent dans les ADR.

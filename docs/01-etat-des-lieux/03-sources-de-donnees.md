@@ -1,6 +1,10 @@
 # 03 — Inventaire des sources de données sur la RDC
 
 > Mission 03 de l'état des lieux de rdcdata.org. Vérification faite le 2026-12-28.
+> **Mise à jour 2026-12-29 (rapport 13)** : l'INS publie ses indicateurs sur `ins.gouv.cd` (export CSV et Excel,
+> dont la pauvreté ECVM par province) ; les données de l'ITIE-RDC sont sous ODC-By et incluent le cadastre minier ;
+> l'annuaire sanitaire 2023 de l'extranet OMS est peut-être celui du Burundi. Les sources nationales sont revues
+> dans `13-sources-publiques-congolaises.md`.
 > Méthode : lecture des pages officielles (WebFetch, curl, recherche web) par quatre agents spécialisés : sources nationales, API internationales, géo/climat/conflits, histoire. Le rédacteur a ensuite consolidé les résultats.
 > Requêtes de métadonnées isolées (aucune boucle) :
 > - API DHS : liste des enquêtes CD, puis contrôle des identifiants d'indicateurs ;

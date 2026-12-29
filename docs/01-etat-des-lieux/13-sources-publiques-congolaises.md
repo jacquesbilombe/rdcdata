@@ -1,0 +1,120 @@
+# 13 — Sources publiques congolaises : accès et réutilisation sans entité juridique
+
+> Vérifié le 2026-12-29 : deux agents de recherche (droit, sources), plus des pages lues directement par la session
+> principale. Une page par appel, sans robot, sans compte, sans contourner de blocage. Marqueurs :
+> **[lu]** texte primaire lu ; **[sec]** source secondaire ; **[nv]** non vérifié ; **[déduit]** conclusion.
+> Question posée par le porteur : rdcdata, mené par un particulier sans ASBL (ADR 0023, point 11), peut-il obtenir
+> et republier les données de l'INS et des ministères, et quels cas exigent une entité ?
+
+## 1. Réponse courte
+
+Un particulier peut **obtenir** et **republier les chiffres** publiés par l'INS et les ministères, en citant la
+source : aucun texte lu n'exige une personne morale pour cela. Trois limites :
+
+1. **Les documents eux-mêmes** (rapports, annuaires, PDF, mise en page) sont protégés par le droit d'auteur : on
+   republie les chiffres dans notre format, avec citation et lien, pas les fichiers.
+2. **Les conditions explicites d'une source** s'appliquent : la BCC interdit la collecte automatisée et la
+   rediffusion par script.
+3. **Rien n'est présenté comme « statistique officielle »** ni sous le sceau de l'INS (ordonnance-loi 26/015,
+   texte non trouvé).
+
+Les cas qui demandent vraiment une entité ou une convention sont peu nombreux (§5).
+
+## 2. Cadre juridique
+
+| Texte | Ce qu'il dit | Statut |
+|---|---|---|
+| Ordonnance-loi 86-033 (droit d'auteur), **art. 7** | « Les actes officiels de l'autorité ne font naître aucun droit d'auteur » ; mais les « publications littéraires, artistiques ou scientifiques faites par les pouvoirs publics » sont protégées | [lu], WIPO Lex, texte français (https://www.wipo.int/wipolex/fr/text/492193) |
+| 86-033, art. 4 | protège les « œuvres de l'esprit » ; 4(m) les recueils par le choix et la disposition. Aucun article n'exclut expressément les faits ; un chiffre brut n'est pas une œuvre | [lu] ; exclusion des faits [déduit] |
+| 86-033, art. 24 | citations et extraits libres « dans un but culturel, scientifique, didactique, de critique », avec la source | [lu] |
+| 86-033 | aucun droit *sui generis* sur les bases de données | [lu] |
+| Code du numérique (ordonnance-loi 23/010), **art. 169** | « Les administrations sont tenues de publier en ligne et/ou de communiquer les documents administratifs » à qui les demande | [lu] |
+| Code du numérique, art. 170 | ce droit vaut pour les « documents finaux » ; exclut notamment les documents « dont les tiers détiennent les droits » | [lu] |
+| Code du numérique | aucun article sur la réutilisation, la licence ou les données ouvertes | [lu], recherche « réutilis » sans résultat |
+| Code du numérique, art. 13, 15, 17 | régimes d'autorisation (art. 15) et de déclaration (art. 17) à listes fermées ; un portail statistique n'y figure pas, mais un arrêté peut compléter les listes | [lu] |
+| Code du numérique, art. 186 et suivants | déclaration préalable pour tout traitement de données personnelles ; des statistiques agrégées n'en sont pas ; restent les journaux techniques | [lu] ; [déduit] |
+| Code du numérique, art. 360 | punit qui « initie ou relaie une fausse information contre une personne » : risque réel d'un portail de données, plus que le droit d'auteur | [lu] ; [déduit] |
+| **Ordonnance-loi 26/015** (statistique, 2026) | existe : première loi statistique depuis l'indépendance selon l'ACP, 95 articles, secret statistique, « visa statistique » de l'INS. Ratifiée par le Sénat le 21/10/2026. Date : 7/09 (la plupart des sources) ou 17/09/2026 (ACP). **Texte intégral non trouvé** : on ne sait pas si le visa vise la collecte seule ou aussi la diffusion par des tiers | [sec] (https://acp.cd) |
+| Décret 09/45 (INS), art. 4 point 5 | mission « de publier et de diffuser, sous réserve de l'intérêt national, les résultats de ses travaux » ; rien sur licence ni tiers | [lu] |
+| Constitution de 2006, art. 24 | « Toute personne a droit à l'information » ; pas de loi d'accès à l'information (proposition Djoli en commission, septembre 2026) | [lu] ; [sec] |
+
+Pratique : presse, ONG et chercheurs (Ebuteli, GEC, Congo Check) citent couramment les chiffres de l'INS, de la
+CENI et des ministères sans convention connue. Aucun procès connu pour la republication de statistiques ; les
+poursuites visent la diffamation ou les « fausses nouvelles » [sec].
+
+**Corrections au rapport 06** :
+- l'article utile de 86-033 est l'art. 7, pas l'art. 28 ;
+- la « Loi n° 14/011 du 10 juillet 2014 » que le site de l'INS présente comme loi statistique est en réalité la loi
+  sur le secteur de l'électricité (17/06/2014) [sec]. Les trois « textes légaux » de cette page n'ont pas de
+  fichier (lien `#`) : la liste n'est pas une source juridique fiable.
+
+## 3. Sources, une par une
+
+Échelle : **A** obtenable et republiable (licence ou conditions explicites) ; **B** obtenable, conditions muettes
+(chiffres republiables avec citation, §2) ; **C** entité, convention ou autorisation écrite nécessaire ;
+**D** indisponible.
+
+| Producteur | Ce qui est publié | Format | Conditions | Verdict |
+|---|---|---|---|---|
+| **INS, portail `ins.gouv.cd`** (nouveau ; `ins.cd` sans DNS, `ins-rdc.org` en 403) | 15 indicateurs : IPC hebdomadaire et mensuel, comptes nationaux (2005-2023, croissance 2025), **incidence de la pauvreté dans les 26 provinces** (ECVM), IDE, dette, mines et pétrole (2020-2025) | export CSV et Excel dans le navigateur ; données en JSON tirées des Excel source ; pas d'API documentée | « © 2026 Institut National de la Statistique. Tous droits réservés. » ; lien « Conditions d'utilisation » vide | **B** [lu] |
+| INS, publications | liste chargée par JavaScript, non lue ; dernier annuaire trouvé : 2020 (PNUD) ; ECVM 2024 en PDF (PNUD), microdonnées absentes | PDF | — | B / [nv] |
+| Ministère du Plan (`plan.gouv.cd`) | page statistiques vide ; notes de conjoncture en PDF ; RGPH-2 sans données. Le site renvoie encore vers `ins-rdc.org` et vers le domaine détourné `rgph-rdc.org` | PDF | « Tous droits réservés » | D (données), B (notes) |
+| **Budget (`budget.gouv.cd`)** | exécution 2025 mensuelle, dont **charges transférées aux provinces** par province et rubrique (janvier, février, mars, juillet, août) ; 2026 vide | PDF natif (probable) | « © 2024 Ministère du Budget », rien d'autre | **B** [lu] |
+| Finances (`finances.gouv.cd`), DGTCP | aucune série publiée | — | « Tous droits réservés » | D |
+| **BCC (`bcc.cd`)** | séries monétaires, change, IPC | tableaux exportables | reproduction permise « à des fins d'information, d'étude ou de recherche » avec citation ; interdits : usage commercial, « l'extraction massive, la collecte automatisée (crawling ou scraping) », la « rediffusion automatisée » | **A limité** (téléchargement manuel), **C** (automatisation) [lu] |
+| SNIS / DHIS2 (`snisrdc.com`) | santé de routine par zone et aire de santé | page de connexion seule ; formulaire de demande de compte | aucun texte | **C** [lu] |
+| INSP (`insp.cd`) | rapports de situation Ebola quotidiens par province, bulletin hebdomadaire, tableau de bord Tableau Public | PDF, Tableau | « Tous droits réservés » | **B** [lu] |
+| Annuaire des statistiques sanitaires 2023 (extranet OMS) | **à vérifier** : les termes « MSPLS / DSNIS » sont ceux du Burundi | PDF > 10 Mo | — | ? [nv] |
+| **ITIE-RDC (`/open-data/`)** | recettes extractives 2020-2023, statistiques minières 2019-2023, **titres miniers du cadastre (CAMI)** (3 358 titres), 280 contrats miniers, 12 d'hydrocarbures, 54 forestiers | CSV, XLSX, JSON ; API | politique de données ouvertes (2017) : « Les données ITIE sont sous License open data ODC-By », citation de l'ITIE-RDC | **A** [lu] |
+| ITIE internationale (`eiti.org`) | indicateurs extractifs nationaux | CSV, JSON | republication libre avec crédit | A [lu] |
+| Ministère des Mines (`mines.gouv.cd`) | statistiques minières 2022 au 3e trimestre 2026 | PDF | « téléchargeables librement au format ouvert », mais pied de page « Tous droits réservés » | B [lu] |
+| CAMI (`cami.cd`) | carte et rapports non lus | ? | « Copyright © 2026 Cadastre Minier RDC » | B ; voie propre : ITIE (A) |
+| CENI | présidentielle 2023 et législatives partielles 2024 en consultation (`bosolo.ceni.cd`), sans export | HTML | aucune | B (manuel) ; D (en masse) [lu] |
+| EPST, Agriculture | rien de récent en ligne (dernier annuaire EPST 2017-18) | — | — | D [sec] |
+| Portail national de données ouvertes | `data.gouv.cd` sans DNS ; aucun décret d'application trouvé | — | — | D |
+
+**Corrections au rapport 03** : l'ITIE-RDC est sous ODC-By, pas « droits réservés » ; le cadastre minier est
+disponible (par l'ITIE) ; le portail `ins.gouv.cd` existe ; l'annuaire sanitaire 2023 de l'extranet OMS est
+peut-être celui du Burundi.
+
+**Point d'attention sur la pauvreté** : le portail affiche une moyenne nationale de 68,00 %, « déduite des
+provinces présentes dans le classeur », donc probablement une moyenne non pondérée par la population. Seuls les
+26 chiffres provinciaux sont repris ; le chiffre national vient du rapport ECVM. La période n'est pas indiquée
+(« dernière enquête ») : à confirmer contre le rapport ECVM 2024 avant publication.
+
+## 4. Voies internationales, plus sûres juridiquement
+
+Chiffres officiels congolais republiés sous licence ouverte : OMS GHO (CC BY 4.0), WDI de la Banque mondiale
+(CC BY 4.0), FMI (inflation, PIB, dette), API DHS (agrégats des 26 provinces), PAM sur HDX (prix des marchés),
+ITIE. Aucun miroir sous licence ouverte n'a été trouvé pour la pauvreté ECVM.
+
+## 5. Ce qui exige vraiment une entité ou une convention
+
+1. **SNIS / DHIS2** : seule voie vers la santé de routine par zone de santé ; compte approuvé par le ministère,
+   aucune condition publique. Un accès en lecture sur demande individuelle est possible [nv] ; une republication
+   régulière appelle un accord écrit (étape E9).
+2. **BCC en automatique** : interdit par ses mentions légales ; il faudrait un accord écrit. Alternatives
+   automatisables : FMI (SDMX), portail de l'INS.
+3. **Microdonnées** (ECVM, MICS, EDS) : jamais redistribuables ; des tableaux plus fins que la province exigent une
+   convention avec l'INS.
+4. **Données non publiées** de l'INS (projections, RGPH-2) : convention.
+
+Ne demande **pas** d'ASBL : une confirmation écrite de l'INS (simple courriel personnel) que ses chiffres peuvent
+être réutilisés avec citation ; elle ferait passer le portail de B à A.
+
+## 6. Points que seul un juriste congolais peut trancher
+
+1. Texte officiel de l'ordonnance-loi 26/015 : portée du visa statistique (collecte seule ou diffusion par des
+   tiers), réserve du terme « statistique officielle », sanctions.
+2. Portée de la seconde phrase de l'art. 7 de 86-033 sur des tableaux de chiffres (choix et disposition).
+3. Arrêtés complétant les art. 15 et 17 du Code du numérique ; mise en place effective de l'APD et de l'autorité de
+   régulation du numérique.
+4. Valeur d'un « Tous droits réservés » sans conditions d'utilisation publiées.
+
+## Sources
+
+ins.gouv.cd (`/statistiques`, `/statistiques/pauvrete`, `/a-propos`) ; wipo.int/wipolex/fr/text/492193 ;
+droitnumerique.cd (Code du numérique) ; PARIS21 (décret 09/45) ; acp.cd (ordonnance-loi 26/015) ;
+bcc.cd/mentions-legales ; budget.gouv.cd ; snisrdc.com ; insp.cd ; itierdc.org/open-data et politique de données
+ouvertes de 2017 (api.eiti.org) ; eiti.org ; mines.gouv.cd ; cami.cd ; bosolo.ceni.cd ; plan.gouv.cd ;
+finances.gouv.cd.

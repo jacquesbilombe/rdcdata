@@ -34,7 +34,7 @@ flowchart LR
   E2 --> E5["E5 Préproduction<br/>(staging)"]
   E3 --> E5
   E4 --> E5
-  E5 --> P{{"Porte de mise en ligne<br/>sources sous licence explicite ·<br/>accord du porteur"}}
+  E5 --> P{{"Porte de mise en ligne<br/>règles de réutilisation (ADR 0024) ·<br/>accord du porteur"}}
   P --> E6["E6 Mise en ligne<br/>du MVP"]
   E6 --> E7["E7 Ouverture<br/>et diffusion"]
   E6 --> E8["E8 Extraction<br/>documentaire"]
@@ -71,8 +71,9 @@ commence qu'une fois E2, E3 et E4 terminées. Tenir le T1 demanderait de réduir
 carte) ; c'est une décision du porteur en E1. Le porteur a retenu le MVP complet (ADR 0023, point 13).
 
 Le projet est mené pour l'instant comme un projet personnel, sans entité ni avis juridique ; l'ASBL, l'avis
-juridique et la convention INS viennent avec la recherche de financements, en E9 (ADR 0023, point 11). En attendant,
-**le site publié ne redistribue que des sources dont la licence l'autorise expressément.**
+juridique et la convention INS viennent avec la recherche de financements, en E9 (ADR 0023, point 11). Les chiffres
+publiés par l'INS et les ministères sont repris comme faits, avec citation, sans copier les documents ni permettre
+leur téléchargement en masse, et dans le respect des conditions propres à chaque source (ADR 0024 ; rapport 13).
 
 ## 3. Étapes
 
@@ -167,8 +168,8 @@ sources NC).
 - [ ] toutes les vérifications passent : catalogue, tests, `etl:dry`, réexécution identique ;
 - [ ] revue indépendante par un agent, constats traités.
 
-**Hors périmètre** : ECVM 2024, transferts budgétaires et toute donnée tirée d'un PDF sans licence (ils attendent
-l'avis juridique et la chaîne d'extraction, E8) ; séries antérieures à 2015 (il faut les tables 11 → 26
+**Hors périmètre** : transferts budgétaires et toute donnée tirée d'un PDF (ils attendent la chaîne d'extraction,
+E8 ; la pauvreté ECVM par province, publiée en CSV sur `ins.gouv.cd`, peut entrer au MVP, ADR 0024) ; séries antérieures à 2015 (il faut les tables 11 → 26
 provinces, E7) ; ACLED (exclu sans accord écrit, ADR 0010) ; SNIS/DHIS2 (convention, E9).
 
 ### E3 — Histoire et connaissance du MVP, en local (janvier – mars 2027)
@@ -284,8 +285,9 @@ en lecture D1, Workflows Python, AI Search) (02 §4.4).
 
 Tous ces points sont requis, sans exception :
 
-- [ ] seules des sources sous licence explicite sont redistribuées ; aucun chiffre tiré d'un document sans
-      licence (ADR 0023, point 11) ;
+- [ ] règles de réutilisation respectées : sources sans licence en `link_only`, citées, sans copie des documents ;
+      conditions propres à chaque source (BCC) ; aucun chiffre présenté comme « statistique officielle » ;
+      procédure de retrait sur demande publiée sur `/sources` (ADR 0024) ;
 - [ ] éditeur identifié dans les mentions légales (le porteur, en nom propre) ;
 - [ ] pages licences, mentions légales, confidentialité et charte publiées en français ;
 - [ ] formulaire de signalement et journal des corrections en service ;
@@ -330,8 +332,7 @@ Tous ces points sont requis, sans exception :
 
 **Objectif** : publier des chiffres tirés de PDF sans jamais publier un chiffre faux.
 
-**Entrées** : porte de sortie de E6 ; pour publier des chiffres de PDF sans licence, l'avis juridique (E9) ou une
-autorisation de la source ; relecteurs disponibles (le coût est humain :
+**Entrées** : porte de sortie de E6 ; règles de réutilisation de l'ADR 0024 ; relecteurs disponibles (le coût est humain :
 7 à 10 jours-personne par annuaire natif, 12 à 18 par annuaire scanné, rapport 10 §3(d)).
 
 **Livrables** :
@@ -374,8 +375,9 @@ grille ODIN (08 §3c).
 
 ```mermaid
 flowchart LR
-  J["Avis juridique congolais (E9)"] --> PDF["Chiffres tirés de PDF<br/>sans licence (ECVM, budget, INS)"]
   ENT["ASBL (E9)"] --> INS["Convention INS"]
+  INS --> FIN["Tableaux infra-provinciaux,<br/>projections, RGPH-2"]
+  ENT --> SNIS["Convention SNIS/DHIS2<br/>(santé de routine)"]
   INS --> ANN["Annuaires INS<br/>en masse"]
   CR["Comité de relecture"] --> SENS["Contenus sensibles"]
   HIST["Historien"] --> PER["Axe des périodes"]
@@ -388,7 +390,7 @@ flowchart LR
 
 | Risque | Étape | Parade | Réf. |
 |---|---|---|---|
-| Ordonnance-loi 26/015 ou Code du numérique applicables sans avis juridique | E6 | seules les sources sous licence explicite ; avis juridique en E9 | 06 R7.3 ; ADR 0023 |
+| Ordonnance-loi 26/015 (visa statistique) ou Code du numérique appliqués à un portail de données | E6 | faits cités, pas de « statistique officielle », retrait sur demande, confirmation écrite de l'INS demandée ; avis juridique en E9 | rapport 13 ; ADR 0024 |
 | Confusion avec la statistique officielle, conflit avec l'INS | E4, E6 | avertissement permanent, badges, contact INS dès E1 | ADR 0017 ; 06 risque 7 |
 | Relecteurs indisponibles | E3, E8 | publier moins, mais relu ; erreurs-tests injectées dans la file | 10 §4.9 ; 12 §4 |
 | Instrumentalisation ethnique ou politique | E3, E7 | charte éthique testée en CI | ADR 0016 |

@@ -81,6 +81,13 @@ licences:
     redistribution: full
     usage_commercial: false
     note: Conditions OMS (rapport 11).
+  - id: ODC-By-1.0
+    nom: Open Data Commons Attribution License 1.0
+    url: https://opendatacommons.org/licenses/by/1-0/
+    classe: open
+    redistribution: full
+    usage_commercial: true
+    note: Données ouvertes de l'ITIE-RDC (politique de données ouvertes de 2017), citation « ITIE-RDC » (rapport 13).
   - id: LicenseRef-ACLED-EULA-2025
     nom: Conditions d'utilisation ACLED (2025)
     url: https://acleddata.com/terms-of-use/
@@ -100,7 +107,7 @@ licences:
     classe: unknown
     redistribution: link_only
     usage_commercial: false
-    note: Décret 09/45 sans licence ; « droits réservés à la source » jusqu'à une convention (question ouverte 9).
+    note: Portail ins.gouv.cd, « Tous droits réservés », sans conditions d'utilisation publiées. Chiffres repris comme faits avec citation, sans copie des documents ni téléchargement en masse (ADR 0024 ; rapport 13).
   - id: LicenseRef-Non-specifiee
     nom: Licence non indiquée par la source
     classe: unknown

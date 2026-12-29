@@ -21,8 +21,8 @@
 
 ## Démarches externes
 
-11. Convention de réutilisation avec l'**INS** — reportée à l'étape E9 (ADR 0023, point 11) (licence, fichiers Excel des annuaires, catalogue NADA) (06, 08, 10).
-12. **Avis juridique congolais** — reporté à la recherche de financements (ADR 0023, point 11) ; en attendant, seules les sources sous licence explicite sont publiées. Points à couvrir : ordonnance-loi 26/015 (diffusion par des tiers, visa statistique), Code du numérique art. 13, 15, 17, 186 (06).
+11. Convention de réutilisation avec l'**INS** — reportée à l'étape E9 (ADR 0023, point 11) ; d'ici là, confirmation écrite demandée à titre personnel (ADR 0024, point 6) (licence, fichiers Excel des annuaires, catalogue NADA) (06, 08, 10).
+12. **Avis juridique congolais** — reporté à la recherche de financements (ADR 0023, point 11) ; en attendant, règles de réutilisation de l'ADR 0024 (rapport 13 §6 pour les points que seul un juriste peut trancher). Points à couvrir : ordonnance-loi 26/015 (diffusion par des tiers, visa statistique), Code du numérique art. 13, 15, 17, 186 (06).
 13. Demandes écrites : **ACLED**, SIPRI, COW, base de surveillance de la maladie du sommeil ; conventions **SNIS/DHIS2**, **BCC** (scraping interdit) (03, 11).
 14. Comité de relecture **éthique** et conseil scientifique : composition (05, 08). Reportés ; en attendant, pas de contenu « élevé » ou « sévère », thèmes sensibles relus par le porteur (ADR 0023, point 11).
 
