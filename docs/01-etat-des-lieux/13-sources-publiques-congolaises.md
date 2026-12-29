@@ -142,6 +142,27 @@ Le « Broad Money » du FMI n'est donc pas le M2 de la BCC : il sera publié sou
 la BCC. La base monétaire est disponible au FMI jusqu'à 2026-M03 par `NDMBM_MAI` (et non 2024-M09 comme MFS_CBS).
 Les valeurs de la BCC vont jusqu'à 2026-11 (taux) et 2026-12 (M2 : 55 734,62 Mds CDF).
 
+**Premier export manuel de la BCC (2026-12-29) comparé au FMI sur tout l'historique commun** :
+
+| Série | Mois communs | Résultat |
+|---|---|---|
+| Base monétaire | 226 (2007-06 → 2026-03) | identique (écart < 0,1 % sur tous les mois) |
+| Taux directeur | 246 (2006-01 → 2026-06) | identique sauf 9 mois : 2007-03 à 2007-06, 2008-01, 2016-09, 2016-10 (mois de décision, convention de date différente), 2019-12 (BCC 9 %, FMI 14 %) et 2025-12 (BCC 17,5 %, FMI 15 %) |
+| M2 (BCC) / Broad Money (FMI) | 227 | écart de −5,1 % à +0,2 % : agrégats différents, confirmé |
+| Change USD/CDF | 106 (2017-01 → 2026-01) | moyenne des cours du jour de la BCC et moyenne du FMI concordantes, sauf 16 mois |
+| Réserves | — | les « réserves nettes » de la BCC égalent la série de réserves du FMI (6,282 milliards USD en août 2024) |
+
+Défauts trouvés :
+- **BCC** : sept cours USD/CDF faux (3-5 juillet 2017, 2-5 juillet 2018, environ 920 CDF au lieu de 1 500 et
+  1 625, valeurs identiques les deux années) ; exclus par une règle de contrôle (écart de plus de 15 % à la
+  médiane des voisins) et signalés dans l'agrégat 13002.
+- **FMI** : en 2023-04, 2023-05, 2023-07 et 2023-08, la « moyenne de période » et la « fin de période » sont
+  inversées par rapport aux cours de la BCC (la moyenne du FMI égale le dernier cours du mois et inversement).
+  D'autres mois de 2023-2025 diffèrent de 0,5 à 3 %, surtout en fin de période et pendant les mouvements rapides
+  du franc (septembre-octobre 2025). Pour le change, la BCC est la référence (ADR 0027, point 5).
+- Situation monétaire 2026-12 : dépôts et crédit au secteur privé identiques à 2026-11, mois probablement
+  incomplet au moment de l'export.
+
 ### 3.3 Budget : transferts aux provinces (lu le 2026-12-29)
 
 `https://budget.gouv.cd/execution-mensuelle/` renvoie vers une page par exercice (`/exercice-2019/` à

@@ -17,7 +17,7 @@ from .cache import Cached
 from .catalog import Catalog
 from .series import DIR as SERIES_DIR
 from .series import Registry, series_key
-from .sources import fmi, hdx, worldbank
+from .sources import bcc, fmi, hdx, worldbank
 from .territory import Territory
 
 NULLS = {None, "", "<Null>", "NULL", "..", "-"}
@@ -60,6 +60,7 @@ class Builder:
         self.new_series, self.save_registry = new_series, save_registry
         self.var_ids = {v["code"]: v["id"] for v in cat["variables.yml"]["variables"]}
         self._wdi = None
+        self._messages: dict[int, list[str]] = {}
 
     # -- adaptateurs ------------------------------------------------------------------
     def _rows_hdx_cod_ps(self, a: dict) -> tuple[list[tuple], list[tuple[str, Cached]]]:
@@ -115,7 +116,37 @@ class Builder:
                 raise QualityError(f"Agrégat {a['id']} : séries FMI absentes de la réponse {req['flux']} : {sorted(absentes)}")
         return out, files
 
-    ADAPTERS = {"hdx.cod_ps": _rows_hdx_cod_ps, "banque_mondiale.wdi": _rows_wdi, "fmi.sdmx": _rows_fmi}
+    def _rows_bcc(self, a: dict) -> tuple[list[tuple], list[tuple[str, Cached]]]:
+        """Exports manuels de la BCC : colonnes → variables, avec un facteur d'échelle (milliards → unités)."""
+        ex = a["extraction"]
+        unit, src = ex["territoire"]["unite"], a["sources"][0]["id"]
+        out, files = [], []
+        for nom, spec in ex["fichiers"].items():
+            cols = spec["colonnes"]
+            fusion, cached = bcc.valeurs(nom, cols)
+            files += [(src, c) for c in cached]
+            for col, cspec in cols.items():
+                regle = cspec.get("aberrants")
+                if not regle:
+                    continue
+                serie = {p: float(v) for (c_, p), (v, _) in fusion.items() if c_ == col}
+                exclus = bcc.aberrants(serie, regle["fenetre"], regle["seuil"])
+                for p, med in sorted(exclus.items()):
+                    del fusion[(col, p)]
+                if exclus:
+                    self._messages.setdefault(a["id"], []).append(
+                        f"{nom} « {col} » : {len(exclus)} valeur(s) aberrante(s) exclue(s) (> {regle['seuil']:.0%} de la "
+                        f"médiane des voisins) : " + ", ".join(f"{p} ({serie[p]:g} ; médiane {m:g})" for p, m in sorted(exclus.items())))
+            for (col, period), (brut, c) in sorted(fusion.items()):
+                if spec.get("depuis") and period < spec["depuis"]:
+                    continue
+                facteur = cols[col].get("facteur", 1)
+                value = float(brut) * facteur
+                out.append((cols[col]["variable"], {}, unit, period, round(value, 6) if facteur != 1 else value, c))
+        return out, files
+
+    ADAPTERS = {"hdx.cod_ps": _rows_hdx_cod_ps, "banque_mondiale.wdi": _rows_wdi, "fmi.sdmx": _rows_fmi,
+                "bcc.export_manuel": _rows_bcc}
 
     # -- construction -----------------------------------------------------------------
     def build(self, a: dict) -> Built:
@@ -124,6 +155,7 @@ class Builder:
             raise QualityError(f"Agrégat {a['id']} : adaptateur inconnu {a['extraction']['adaptateur']}")
         rows, files = adapter(self, a)
         b = Built(a, files=files)
+        b.messages += self._messages.pop(a["id"], [])
         order = [d["dimension"] for d in a["dimensions"]]
         # Premier chargement d'un agrégat : séries libres ; ensuite, toute série nouvelle exige --registre.
         reg = Registry(a["id"], allow_new=self.new_series or not (SERIES_DIR / f"{a['id']}.csv").exists())

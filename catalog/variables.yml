@@ -27,3 +27,7 @@ variables:
   - {id: 18, code: taux_directeur, nom: Taux directeur de la Banque centrale du Congo, unite: pourcentage_par_an, type: taux, decimales: 2, additivite: [false, false]}
   - {id: 19, code: base_monetaire, nom: Base monétaire, definition: Base monétaire selon la définition nationale (BCC)., unite: cdf_courants, type: montant, decimales: 0, additivite: [true, true]}
   - {id: 20, code: monnaie_sens_large_fmi, nom: Monnaie au sens large (définition du FMI), definition: "Agrégat « Broad Money » des statistiques monétaires du FMI ; ce n'est pas le M2 publié par la BCC (écart de 2,1 % en mars 2026).", unite: cdf_courants, type: montant, decimales: 0, additivite: [true, true]}
+  - {id: 21, code: masse_monetaire_m2, nom: Masse monétaire M2, definition: "Masse monétaire au sens large selon la définition de la BCC (M1 et autres dépôts), fin de mois.", unite: cdf_courants, type: montant, decimales: 0, additivite: [true, true]}
+  - {id: 22, code: taux_change_cdf_usd_jour, nom: Cours de change du franc congolais (cours du jour), definition: "Francs congolais pour un dollar des États-Unis, cours publié par la BCC pour la journée.", unite: cdf_par_usd, type: ratio, decimales: 2, additivite: [false, false]}
+  - {id: 23, code: reserves_internationales_nettes, nom: Réserves internationales nettes, unite: usd_courants, type: montant, decimales: 0, additivite: [true, true]}
+  - {id: 24, code: reserves_internationales_brutes, nom: Réserves internationales brutes, unite: usd_courants, type: montant, decimales: 0, additivite: [true, true]}

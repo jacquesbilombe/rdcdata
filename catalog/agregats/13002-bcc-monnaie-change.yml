@@ -1,0 +1,51 @@
+id: 13002
+code: monnaie-change-bcc
+titre: Cours de change, taux directeur, monnaie et réserves (Banque centrale du Congo)
+operation: bcc-statistiques
+base: economie
+theme_principal: finances.monnaie-change
+periodicite: M
+nature: officiel
+statut: brouillon
+traitement: {niveau: mineur, description: "Valeurs reprises telles que publiées ; montants en milliards convertis en unités ; exports manuels fusionnés, le plus récent l'emportant."}
+statut_obs_defaut: A
+sources:
+  - {id: bcc.statistiques, role: principale}
+variables: [taux_change_cdf_usd_jour, taux_directeur, masse_monetaire_m2, base_monetaire, reserves_internationales_nettes, reserves_internationales_brutes]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}]
+notes:
+  - type: methodologie
+    texte: >-
+      Exports manuels du porteur depuis https://www.bcc.cd/statistiques (ADR 0027 ; guide
+      docs/06-guides/export-mensuel-bcc.md) ; l'ETL n'interroge jamais le site de la BCC. Séries affichées et
+      citées, sans téléchargement en masse (licence LicenseRef-BCC-mentions-legales, link_only). Cours de change
+      quotidiens (jours de publication), autres séries mensuelles en fin de mois.
+  - type: correction
+    texte: >-
+      Sept cours USD/CDF de la BCC sont exclus comme erreurs de la source : 3 au 5 juillet 2017 et 2 au 5 juillet
+      2018, autour de 920 CDF au lieu d'environ 1 500 et 1 625, avec des valeurs identiques les deux années. Règle :
+      écart de plus de 15 % à la médiane des sept jours de cotation précédents et suivants.
+  - type: divergence_sources
+    texte: >-
+      Taux directeur et base monétaire identiques aux séries du FMI (agrégat 13001) sur les mois communs ; les
+      réserves nettes égalent la série de réserves du FMI ; le M2 de la BCC diffère de la monnaie au sens large du
+      FMI (rapport 13 §3.2).
+extraction:
+  adaptateur: bcc.export_manuel
+  territoire: {unite: cd}
+  fichiers:
+    cours-de-change.csv:
+      colonnes:
+        USD/CDF: {variable: taux_change_cdf_usd_jour, aberrants: {fenetre: 7, seuil: 0.15}}
+    taux-interet.csv:
+      colonnes:
+        Taux directeur BCC: {variable: taux_directeur}
+    situation-monetaire.csv:
+      colonnes:
+        Masse monétaire M2: {variable: masse_monetaire_m2, facteur: 1000000000}
+        Base monétaire: {variable: base_monetaire, facteur: 1000000000}
+    indicateurs-du-secteur-exterieur.csv:
+      colonnes:
+        Réserves nettes: {variable: reserves_internationales_nettes, facteur: 1000000000}
+        Réserves brutes: {variable: reserves_internationales_brutes, facteur: 1000000000}

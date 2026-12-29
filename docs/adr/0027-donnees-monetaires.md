@@ -54,6 +54,8 @@ demande. Vérifié le 2026-12-29 pour la RDC :
 - Adaptateur `fmi.sdmx` (`etl/rdcdata_etl/sources/fmi.py`) et agrégat 13001 (statut `brouillon`) : trois
   requêtes (ER, MFS_IR, MFS_MA), mises en cache ; taux de change repris à partir de juillet 1998.
 - Guide de l'export manuel : `docs/06-guides/export-mensuel-bcc.md`.
+- Premier export de la BCC le 2026-12-29 ; adaptateur `bcc.export_manuel` et agrégat 13002 (statut `brouillon`) ;
+  comparaison avec le FMI sur tout l'historique commun : rapport 13 §3.2.
 
 ## Sources
 Rapport `docs/01-etat-des-lieux/13-sources-publiques-congolaises.md` ; https://www.bcc.cd/mentions-legales ;

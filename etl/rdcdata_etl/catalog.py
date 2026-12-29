@@ -145,6 +145,9 @@ def validate(cat: Catalog) -> list[str]:
         need(not doublons, f"{fichier} : identifiant(s) en double {', '.join(doublons)}")
     for o in cat["organisations.yml"]["organisations"]:
         need(o["type"] in codes["organisation_kind"], f"organisation {o['id']} : type inconnu {o['type']}")
+    for op in cat["operations.yml"]["operations"]:
+        need(op["type"] in codes["operation_kind"], f"opération {op['id']} : type inconnu {op['type']}")
+        need(op["producteur"] in orgs, f"opération {op['id']} : producteur inconnu {op['producteur']}")
     for s in srcs.values():
         need(s["producteur"] in orgs, f"source {s['id']} : producteur inconnu {s['producteur']}")
         need(s.get("diffuseur", s["producteur"]) in orgs, f"source {s['id']} : diffuseur inconnu")
@@ -235,6 +238,9 @@ def validate(cat: Catalog) -> list[str]:
             need(req.get("source", a["sources"][0]["id"]) in agg_srcs, f"{f} : requête {req.get('flux')} → source hors agrégat")
             for code, var in (req.get("series") or {}).items():
                 need(var in a["variables"], f"{f} : série {code} → variable hors agrégat")
+        for nom, spec in (a["extraction"].get("fichiers") or {}).items():
+            for col, c in (spec.get("colonnes") or {}).items():
+                need(c.get("variable") in a["variables"], f"{f} : {nom}, colonne {col} → variable hors agrégat")
     cat.errors = errs
     return errs
 
