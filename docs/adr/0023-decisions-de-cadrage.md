@@ -1,6 +1,6 @@
 # ADR 0023 — Décisions de cadrage du MVP (étape E1)
 
-- Statut : accepté (2026-12-29) ; point 11 (règle de prudence) amendé par l'ADR 0024
+- Statut : accepté (2026-12-29) ; point 11 (règle de prudence) amendé par l'ADR 0024 ; point 4 et annexe amendés par l'ADR 0025 (pauvreté au MVP)
 - Décideurs : porteur du projet, décisions prises une à une à partir de la feuille de route
   (`docs/03-feuille-de-route.md`, étape E1) ; rédigé avec l'appui d'agents
 - Amende : ADR 0010 (licences), 0015 (langues), 0016 point 4 (élections), 0017 (avis juridique)

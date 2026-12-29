@@ -28,3 +28,4 @@ Format : [ADR 0001](0001-enregistrer-les-decisions.md). Les ADR 0001 à 0022 ont
 | 0022 | [Chargement des données sous clés étrangères et atomicité](0022-chargement-des-donnees.md) |
 | 0023 | [Décisions de cadrage du MVP (étape E1)](0023-decisions-de-cadrage.md) |
 | 0024 | [Réutilisation des chiffres publics congolais sans entité juridique](0024-reutilisation-des-chiffres-publics.md) |
+| 0025 | [Retour de l'incidence de la pauvreté (ECVM 2024) au MVP](0025-pauvrete-au-mvp.md) |

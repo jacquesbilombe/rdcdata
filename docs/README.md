@@ -18,7 +18,7 @@
 
 1. [Modèles statistiques](01-etat-des-lieux/01-modeles-statistiques.md) — portails statistiques nationaux et internationaux, SDMX, OWID
 2. [Plateforme Cloudflare](01-etat-des-lieux/02-plateforme-cloudflare.md) — D1, R2, Workers, Workflows, Containers
-3. [Sources de données](01-etat-des-lieux/03-sources-de-donnees.md) — 55 sources, 30 indicateurs MVP
+3. [Sources de données](01-etat-des-lieux/03-sources-de-donnees.md) — 55 sources, 30 indicateurs proposés (31 retenus, ADR 0023 et 0025)
 4. [Géographie et territoire](01-etat-des-lieux/04-geographie-territoire.md) — P-codes, découpages 1885-2015
 5. [Histoire, langues, éthique](01-etat-des-lieux/05-histoire-langues-ethique.md)
 6. [Gouvernance, juridique, UX](01-etat-des-lieux/06-gouvernance-juridique-ux.md)

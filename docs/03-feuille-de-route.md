@@ -97,7 +97,7 @@ longues.
 | rdcdata non commercial (recommandé au MVP, sans publicité) | sources NC : OMS, FMI, D-PLACE, SlaveVoyages imputé, RWI, PA-X ; conditions de l'API Banque mondiale | Q1 ; 03 §5.2 ; 09 R8 ; 11 §5 |
 | Licence des contenus produits : CC BY 4.0, CC0 pour les faits du graphe ? | export vers Wikidata ; table de faits historiques | Q2, Q6 ; 11 §5 Q2 ; 12 R5 |
 | Validation des 25 domaines → taxonomie v1.0.0 (slugs figés) | URL publiques, traductions des libellés | Q4 ; 07 Q1 |
-| Liste des ~30 indicateurs du MVP (base : rapport 03 §2.17, 30 retenus et 5 de réserve). E1 (pauvreté, ECVM 2024) et la réserve R5 (transferts budgétaires) viennent de PDF : ils passent en E8 et sont remplacés au MVP par des indicateurs de réserve, ou la liste est réduite | E2 entière | 03 §2.17 |
+| Liste des ~30 indicateurs du MVP (base : rapport 03 §2.17, 30 retenus et 5 de réserve). Décidé : 31 indicateurs, dont E1 (pauvreté, ECVM 2024, portail de l'INS) et la réserve R2 (prix PAM) ; R5 (transferts budgétaires, PDF) passe en E8 (ADR 0023, 0025) | E2 entière | 03 §2.17 |
 | Classe de licence des indicateurs agrégés DHS : l'API impose la citation sans clause contre la redistribution des agrégats (03 §2.2) ; le rapport 06 classe DHS en `contractual` tant que les conditions complètes ne sont pas lues | 20 des 30 indicateurs du MVP, leur téléchargement en masse | 03 §2.2 ; 06 R2, risque 3, Q5 |
 | Granularité des épidémies (province ou zone de santé) ; résultats électoraux par circonscription (le niveau national et provincial est déjà décidé, ADR 0016 point 4) | E3, E7 | Q8, Q9 ; 11 R7 |
 | Langues de l'interface au MVP : l'ADR 0015 prévoit fr, en, ln, sw-CD ; à amender si ln et sw dépendent de la relecture (annexe A, point 5). Variété de kikongo (`ktu` proposé) et de tshiluba ; qui traduit et relit | interface multilingue | Q5 ; 05 Q5 ; ADR 0015 |
@@ -129,7 +129,7 @@ longues.
 
 ### E2 — Données du MVP, en local (janvier – mars 2027)
 
-**Objectif** : charger les ~30 indicateurs provinciaux et leurs compagnons nationaux, contrôlés et sourcés, en local.
+**Objectif** : charger les 31 indicateurs provinciaux (ADR 0023, annexe ; ADR 0025) et leurs compagnons nationaux, contrôlés et sourcés, en local.
 
 **Entrées** : liste des indicateurs et classe de licence DHS (E1) ; clé DHS ; décision non commerciale (pour les
 sources NC).
@@ -169,7 +169,7 @@ sources NC).
 - [ ] revue indépendante par un agent, constats traités.
 
 **Hors périmètre** : transferts budgétaires et toute donnée tirée d'un PDF (ils attendent la chaîne d'extraction,
-E8 ; la pauvreté ECVM par province, publiée en CSV sur `ins.gouv.cd`, peut entrer au MVP, ADR 0024) ; séries antérieures à 2015 (il faut les tables 11 → 26
+E8 ; la pauvreté ECVM par province, publiée en CSV sur `ins.gouv.cd`, est au MVP, ADR 0025) ; séries antérieures à 2015 (il faut les tables 11 → 26
 provinces, E7) ; ACLED (exclu sans accord écrit, ADR 0010) ; SNIS/DHIS2 (convention, E9).
 
 ### E3 — Histoire et connaissance du MVP, en local (janvier – mars 2027)
@@ -342,7 +342,8 @@ Tous ces points sont requis, sans exception :
   temps de relecture mesuré (10 R11 ; ADR 0012) ;
 - interface de relecture derrière Access, avec découpe d'image ; base `extraction` (10 R6) ;
 - politique publique d'usage de l'IA (`/fr/methodes/ia`) (10 R12) ;
-- ensuite : ECVM 2024, transferts budgétaires par province, rapports de situation épidémiques.
+- ensuite : tableaux de l'ECVM 2024 au-delà de l'incidence provinciale, transferts budgétaires par province,
+  rapports de situation épidémiques.
 
 **Porte de sortie** :
 
