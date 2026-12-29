@@ -63,7 +63,7 @@ poursuites visent la diffamation ou les « fausses nouvelles » [sec].
 | Finances (`finances.gouv.cd`), DGTCP | aucune série publiée | — | « Tous droits réservés » | D |
 | **BCC (`bcc.cd`)** | séries monétaires, change, IPC | tableaux exportables | reproduction permise « à des fins d'information, d'étude ou de recherche » avec citation ; interdits : usage commercial, « l'extraction massive, la collecte automatisée (crawling ou scraping) », la « rediffusion automatisée » | **A limité** (téléchargement manuel), **C** (automatisation) [lu] |
 | SNIS / DHIS2 (`snisrdc.com`) | santé de routine par zone et aire de santé | page de connexion seule ; formulaire de demande de compte | aucun texte | **C** [lu] |
-| INSP (`insp.cd`) | rapports de situation Ebola quotidiens par province, bulletin hebdomadaire, tableau de bord Tableau Public | PDF, Tableau | « Tous droits réservés » | **B** [lu] |
+| INSP (`insp.cd`) | rapports de situation Ebola quotidiens (`/sitrep/`), bulletin hebdomadaire du CNC (`/cnc/`), tableau de bord Tableau Public. Le SitRep n° 227 (27/12/2026, 11 pages) a été lu : tableau 1 par province (nouveaux cas, cas et décès confirmés cumulés, létalité, zones touchées) ; tableau 2 **par zone de santé** (cumuls et situation du jour) ; tableau 3, alertes par province. Les totaux du texte et des tableaux concordent | **PDF natif** (texte extractible) ; Tableau | « Tous droits réservés » | **B** [lu] |
 | Annuaire des statistiques sanitaires 2023 (extranet OMS) | **à vérifier** : les termes « MSPLS / DSNIS » sont ceux du Burundi | PDF > 10 Mo | — | ? [nv] |
 | **ITIE-RDC (`/open-data/`)** | recettes extractives 2020-2023, statistiques minières 2019-2023, **titres miniers du cadastre (CAMI)** (3 358 titres), 280 contrats miniers, 12 d'hydrocarbures, 54 forestiers | CSV, XLSX, JSON ; API | politique de données ouvertes (2017) : « Les données ITIE sont sous License open data ODC-By », citation de l'ITIE-RDC | **A** [lu] |
 | ITIE internationale (`eiti.org`) | indicateurs extractifs nationaux | CSV, JSON | republication libre avec crédit | A [lu] |
@@ -72,6 +72,10 @@ poursuites visent la diffamation ou les « fausses nouvelles » [sec].
 | CENI | présidentielle 2023 et législatives partielles 2024 en consultation (`bosolo.ceni.cd`), sans export | HTML | aucune | B (manuel) ; D (en masse) [lu] |
 | EPST, Agriculture | rien de récent en ligne (dernier annuaire EPST 2017-18) | — | — | D [sec] |
 | Portail national de données ouvertes | `data.gouv.cd` sans DNS ; aucun décret d'application trouvé | — | — | D |
+
+**INSP et ADR 0023 (point 6)** : les rapports de situation donnent la granularité retenue pour les épidémies (zone de
+santé) dans un PDF natif, donc extractible sans OCR. Plusieurs zones ont de très petits effectifs (2 ou 3 cas) :
+le masquage des petits effectifs s'applique. Les noms des responsables cités en fin de rapport ne sont pas repris.
 
 **Corrections au rapport 03** : l'ITIE-RDC est sous ODC-By, pas « droits réservés » ; le cadastre minier est
 disponible (par l'ITIE) ; le portail `ins.gouv.cd` existe ; l'annuaire sanitaire 2023 de l'extranet OMS est
