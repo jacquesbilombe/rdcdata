@@ -145,9 +145,16 @@ sources:
     nature: officiel
     statut: prevu
     avertissements: >-
-      Taux directeur (MFS_IR, jusqu'à 2026-M06), masse monétaire M2 (MFS_MA, 2026-M03), base monétaire (MFS_CBS,
-      2024-M09), réserves (IL, 2024-M08 ; aucune série IRFCL pour la RDC). Libellés des codes `MFS166_RT_PT_A_PT` et
-      `BM_MAI` à vérifier dans les listes de codes avant publication.
+      Vérifié le 2026-12-29 contre la BCC (rapport 13 §3.2) :
+      taux directeur = MFS_IR `MFS166_RT_PT_A_PT` (« Monetary policy-related, Rate »), identique à la BCC (13,5 % en
+      juin 2026), jusqu'à 2026-M06 ;
+      base monétaire = MFS_MA `NDMBM_MAI` (« National Definitions of Money, Base Money »), identique à la BCC
+      (12 507,29 Mds CDF en mars 2026), jusqu'à 2026-M03 ;
+      taux débiteur et créditeur en monnaie nationale (`MFS162`, `MFS135`) identiques à la BCC.
+      **`BM_MAI` (« Broad Money », égal à `BMM5_SI`, « Broad Money, M5 ») n'est pas le M2 de la BCC** : 46 714,58
+      contre 45 737,13 Mds CDF en mars 2026 (+2,1 %). Il est publié comme « monnaie au sens large (définition du
+      FMI) », jamais comme M2 ; le M2 vient de la BCC (export manuel). Réserves : IL jusqu'à 2024-M08, aucune série
+      IRFCL pour la RDC.
   - id: fmi.bop
     producteur: fmi
     titre: FMI — Balance des paiements (BOP)

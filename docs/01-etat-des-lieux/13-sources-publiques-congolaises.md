@@ -127,6 +127,21 @@ mentions légales interdisent toute collecte par script : l'approche retenue (FM
 automatique, export manuel de la BCC pour ce qu'elle seule publie, IPC par l'INS) est décrite dans l'ADR 0027,
 avec le tableau de couverture du FMI pour la RDC.
 
+**Vérification des codes du FMI contre la BCC** (listes de codes `CL_MFS_IR_INDICATOR` 2.1.0 et
+`CL_MFS_MA_INDICATOR` 3.0.0, lues par l'API ; valeurs de la BCC lues sur ses pages, sans script) :
+
+| Code FMI | Libellé FMI | FMI | BCC | Verdict |
+|---|---|---|---|---|
+| `MFS166_RT_PT_A_PT` | Monetary policy-related, Rate | 13,5 % (2026-M06) | taux directeur 13,5 % (2026-06) | identique |
+| `MFS162_RT_PT_A_PT` | Lending Rate | 21,01 % (2026-M06) | débiteur crédits MN 21,01 % | identique |
+| `MFS135_RT_PT_A_PT` | Deposit Rate | 8,35 % (2026-M06) | créditeur dépôts MN 8,35 % | identique |
+| `NDMBM_MAI` | National Definitions of Money, Base Money | 12 507,29 Mds CDF (2026-M03) | base monétaire 12 507,29 | identique |
+| `BM_MAI` (= `BMM5_SI`, M5) | Broad Money | 46 714,58 Mds CDF (2026-M03) | M2 45 737,13 | **différent (+2,1 %)** |
+
+Le « Broad Money » du FMI n'est donc pas le M2 de la BCC : il sera publié sous son propre nom, et le M2 vient de
+la BCC. La base monétaire est disponible au FMI jusqu'à 2026-M03 par `NDMBM_MAI` (et non 2024-M09 comme MFS_CBS).
+Les valeurs de la BCC vont jusqu'à 2026-11 (taux) et 2026-12 (M2 : 55 734,62 Mds CDF).
+
 ## 4. Voies internationales, plus sûres juridiquement
 
 Chiffres officiels congolais republiés sous licence ouverte : OMS GHO (CC BY 4.0), WDI de la Banque mondiale

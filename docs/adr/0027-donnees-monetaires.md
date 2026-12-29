@@ -1,6 +1,7 @@
 # ADR 0027 — Données monétaires et de change : FMI automatisé, BCC à la main
 
-- Statut : accepté (2026-12-29)
+- Statut : accepté (2026-12-29) ; vérification des codes du FMI faite le même jour (rapport 13 §3.2) : M2 vient
+  de la BCC, le « Broad Money » du FMI n'étant pas le M2 ; base monétaire au FMI jusqu'à 2026-M03 (`NDMBM_MAI`)
 - Décideurs : porteur du projet (question : comment obtenir les données de la BCC sans script ?) ; rédigé avec
   l'appui d'agents de recherche
 
@@ -20,8 +21,8 @@ demande. Vérifié le 2026-12-29 pour la RDC :
 | Change quotidien, 21 devises | — | — | **BCC seulement** |
 | Taux directeur | MFS_IR, mensuel | 2026-M06 | BCC (date exacte des décisions) |
 | IPC, inflation mensuelle | CPI arrêté en 2017-M02 | — | **INS** (`ins.gouv.cd`) ou BCC ; WEO annuel (2025) |
-| M2 | MFS_MA, mensuel | 2026-M03 | WDI annuel |
-| Base monétaire | MFS_CBS | 2024-M09 | BCC pour la suite |
+| M2 | « Broad Money » (`BM_MAI`), mensuel, **différent du M2 de la BCC** (rapport 13 §3.2) | 2026-M03 | **BCC** ; WDI annuel |
+| Base monétaire | MFS_MA `NDMBM_MAI`, identique à la BCC | 2026-M03 | BCC pour la suite |
 | Réserves internationales | IL, mensuel | 2024-M08 | BCC pour la suite ; WDI 2023 |
 | Balance des paiements | BOP, trimestriel | 2026-T1 | WDI annuel |
 
@@ -46,7 +47,7 @@ demande. Vérifié le 2026-12-29 pour la RDC :
 - Catalogue : organisations `bcc` et `fmi` ; sources `bcc.statistiques`, `fmi.er`, `fmi.mfs`, `fmi.bop`,
   `ins.portail-statistique` (statut `prevu`) ; licences `LicenseRef-BCC-mentions-legales` et
   `LicenseRef-FMI-donnees-statistiques`.
-- Avant publication : vérifier les libellés des codes FMI `MFS166_RT_PT_A_PT` (taux directeur) et `BM_MAI` (M2).
+- Codes du FMI vérifiés contre la BCC le 2026-12-29 (rapport 13 §3.2).
 - Coût humain : quelques minutes par mois d'export manuel pour le porteur.
 
 ## Sources
