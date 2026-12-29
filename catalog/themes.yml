@@ -1,14 +1,15 @@
-# themes.yml — arborescence thématique rdcdata v0.2.0 (mission 07 + revue du plan, 2026-12-28)
+# themes.yml — arborescence thématique rdcdata v1.0.0 (mission 07, revue du plan, validation du porteur, 2026-12-29)
 # id d'un nœud = slugs joints par des points (ex. sante.maladies-transmissibles.paludisme).
 # Les slugs sont immuables une fois publiés ; un nœud retiré reçoit statut: obsolete + remplace_par.
 # base_d1 d'un thème = celle du domaine sauf surcharge ; csa = codes CSA 2.0 ; odd = cibles ODD.
 # nature : statistique (séries -> D1) | connaissance (entités -> graphe Wikidata, missions 11-12) | histoire (référence historique -> base histoire).
 # nature et base_d1 d'un thème héritent du domaine sauf mention ; base_d1: null = pas de séries (graphe uniquement).
+# v1.0.0 : 25 domaines validés par le porteur, slugs figés (ADR 0023, point 3).
 # v0.2.0 : ajout de territoire.frontieres, economie.economie-illicite, histoire.archeologie,
 #   histoire.demographie-historique, histoire.histoires-sectorielles, histoire.climat-environnement-historiques ;
 #   base_d1 « catalogue » remplacée par la base logique « gouvernance » (revue du plan, B3).
-version: 0.2.0
-date: "2026-12-28"   # date de la version (traductions : updated_at)
+version: 1.0.0
+date: "2026-12-29"   # date de la version (traductions : updated_at)
 domaines:
 - slug: territoire
   libelles: {fr: Territoire et géographie, en: Territory and geography}

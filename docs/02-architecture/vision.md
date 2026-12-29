@@ -26,7 +26,7 @@ aucun portail gouvernemental de données ouvertes, dernier recensement en 1984, 
 | **Connaissance** | personnes, œuvres, peuples (patrimoine), langues, conflits, épidémies, gouvernements, élections, traditions, plats, techniques, espèces, éléments géographiques, événements, lieux historiques | graphe d'entités, d'assertions et de bilans sourcés, aligné sur Wikidata (QID) | D1 `connaissance` | [0018](../adr/0018-histoire-et-connaissance.md) |
 
 Les trois couches partagent le **catalogue** (taxonomie, sources, licences, territoire, périodes,
-traductions). La taxonomie v0.2.0 (25 domaines, 164 thèmes, 550 sous-thèmes) rattache chaque nœud à une ou
+traductions). La taxonomie v1.0.0 (25 domaines, 164 thèmes, 550 sous-thèmes) rattache chaque nœud à une ou
 plusieurs couches : [`catalog/themes.yml`](../../catalog/themes.yml) (rapport 07, complété après la revue).
 
 ## 3. Composants

@@ -1,6 +1,6 @@
 # ADR 0015 — Langues et internationalisation
 
-- Statut : accepté (proposition v1, 2026-12-28)
+- Statut : accepté (proposition v1, 2026-12-28) ; amendé par l'ADR 0023 (langues au lancement et relecture)
 - Décideurs : porteur du projet ; rédigé avec l'appui d'agents de recherche
 
 ## Contexte

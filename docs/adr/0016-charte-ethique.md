@@ -1,6 +1,6 @@
 # ADR 0016 — Charte éthique
 
-- Statut : accepté (proposition v2, 2026-12-28, corrigée après la revue indépendante `docs/05-revues/revue-du-plan.md`)
+- Statut : accepté (proposition v2, 2026-12-28, corrigée après la revue indépendante `docs/05-revues/revue-du-plan.md`) ; amendé par l'ADR 0023 (point 4, élections)
 - Décideurs : porteur du projet ; rédigé avec l'appui d'agents de recherche et de revue
 
 ## Contexte

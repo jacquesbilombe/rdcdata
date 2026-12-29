@@ -5,26 +5,26 @@
 
 ## Décisions du porteur
 
-1. **rdcdata est-il formellement non commercial ?** Conditionne l'usage des données NC (D-PLACE, OMS, SlaveVoyages imputé, Meta RWI), de Google Earth Engine et de certaines API (03, 09, 11). Recommandation : non commercial au MVP, sans publicité.
-2. **Licence des données produites par rdcdata** (tables de correspondance, harmonisations, faits historiques) : CC BY 4.0 (proposé) ou CC0 ? (06, 11)
-3. **Statut juridique** : ASBL congolaise + structure de soutien à l'étranger ? Lieu de résidence du porteur, tutelle (08).
-4. **Valider les 25 domaines de la taxonomie** avant de figer les slugs publics (07).
-5. **Variété de kikongo** (kikongo ya leta `ktu` proposé) et de tshiluba ; qui traduit et relit (05, 10).
-6. **Faits structurés de la couche connaissance en CC0** (exception à CC BY 4.0) pour pouvoir contribuer à Wikidata ? Cela interdit d'y mêler des sources NC (12).
+1. ~~**rdcdata est-il formellement non commercial ?**~~ Tranchée : oui (ADR 0023, point 1).
+2. ~~**Licence des données produites par rdcdata**~~ Tranchée : CC BY 4.0, faits du graphe en CC0 (ADR 0023, point 2).
+3. ~~**Statut juridique**~~ Tranchée pour l'instant : projet personnel ; ASBL congolaise à la recherche de financements, étape E9 (ADR 0023, point 11).
+4. ~~**Valider les 25 domaines de la taxonomie**~~ Tranchée : validés, taxonomie v1.0.0 (ADR 0023, point 3).
+5. **Langues** — tranchée pour le lancement : `fr`, `en`, `ln`, `sw-CD`, validées par le porteur (ADR 0023, point 8). Reste ouvert : relecteurs pour `ktu` et `lua`.
+6. ~~**Faits structurés de la couche connaissance en CC0**~~ Tranchée : oui, hors faits issus de sources NC ou SA (ADR 0023, point 2).
 7. **Images CC BY / CC BY-SA** : lien seulement (proposé) ou affichage avec attribution ? (12)
-8. **Épidémies** : publier par zone de santé (comme l'OMS) ou seulement par province ? (11)
-9. **Élections** : résultats seulement nationaux et provinciaux (proposé, rapport 11 rec. 7) ou aussi par circonscription ? (11, revue M14)
-10. **Financement et relève** : coût Workers Paid, temps de relecture humaine (7 à 18 jours-personne par annuaire), personnes de relève (revue §6).
+8. ~~**Épidémies**~~ Tranchée : par zone de santé, petits effectifs masqués (ADR 0023, point 6).
+9. **Élections** — tranchée : résultats CENI et autres sources, y compris par circonscription, avec les contestations, à l'étape E7 (ADR 0023, point 7). Reste ouvert : niveau du bureau de vote.
+10. **Financement et relève** — budget d'infrastructure approuvé pour E5 (ADR 0023, point 12) ; relève et financement à l'étape E9.
 
-27. **Classe de licence des indicateurs agrégés DHS** : l'API impose la citation, sans clause contre la redistribution des agrégats (03 §2.2) ; le rapport 06 classe DHS en `contractual` tant que les conditions complètes n'ont pas été lues (06 R2, Q5). Vingt des trente indicateurs du MVP en dépendent (feuille de route, E1).
-28. **Périmètre du MVP et calendrier** : avec ses portes, le plan place le MVP technique fin avril 2027 ; tenir le T1 2027 demande de réduire le périmètre (feuille de route, §2).
+27. ~~**Classe de licence des indicateurs agrégés DHS**~~ Tranchée : `open`, citation obligatoire, après lecture des conditions (ADR 0023, point 5).
+28. ~~**Périmètre du MVP et calendrier**~~ Tranchée : MVP complet, cible fin avril 2027 (ADR 0023, point 13).
 
 ## Démarches externes
 
-11. Convention de réutilisation avec l'**INS** (licence, fichiers Excel des annuaires, catalogue NADA) (06, 08, 10).
-12. **Avis juridique congolais** : ordonnance-loi 26/015 (diffusion par des tiers, visa statistique), Code du numérique art. 13, 15, 17, 186 (06).
+11. Convention de réutilisation avec l'**INS** — reportée à l'étape E9 (ADR 0023, point 11) (licence, fichiers Excel des annuaires, catalogue NADA) (06, 08, 10).
+12. **Avis juridique congolais** — reporté à la recherche de financements (ADR 0023, point 11) ; en attendant, seules les sources sous licence explicite sont publiées. Points à couvrir : ordonnance-loi 26/015 (diffusion par des tiers, visa statistique), Code du numérique art. 13, 15, 17, 186 (06).
 13. Demandes écrites : **ACLED**, SIPRI, COW, base de surveillance de la maladie du sommeil ; conventions **SNIS/DHIS2**, **BCC** (scraping interdit) (03, 11).
-14. Comité de relecture **éthique** et conseil scientifique : composition (05, 08).
+14. Comité de relecture **éthique** et conseil scientifique : composition (05, 08). Reportés ; en attendant, pas de contenu « élevé » ou « sévère », thèmes sensibles relus par le porteur (ADR 0023, point 11).
 
 ## Vérifications techniques restantes
 

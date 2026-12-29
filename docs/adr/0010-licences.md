@@ -1,6 +1,6 @@
 # ADR 0010 — Politique de licences et d'attribution
 
-- Statut : accepté (proposition v1, 2026-12-28)
+- Statut : accepté (proposition v1, 2026-12-28) ; amendé par l'ADR 0023 (contenus produits par rdcdata, projet non commercial)
 - Décideurs : porteur du projet ; rédigé avec l'appui d'agents de recherche
 
 ## Contexte

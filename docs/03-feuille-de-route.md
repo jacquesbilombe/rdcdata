@@ -34,7 +34,7 @@ flowchart LR
   E2 --> E5["E5 Préproduction<br/>(staging)"]
   E3 --> E5
   E4 --> E5
-  E5 --> P{{"Porte de mise en ligne<br/>avis juridique · éditeur identifié ·<br/>accord du porteur"}}
+  E5 --> P{{"Porte de mise en ligne<br/>sources sous licence explicite ·<br/>accord du porteur"}}
   P --> E6["E6 Mise en ligne<br/>du MVP"]
   E6 --> E7["E7 Ouverture<br/>et diffusion"]
   E6 --> E8["E8 Extraction<br/>documentaire"]
@@ -62,19 +62,17 @@ gantt
   E8 Extraction documentaire       :e8, 2027-05-31, 2028-06-30
   E9 Ancrage institutionnel        :e9, 2028-01-01, 2028-12-31
   E10 Profondeur et échelle        :e10, 2029-01-01, 2030-12-31
-  section Démarches longues
-  Avis juridique congolais         :crit, j1, 2027-01-11, 10w
-  Entité juridique                 :j2, 2027-01-11, 2027-06-30
-  INS contacts puis convention     :j3, 2027-01-11, 2028-06-30
+  section Démarches (au moment du financement)
+  ASBL, avis juridique, INS        :j1, 2028-01-01, 2028-12-31
 ```
 
 **Le MVP technique peut être prêt fin avril 2027, un mois après la cible du T1 2027** : la préproduction ne
 commence qu'une fois E2, E3 et E4 terminées. Tenir le T1 demanderait de réduire le MVP (moins d'indicateurs, pas de
-carte) ; c'est une décision du porteur en E1. **La mise en ligne dépend en plus de démarches que le projet ne
-maîtrise pas.** L'avis d'un juriste congolais est exigé avant toute mise en ligne publique (rapport 06, préambule et
-R7.3 ; ADR 0017). Si cet avis manque à la fin de E5, le MVP reste en préproduction : on ne publie pas sans lui. Ces
-démarches partent donc dès E1. L'entité juridique n'est pas exigée pour la mise en ligne si l'avis admet un
-éditeur en nom propre ; elle l'est pour signer la convention INS (08 R12).
+carte) ; c'est une décision du porteur en E1. Le porteur a retenu le MVP complet (ADR 0023, point 13).
+
+Le projet est mené pour l'instant comme un projet personnel, sans entité ni avis juridique ; l'ASBL, l'avis
+juridique et la convention INS viennent avec la recherche de financements, en E9 (ADR 0023, point 11). En attendant,
+**le site publié ne redistribue que des sources dont la licence l'autorise expressément.**
 
 ## 3. Étapes
 
@@ -91,7 +89,7 @@ longues.
 
 **Entrées** : E0.
 
-**Décisions du porteur** (chacune devient un ADR ou complète un ADR existant) :
+**Décisions du porteur** — **prises le 2026-12-29, voir l'ADR 0023** (le tableau garde le contexte de chacune) :
 
 | Décision | Ce qu'elle débloque | Réf. |
 |---|---|---|
@@ -108,23 +106,23 @@ longues.
 | Budget : Workers Paid (5 $/mois), domaine, temps de relecture humaine | E5, E8 | Q10 ; 08 R15, §2.5.3 |
 | Périmètre du MVP si le T1 2027 doit être tenu (voir §2) | calendrier | — |
 
-**Démarches externes lancées** (le porteur envoie ; les modèles de lettres sont préparés dans le dépôt) :
+**Démarches** :
 
-- avocat congolais : avis sur l'ordonnance-loi 26/015 (diffusion par des tiers, visa statistique), le Code du
-  numérique (art. 3, 13, 15, 17, 186) et l'art. 28 de l'ordonnance-loi 86-033 ; validation du statut juridique
-  (06 R7.3 ; 08 §2.5.1) ;
-- INS : premier contact, demande des fichiers Excel des annuaires (06 R7.1 ; 08 R14) ;
-- comptes et clés gratuits : clé API DHS et compte ERA5/CDS pour E2, jeton UCDP pour E3 (03 §2.11-2.12) ;
-- un historien pour relire l'axe des périodes (bornes de l'EIC, dates 1996-2006 marquées « ? ») (05 Q1-Q2, Q10) ;
-- constitution d'un **comité de relecture** unique pour le MVP, éthique et éditorial à la fois (voir annexe A, point 3) ;
-- recherche de locuteurs pour le glossaire statistique (environ 300 termes en 4 langues), préalable à toute
-  traduction (10 R13 ; 05 §3d.5).
+- comptes et clés gratuits, créés par le porteur : clé API DHS et compte ERA5/CDS pour E2, jeton UCDP pour E3
+  (03 §2.11-2.12) ;
+- glossaire statistique (environ 300 termes en 4 langues), traduit par IA et validé par le porteur (10 R13 ;
+  ADR 0023, point 8) ;
+- un historien pour relire l'axe des périodes (bornes de l'EIC, dates 1996-2006 marquées « ? ») (05 Q1-Q2, Q10),
+  si possible ; sinon l'axe est publié avec ses incertitudes signalées ;
+- reportés à la recherche de financements (E9) : avis juridique, ASBL, convention INS, comité de relecture et
+  conseil scientifique (ADR 0023, point 11).
 
 **Porte de sortie** :
 
-- [ ] chaque décision ci-dessus est écrite (ADR accepté ou question ouverte close) ;
-- [ ] la liste des indicateurs du MVP est dans le catalogue (collection `profils-provinciaux`) ;
-- [ ] les démarches sont envoyées, avec date et destinataire notés dans `docs/04-questions-ouvertes.md`.
+- [x] chaque décision ci-dessus est écrite (ADR 0023, 2026-12-29) ;
+- [x] la liste des indicateurs du MVP est écrite (ADR 0023, annexe) ; la collection `profils-provinciaux` se
+      construit en E2 avec les agrégats ;
+- [ ] clés DHS et UCDP et compte ERA5/CDS créés par le porteur.
 
 **Hors périmètre** : tout code de production ; toute ressource Cloudflare distante.
 
@@ -151,6 +149,7 @@ sources NC).
   en CI (06 R13) ; seuils de publication proposés par le rapport 09 (couverture < 0,5 : non publié ; < 0,9 :
   alerte ; écart entre sources > 30 % : documenté), à fixer avec un statisticien (09 §3.B étape 6, Q5) ;
 - chefs-lieux des provinces (seconde passe, ADR 0022 §2) et contrôle des orphelins entre bases ;
+- superficies tirées de la variante `_em` de la COD-AB (ADR 0023, point 10), source indiquée ;
 - test d'unicité de la clé canonique des séries (01 §4.4) ;
 - notes visibles sur COD-PS 2020 (la somme des tranches d'âge s'écarte du total par sexe, jusqu'à 6,97 %)
   (01 §4.5) ;
@@ -163,8 +162,8 @@ sources NC).
 - [ ] aucune source sans fiche de licence datée ; aucune source `link_only` ou `none` servie en masse ;
 - [ ] les divergences entre sources sont affichées (population : COD-PS, WOPR, Banque mondiale), jamais arbitrées
       en silence (ADR 0011) ;
-- [ ] les indicateurs de thèmes sensibles (personnes déplacées P10, et IPC ou UCDP s'ils sont pris en réserve) sont
-      relus par le comité de relecture (07 R8.6) ;
+- [ ] les indicateurs de thèmes sensibles (personnes déplacées P10) sont relus par le porteur, en attendant un
+      comité de relecture (07 R8.6 ; ADR 0023, point 11) ;
 - [ ] toutes les vérifications passent : catalogue, tests, `etl:dry`, réexécution identique ;
 - [ ] revue indépendante par un agent, constats traités.
 
@@ -177,8 +176,8 @@ provinces, E7) ; ACLED (exclu sans accord écrit, ADR 0010) ; SNIS/DHIS2 (conven
 **Objectif** : publier un premier socle historique et des fiches de connaissance relus, sans aucune entorse à la
 charte éthique (ADR 0016).
 
-**Entrées** : historien et comité de relecture identifiés (sans comité, seuls les contenus de sensibilité faible ou
-modérée sortent) ; jeton UCDP ; décisions sur la granularité et la licence des faits (E1).
+**Entrées** : jeton UCDP ; décisions sur la granularité et la licence des faits (ADR 0023). Sans comité de
+relecture, seuls les contenus de sensibilité faible ou modérée sortent (ADR 0023, point 11).
 
 **Livrables** :
 
@@ -208,7 +207,7 @@ modérée sortent) ; jeton UCDP ; décisions sur la granularité et la licence d
       interne ;
 - [ ] aucun décompte rattaché à un peuple, aucun lieu plus fin que la province pour un événement violent de moins
       de 20 ans (vérifié par des tests) ;
-- [ ] l'axe des périodes porte la mention de relecture de l'historien ;
+- [ ] l'axe des périodes porte la mention de relecture de l'historien, ou ses incertitudes sont signalées ;
 - [ ] revue indépendante, constats traités.
 
 **Hors périmètre** : V-Dem, résultats électoraux, PA-X (E7) ; musées, musique, cuisine (E7 et après) ; contenu sur
@@ -218,8 +217,7 @@ les peuples autochtones avant la consultation prévue par CARE et la loi 22/030 
 
 **Objectif** : un site lisible sur un téléphone d'entrée de gamme, où chaque chiffre montre sa source.
 
-**Entrées** : forme des données de E2 et E3 ; taxonomie v1.0.0 (E1) ; glossaire relu pour toute langue autre que le
-français et l'anglais (sinon interface en français et en anglais seulement).
+**Entrées** : forme des données de E2 et E3 ; taxonomie v1.0.0 (E1) ; glossaire validé par le porteur.
 
 **Livrables** :
 
@@ -233,8 +231,8 @@ français et l'anglais (sinon interface en français et en anglais seulement).
   (06 R4, R16 ; 08 R7) ;
 - formulaire public de signalement et journal des corrections (ADR 0016 point 11), sans compte ; la page
   confidentialité décrit les données recueillies (06 §2.1.5) ;
-- langues : contenu en français et en anglais ; interface en lingala et en swahili seulement si les libellés sont
-  relus par des locuteurs (ADR 0015 ; annexe A, point 5) ;
+- langues : interface et pages principales en français, anglais, lingala et swahili, traduites par IA et validées
+  par le porteur ; nombres au format `fr-CD` (anglais : format anglais) (ADR 0023, points 8 et 9) ;
 - description OpenAPI de l'API v1.
 
 **Porte de sortie** :
@@ -244,7 +242,7 @@ français et l'anglais (sinon interface en français et en anglais seulement).
       (06 R18) ;
 - [ ] audit WCAG 2.2 AA sans défaut bloquant ;
 - [ ] avertissement « rdcdata n'est pas une autorité statistique » présent partout (ADR 0017) ;
-- [ ] aucun libellé inventé dans une langue non relue.
+- [ ] aucun libellé publié sans validation du porteur.
 
 **Hors périmètre** : comptes utilisateurs, cookies (06 §2.1.5) ; comparateur, cartes interactives complètes,
 graphiques intégrables (E7).
@@ -254,7 +252,7 @@ graphiques intégrables (E7).
 **Objectif** : prouver sur Cloudflare, hors production, ce que le local ne peut pas prouver.
 
 **Entrées** : E2, E3, E4 terminées ; **accord explicite du porteur** pour créer les ressources distantes ;
-Workers Paid souscrit par le porteur ; domaine `rdcdata.org` comme zone Cloudflare (02 R15, §5.8), ce qui ne publie
+Workers Paid souscrit par le porteur (budget approuvé, ADR 0023 point 12) ; domaine `rdcdata.org` comme zone Cloudflare (02 R15, §5.8), ce qui ne publie
 rien à l'adresse du domaine. `CLAUDE.md` interdit aux agents toute commande `--remote` : le porteur lance lui-même
 les commandes distantes, ou modifie `CLAUDE.md` pour le seul environnement de staging.
 
@@ -286,8 +284,9 @@ en lecture D1, Workflows Python, AI Search) (02 §4.4).
 
 Tous ces points sont requis, sans exception :
 
-- [ ] avis juridique congolais favorable, ou conditions qu'il pose remplies ;
-- [ ] éditeur identifié pour les mentions légales (entité, ou porteur en nom propre si l'avis l'admet) ;
+- [ ] seules des sources sous licence explicite sont redistribuées ; aucun chiffre tiré d'un document sans
+      licence (ADR 0023, point 11) ;
+- [ ] éditeur identifié dans les mentions légales (le porteur, en nom propre) ;
 - [ ] pages licences, mentions légales, confidentialité et charte publiées en français ;
 - [ ] formulaire de signalement et journal des corrections en service ;
 - [ ] **accord explicite du porteur**, donné pour cette mise en ligne précise (`CLAUDE.md`).
@@ -320,8 +319,8 @@ Tous ces points sont requis, sans exception :
   journalistes ; 2 ou 3 protocoles avec des médias de vérification (08 §3c) ;
 - comparateur des sources de population (09 R2 ; 03 R8) ; tables 11 → 26 provinces et découpage adm-1988, puis
   séries EDS 2007 et 2013-14 (03 R3 ; 04 R4) ;
-- histoire et connaissance : V-Dem (jeu séparé, CC BY-SA), résultats électoraux nationaux et provinciaux avec les
-  contestations documentées, PA-X si non commercial (11 P1) ; musées CC0, MusicBrainz, OpenAlex (12 P2) ;
+- histoire et connaissance : V-Dem (jeu séparé, CC BY-SA), résultats électoraux de la CENI et des autres sources,
+  y compris par circonscription, côte à côte avec les contestations (ADR 0023, point 7), PA-X (11 P1) ; musées CC0, MusicBrainz, OpenAlex (12 P2) ;
 - langues `ktu` et `lua` dès que des traducteurs sont trouvés (ADR 0015) ;
 - candidature au registre des biens publics numériques (DPG) (08 §2.4).
 
@@ -331,7 +330,8 @@ Tous ces points sont requis, sans exception :
 
 **Objectif** : publier des chiffres tirés de PDF sans jamais publier un chiffre faux.
 
-**Entrées** : porte de sortie de E6 ; avis juridique sur la republication des PDF ; relecteurs disponibles (le coût est humain :
+**Entrées** : porte de sortie de E6 ; pour publier des chiffres de PDF sans licence, l'avis juridique (E9) ou une
+autorisation de la source ; relecteurs disponibles (le coût est humain :
 7 à 10 jours-personne par annuaire natif, 12 à 18 par annuaire scanné, rapport 10 §3(d)).
 
 **Livrables** :
@@ -352,7 +352,7 @@ Tous ces points sont requis, sans exception :
 
 **Objectif** : donner au projet une gouvernance qui survit à son porteur.
 
-**Livrables** : convention avec l'INS (licence de republication, circuit de relecture, siège d'observateur)
+**Livrables** : ASBL de droit congolais et avis juridique (ADR 0023, point 11) ; convention avec l'INS (licence de republication, circuit de relecture, siège d'observateur)
 (08 R14) ; conseil scientifique de 5 à 7 membres, dont au moins la moitié en RDC (08 R16) ; convention SNIS/DHIS2
 pour le niveau zone de santé ; plus de 100 indicateurs ; export SDMX-CSV ; paquets Python et R ; premier financement
 pluriannuel (08 R13), en visant qu'aucun bailleur ne dépasse 40 % en 2030 (08 §3c).
@@ -374,17 +374,13 @@ grille ODIN (08 §3c).
 
 ```mermaid
 flowchart LR
-  J["Avis juridique congolais"] --> PG{{"Mise en ligne"}}
-  J --> PDF["Chiffres tirés de PDF<br/>(ECVM, budget, INS)"]
-  ENT["Entité juridique<br/>(ou éditeur en nom propre)"] -.-> PG
-  ENT --> INS["Convention INS"]
+  J["Avis juridique congolais (E9)"] --> PDF["Chiffres tirés de PDF<br/>sans licence (ECVM, budget, INS)"]
+  ENT["ASBL (E9)"] --> INS["Convention INS"]
   INS --> ANN["Annuaires INS<br/>en masse"]
-  NC["Décision non commerciale"] --> SNC["Sources NC<br/>(OMS, FMI, PA-X…)"]
-  CC0["Licence des faits"] --> WD["Contributions Wikidata"]
   CR["Comité de relecture"] --> SENS["Contenus sensibles"]
   HIST["Historien"] --> PER["Axe des périodes"]
   TRAD["Traducteurs ln, sw, ktu, lua"] --> UI["Interface multilingue"]
-  PAY["Workers Paid + domaine"] --> STG["Préproduction"]
+  PAY["Workers Paid + domaine<br/>(budget approuvé)"] --> STG["Préproduction"]
   SNIS["Convention SNIS"] --> ZS["Niveau zone de santé"]
 ```
 
@@ -392,7 +388,7 @@ flowchart LR
 
 | Risque | Étape | Parade | Réf. |
 |---|---|---|---|
-| Avis juridique tardif ou défavorable | porte de mise en ligne | démarche lancée en E1 ; MVP limité aux sources ouvertes | 06 R7.3 |
+| Ordonnance-loi 26/015 ou Code du numérique applicables sans avis juridique | E6 | seules les sources sous licence explicite ; avis juridique en E9 | 06 R7.3 ; ADR 0023 |
 | Confusion avec la statistique officielle, conflit avec l'INS | E4, E6 | avertissement permanent, badges, contact INS dès E1 | ADR 0017 ; 06 risque 7 |
 | Relecteurs indisponibles | E3, E8 | publier moins, mais relu ; erreurs-tests injectées dans la file | 10 §4.9 ; 12 §4 |
 | Instrumentalisation ethnique ou politique | E3, E7 | charte éthique testée en CI | ADR 0016 |
@@ -416,12 +412,13 @@ flowchart LR
    `territoire` (rapport 04, le référentiel est dans `catalogue`), `history` (rapport 05), `rdcdata-sources`
    (rapport 12).
 2. **Clé territoriale** : l'identifiant interne stable (ADR 0005), jamais un P-code (contre 02 §R3).
-3. **Instances de relecture** : un seul comité de relecture au MVP, éthique et éditorial (rapports 05 Q8 et
-   07 R8.6) ; le conseil scientifique (08 R16) vient en E9.
+3. **Instances de relecture** : un seul comité de relecture, éthique et éditorial (rapports 05 Q8 et 07 R8.6),
+   constitué avec la recherche de financements ; d'ici là, le porteur relit et les contenus « élevés » ou
+   « sévères » attendent (ADR 0023) ; le conseil scientifique (08 R16) vient en E9.
 4. **Épidémies au MVP** : catalogue des épisodes seulement (rapport 11) ; l'extraction hebdomadaire des rapports
    de situation (rapport 09) exige la chaîne de relecture de E8 (rapport 10).
-5. **Langues au lancement** : contenu en français et en anglais ; lingala et swahili pour l'interface seulement
-   après relecture par des locuteurs (05, 07) ; les pages légales en quatre langues (06 R6) suivent la même règle.
+5. **Langues au lancement** : français, anglais, lingala et swahili, validés par le porteur, locuteur des quatre
+   langues (ADR 0023, point 8).
 6. **INS et téléchargement en masse** : sans convention, les données INS restent de classe `unknown` (affichage
    avec « droits réservés », pas d'export en masse) (06 R2) ; le MVP ne redistribue en masse que des sources
    ouvertes (contre l'ordre du rapport 08 §3c).

@@ -1,6 +1,6 @@
 # ADR 0017 — Positionnement : référence non officielle, complémentaire de l'INS
 
-- Statut : accepté (proposition v1, 2026-12-28)
+- Statut : accepté (proposition v1, 2026-12-28) ; amendé par l'ADR 0023 (avis juridique avant mise en ligne)
 - Décideurs : porteur du projet ; rédigé avec l'appui d'agents de recherche
 
 ## Contexte
