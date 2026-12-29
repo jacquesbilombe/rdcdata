@@ -13,11 +13,12 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from . import periods
+from . import cache
 from .cache import Cached
 from .catalog import Catalog
 from .series import DIR as SERIES_DIR
 from .series import Registry, series_key
-from .sources import bcc, fmi, hdx, worldbank
+from .sources import bcc, budget, fmi, hdx, worldbank
 from .territory import Territory
 
 NULLS = {None, "", "<Null>", "NULL", "..", "-"}
@@ -145,8 +146,38 @@ class Builder:
                 out.append((cols[col]["variable"], {}, unit, period, round(value, 6) if facteur != 1 else value, c))
         return out, files
 
+    def _rows_budget_esb(self, a: dict) -> tuple[list[tuple], list[tuple[str, Cached]]]:
+        """États de suivi budgétaire en PDF : une situation (cumul depuis janvier) par URL ; libellés → provinces."""
+        ex, src = a["extraction"], a["sources"][0]["id"]
+        provinces = {budget.normaliser(u["name"]): u["id"] for u in self.t.units if u["kind"] == "province"}
+        provinces |= {budget.normaliser(k): v for k, v in (ex.get("alias") or {}).items()}
+        hors = {budget.normaliser(x) for x in ex.get("hors_provinces") or []}
+        out, files, periodes = [], [], set()
+        for url in ex["etats"]:
+            c = cache.fetch(url, refresh=self.refresh)
+            files.append((src, c))
+            try:
+                e = budget.lire(c.path)
+            except budget.LectureError as err:
+                raise QualityError(f"Agrégat {a['id']} : {err}") from None
+            if f"/esb{e.exercice}/" not in url or e.periode in periodes:
+                raise QualityError(f"Agrégat {a['id']} : situation {e.periode} inattendue pour {url}")
+            periodes.add(e.periode)
+            vues = set()
+            for lib, cols in e.lignes.items():
+                n = budget.normaliser(lib)
+                if n in hors:
+                    continue
+                if n not in provinces:
+                    raise QualityError(f"Agrégat {a['id']} : {e.periode}, libellé « {lib} » sans province")
+                vues.add(provinces[n])
+                out += [(var, {}, provinces[n], e.periode, cols[col], c) for col, var in ex["montants"].items() if col in cols]
+            if len(vues) != 26:
+                raise QualityError(f"Agrégat {a['id']} : {e.periode}, {len(vues)} provinces au lieu de 26")
+        return out, files
+
     ADAPTERS = {"hdx.cod_ps": _rows_hdx_cod_ps, "banque_mondiale.wdi": _rows_wdi, "fmi.sdmx": _rows_fmi,
-                "bcc.export_manuel": _rows_bcc}
+                "bcc.export_manuel": _rows_bcc, "budget.esb_transferts": _rows_budget_esb}
 
     # -- construction -----------------------------------------------------------------
     def build(self, a: dict) -> Built:

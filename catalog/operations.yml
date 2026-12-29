@@ -1,5 +1,6 @@
 operations:
   - {id: cod-ps, titre: Statistiques de population infranationales (COD-PS), type: estimation, producteur: ocha}
   - {id: fmi-sdmx, titre: "Statistiques du FMI (taux de change, statistiques monétaires et financières)", type: compilation, producteur: fmi}
+  - {id: budget-esb, titre: États de suivi budgétaire du ministère du Budget, type: compilation, producteur: ministere-budget, periodicite: M}
   - {id: bcc-statistiques, titre: Statistiques de la Banque centrale du Congo (exports manuels), type: compilation, producteur: bcc, periodicite: M}
   - {id: wdi, titre: Indicateurs du développement dans le monde, type: compilation, producteur: banque-mondiale, periodicite: A}

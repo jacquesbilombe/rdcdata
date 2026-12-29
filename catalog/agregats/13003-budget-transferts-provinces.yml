@@ -1,0 +1,48 @@
+id: 13003
+code: transferts-provinces
+titre: Charges transférées aux provinces — crédits votés, engagements et paiements
+operation: budget-esb
+base: economie
+theme_principal: finances.budget-etat
+themes_secondaires: [finances.budget-etat.finances-provinciales, finances.budget-etat.execution-budgetaire]
+periodicite: irregulier
+nature: officiel
+statut: brouillon
+traitement: {niveau: mineur, description: "Montants lus dans les PDF du ministère du Budget, contrôlés contre la ligne TOTAL GENERAL ; libellés rattachés aux 26 provinces."}
+statut_obs_defaut: P
+sources:
+  - {id: budget.execution-transferts, role: principale}
+variables: [transferts_provinces_credits_votes, transferts_provinces_engagements, transferts_provinces_paiements]
+dimensions: []
+niveaux: [{niveau: ADM1, decoupage: adm-2015}]
+notes:
+  - type: methodologie
+    texte: >-
+      États de suivi budgétaire (ESB) des charges transférées en province, publiés en PDF sur
+      https://budget.gouv.cd/execution-mensuelle/. La période est le mois de la situation (2024-12 = exécution
+      au 31 décembre 2024) ; engagements et paiements sont cumulés depuis le début de l'exercice. Toutes les
+      situations sont publiées comme provisoires. Retenues : décembre 2020 à 2024 (exercices complets), août 2025
+      (dernière situation publiée de 2025) et septembre 2026. Les « Services Centraux » (ligne 00, depuis 2025)
+      ne sont pas une province : ils sont exclus des observations mais comptés dans le contrôle des totaux.
+  - type: methodologie
+    texte: >-
+      Les paiements de certaines provinces dépassent leurs crédits votés : 9 provinces en 2020, 12 en 2021, 3 en
+      2022, 2 en 2023, aucune en 2024 ; 3 dès août 2025 et 2 à fin septembre 2026 (rapport 13 §3.3).
+extraction:
+  adaptateur: budget.esb_transferts
+  territoire: {unite: cd}
+  montants:
+    credits_votes: transferts_provinces_credits_votes
+    engagements: transferts_provinces_engagements
+    paiements: transferts_provinces_paiements
+  alias:
+    VILLE-PROVINCE DE KINSHASA: cd.prov.kinshasa
+  hors_provinces: [Services Centraux]
+  etats:
+    - https://budget.gouv.cd/wp-content/uploads/execution/esb2020/decembre/transfert/esb_charges_trans_par_province.pdf
+    - https://budget.gouv.cd/wp-content/uploads/execution/esb2021/decembre/transfert/esb_charges_trans_par_province.pdf
+    - https://budget.gouv.cd/wp-content/uploads/execution/esb2022/decembre/transfert/esb_charges_trans_par_province.pdf
+    - https://budget.gouv.cd/wp-content/uploads/execution/esb2023/decembre/transfert/esb_charges_trans_par_province.pdf
+    - https://budget.gouv.cd/wp-content/uploads/execution/esb2024/decembre/transfert/esb_charges_trans_par_province.pdf
+    - https://budget.gouv.cd/wp-content/uploads/execution/esb2025/aout/transfert/esb_charges_trans_par_province.pdf
+    - https://budget.gouv.cd/wp-content/uploads/execution/esb2026/septembre/transfert/esb_charges_trans_par_province.pdf

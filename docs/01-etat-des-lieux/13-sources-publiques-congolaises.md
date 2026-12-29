@@ -170,9 +170,19 @@ Défauts trouvés :
 par province, par province et rubrique, par rubrique, par rubrique et province. Modèle d'adresse :
 `/wp-content/uploads/execution/esb{année}/{mois}/transfert/esb_charges_trans_par_province.pdf`.
 
-Disponibilité des transferts par province : 2024, les douze mois (décembre = exercice complet) ; 2025, janvier,
-février, mars, juillet et août seulement, puis une situation « format FMI » au 31 décembre 2025 sans détail
-provincial ; 2026, rien. Années 2019 à 2023 : pages présentes, non ouvertes.
+Disponibilité des transferts par province (pages de tous les exercices relues le 2026-12-29, une requête par
+page) :
+
+| Exercice | Situations « par province » publiées |
+|---|---|
+| 2019 | aucune |
+| 2020 | juillet à décembre |
+| 2021 | janvier à décembre sauf septembre |
+| 2022 | les douze mois |
+| 2023 | décembre seulement (plus janvier 2024, rangé sur la page 2023) |
+| 2024 | les douze mois |
+| 2025 | janvier, février, mars, juillet, août ; puis une situation « format FMI » au 31/12/2025 sans détail provincial |
+| 2026 | mars, avril, juin, juillet, août, septembre |
 
 PDF lu : exécution au 31/08/2025, situation provisoire (2 pages, produit par « Microsoft: Print To PDF »,
 **texte extractible**, pas de scan). Une ligne par province (26, numérotées 01 à 26) et une ligne « Services
@@ -185,8 +195,28 @@ Conséquences :
 - les montants sont cumulés : un mois se déduit par différence entre deux situations ;
 - « situation provisoire » : la version définitive peut différer ; garder la date de publication ;
 - noms de provinces en majuscules (« VILLE-PROVINCE DE KINSHASA ») : rapprochement avec le registre territorial ;
-- extraction en E8 (PDF natif, contrôle des totaux automatique) ; fiche au catalogue `budget.execution-transferts`
-  (statut `prevu`, licence non spécifiée, `link_only`, ADR 0024).
+- fiche au catalogue `budget.execution-transferts` (licence non spécifiée, `link_only`, ADR 0024).
+
+**Extraction (agrégat 13003, 2026-12-29).** Sept situations retenues : décembre 2020 à 2024, août 2025 et
+septembre 2026 ; crédits votés, engagements et paiements des 26 provinces (546 observations, statut
+« provisoire »). La mise en page change selon l'année : page tournée de 90° en 2020 et 2022, colonnes
+« Prév. Lin. » ou « Créd. Après Vir. », « Transfert » (2020-2021) ou « Paiements ». La lecture se fait donc sur la
+position de chaque mot (pdfplumber) et non sur le texte brut, qui colle des colonnes voisines en 2021. Pour
+chaque colonne, la somme des lignes doit égaler le TOTAL GENERAL (écart constaté : 5 CDF au plus) ; sinon l'ETL
+s'arrête.
+
+| Situation | Crédits votés | Engagements | Paiements | Part de Kinshasa dans les paiements | Provinces payées au-delà des crédits votés |
+|---|---|---|---|---|---|
+| 2020-12 | 2 055 | 2 443 | 2 104 | 28,7 % | 9 |
+| 2021-12 | 2 530 | 2 823 | 2 564 | 26,2 % | 12 |
+| 2022-12 | 4 059 | 3 224 | 2 979 | 23,2 % | 3 |
+| 2023-12 | 6 646 | 3 744 | 3 369 | 21,8 % | 2 |
+| 2024-12 | 7 426 | 4 181 | 3 599 | 23,9 % | 0 |
+| 2025-08 | 5 944 | 5 110 | 3 889 | 28,4 % | 3 |
+| 2026-09 | 6 564 | 6 387 | 4 541 | 28,1 % | 2 |
+
+Milliards de CDF courants, total général (services centraux compris en 2025-2026). Le titre de la situation de
+septembre 2026 porte la date « 31/09/2026 », qui n'existe pas ; seul le mois est retenu.
 
 ## 4. Voies internationales, plus sûres juridiquement
 

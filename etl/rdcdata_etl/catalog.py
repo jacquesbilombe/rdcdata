@@ -238,6 +238,8 @@ def validate(cat: Catalog) -> list[str]:
             need(req.get("source", a["sources"][0]["id"]) in agg_srcs, f"{f} : requête {req.get('flux')} → source hors agrégat")
             for code, var in (req.get("series") or {}).items():
                 need(var in a["variables"], f"{f} : série {code} → variable hors agrégat")
+        for col, var in (a["extraction"].get("montants") or {}).items():
+            need(var in a["variables"], f"{f} : montant {col} → variable hors agrégat")
         for nom, spec in (a["extraction"].get("fichiers") or {}).items():
             for col, c in (spec.get("colonnes") or {}).items():
                 need(c.get("variable") in a["variables"], f"{f} : {nom}, colonne {col} → variable hors agrégat")

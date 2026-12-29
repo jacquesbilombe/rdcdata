@@ -194,6 +194,6 @@ sources:
     avertissements: >-
       PDF natifs mensuels, montants cumulés depuis janvier, en CDF, par province (26 et services centraux) :
       crédits votés, prévisions, engagements, liquidations, ordonnancements, paiements. Situations provisoires.
-      Complet pour 2024 ; 2025 partiel (janvier-mars, juillet-août). Extraction en E8 avec contrôle des totaux
-      (rapport 13 §3.3).
+      Situations de décembre publiées pour 2020 à 2024 (pas 2019) ; 2025 s'arrête à août ; 2026 à septembre.
+      Extraites par l'agrégat 13003 avec contrôle des totaux (rapport 13 §3.3).
 
