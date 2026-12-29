@@ -19,7 +19,7 @@ premier niveau de `vocabulaires.yml` sont les noms des tables `ref_*` (identifia
 | `operations.yml`, `methodes.yml` | opérations statistiques, méthodes versionnées | `operation`, `method` |
 | `periodes.yml` | périodes historiques (EDTF) | `historical_period` |
 | `territoire/niveaux.yml`, `territoire/decoupages.yml` | niveaux et versions de découpage | `territorial_level`, `division_version` |
-| `territoire/unites-codab.csv` | **registre** des unités : identifiant interne ↔ P-codes (généré, relu dans git) | `unit`, `unit_code`, `unit_name`, `unit_membership` |
+| `territoire/unites-codab.csv` | **registre** des unités : identifiant interne ↔ P-code COD-AB 2026 et code GRID3 (généré, relu dans git) | `unit`, `unit_code`, `unit_name`, `unit_membership` |
 | `plages-agregats.yml` | plage d'identifiants d'agrégats par domaine | — (contrôle) |
 | `couverture.yml` | domaines demandés par le porteur → thèmes existants | — (contrôle CI) |
 | `agregats/*.yml` | un agrégat par fichier : thèmes, sources, variables, dimensions, niveaux, extraction, qualité, notes | `aggregate*`, `note*` |

@@ -1,5 +1,5 @@
-id,kind,name,pcode_codab_2026,pcode_v01
-cd,pays,République démocratique du Congo,COD,CD
+id,kind,name,pcode_codab_2026,pcode_grid3
+cd,pays,République démocratique du Congo,COD,
 cd.prov.kinshasa,province,Kinshasa,COD.001,CD10
 cd.prov.kongo-central,province,Kongo-Central,COD.002,CD20
 cd.prov.kwango,province,Kwango,COD.003,CD31

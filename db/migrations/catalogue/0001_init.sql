@@ -150,7 +150,7 @@ CREATE TABLE operation (                      -- opération statistique (enquêt
   description     TEXT
 );
 
--- ───────────────────────────── Concepts statistiques (SIDRA + SDMX, rapport 01, ADR 0004) ─────────────────────────────
+-- ───────────────────────────── Concepts statistiques (SDMX, rapport 01, ADR 0004) ─────────────────────────────
 
 CREATE TABLE unit_of_measure (id TEXT PRIMARY KEY, label TEXT NOT NULL, symbol TEXT);
 
@@ -256,7 +256,7 @@ CREATE TABLE unit_membership (                -- hiérarchies multiples et versi
 CREATE INDEX unit_membership_parent ON unit_membership(division_id, parent_id);
 CREATE TABLE unit_code (                      -- codes externes multiples et datés
   unit_id     TEXT NOT NULL REFERENCES unit(id),
-  system      TEXT NOT NULL,                  -- 'pcode_codab_2026','pcode_v01','iso3166_1','iso3166_2','hasc','m49',
+  system      TEXT NOT NULL,                  -- 'pcode_codab_2026','pcode_grid3','pcode_v01','iso3166_1','iso3166_2','hasc','m49',
                                               -- 'igc','ins','dhis2_uid','wikidata','osm_relation','grid3'
   code        TEXT NOT NULL,
   valid_from  TEXT NOT NULL DEFAULT '',       -- '' = inconnu (clé primaire non nulle)

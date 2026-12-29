@@ -1,4 +1,4 @@
-# ADR 0004 — Modèle statistique : SIDRA par la forme, SDMX par la rigueur, OWID par le pipeline
+# ADR 0004 — Modèle statistique : banque de tableaux, rigueur SDMX, pipeline reproductible
 
 - Statut : accepté (proposition v2, 2026-12-28, corrigée après la revue indépendante `docs/05-revues/revue-du-plan.md`)
 - Décideurs : porteur du projet ; rédigé avec l'appui d'agents de recherche et de revue

@@ -21,7 +21,7 @@ aucun portail gouvernemental de données ouvertes, dernier recensement en 1984, 
 
 | Couche | Contenu | Forme | Stockage | ADR |
 |---|---|---|---|---|
-| **Statistique** | séries chiffrées : population, santé, économie, mines, climat… | cube SIDRA/SDMX : agrégat × variable × classifications × territoire × période | D1 `stats` (bases logiques thématiques) | [0004](../adr/0004-modele-statistique.md) |
+| **Statistique** | séries chiffrées : population, santé, économie, mines, climat… | cube SDMX : agrégat × variable × classifications × territoire × période | D1 `stats` (bases logiques thématiques) | [0004](../adr/0004-modele-statistique.md) |
 | **Histoire** | séries « référence historique » (traite, recensements coloniaux, 1984…) | même cube, **base séparée** `histoire`, drapeau obligatoire | D1 `histoire` | [0018](../adr/0018-histoire-et-connaissance.md) |
 | **Connaissance** | personnes, œuvres, peuples (patrimoine), langues, conflits, épidémies, gouvernements, élections, traditions, plats, techniques, espèces, éléments géographiques, événements, lieux historiques | graphe d'entités, d'assertions et de bilans sourcés, aligné sur Wikidata (QID) | D1 `connaissance` | [0018](../adr/0018-histoire-et-connaissance.md) |
 

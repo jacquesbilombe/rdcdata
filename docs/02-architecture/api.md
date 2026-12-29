@@ -34,7 +34,7 @@ Décisions : [ADR 0019](../adr/0019-api-publique.md). Code : [`apps/api/src/`](.
 | `/v1/territories?level=&division=&parent=&q=` | unités territoriales (paginé) |
 | `/v1/territories/{id}` | fiche : codes externes datés, noms, appartenances, nombre d'enfants par niveau |
 | `/v1/territories/resolve?system=&code=[&all=true]` | code externe → identifiant interne (`system` obligatoire) ; attributions en vigueur, ou toutes avec `all=true` |
-| `/v1/territories/systems` | systèmes de codes connus (`pcode_codab_2026`, `pcode_v01`, `iso3166_1`, `m49`) |
+| `/v1/territories/systems` | systèmes de codes connus (`pcode_codab_2026`, `pcode_grid3`, `pcode_v01` pour le pays et les provinces, `iso3166_1`, `m49`) |
 | `/v1/sources[/{id}]` | sources, citation, attribution, licence ; fichiers téléchargés et agrégats alimentés |
 | `/v1/licences` | licences et conditions de redistribution |
 | `/v1/releases?aggregate=` · `/v1/releases/{id}` | millésimes ; le détail donne l'exécution ETL et les fichiers d'entrée (provenance) |

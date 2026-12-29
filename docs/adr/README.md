@@ -7,7 +7,7 @@ Format : [ADR 0001](0001-enregistrer-les-decisions.md). Les ADR 0001 à 0022 ont
 | 0001 | [Enregistrer les décisions d'architecture](0001-enregistrer-les-decisions.md) |
 | 0002 | [Langues du dépôt et des identifiants](0002-langues-du-depot-et-identifiants.md) |
 | 0003 | [Trois couches de contenu : statistique, histoire, connaissance](0003-trois-couches.md) |
-| 0004 | [Modèle statistique : SIDRA par la forme, SDMX par la rigueur, OWID par le pipeline](0004-modele-statistique.md) |
+| 0004 | [Modèle statistique : banque de tableaux, rigueur SDMX, pipeline reproductible](0004-modele-statistique.md) |
 | 0005 | [Référentiel territorial versionné à identifiants internes](0005-referentiel-territorial.md) |
 | 0006 | [Topologie des bases D1, de R2 et des environnements](0006-topologie-d1-r2.md) |
 | 0007 | [Millésimes et révisions : rien n'est écrasé](0007-millesimes-et-revisions.md) |

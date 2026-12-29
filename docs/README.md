@@ -16,7 +16,7 @@
 
 ## Rapports de l'état des lieux
 
-1. [Modèles statistiques](01-etat-des-lieux/01-modeles-statistiques.md) — IBGE/SIDRA, SDMX, OWID, INE, INSEE
+1. [Modèles statistiques](01-etat-des-lieux/01-modeles-statistiques.md) — portails statistiques nationaux et internationaux, SDMX, OWID
 2. [Plateforme Cloudflare](01-etat-des-lieux/02-plateforme-cloudflare.md) — D1, R2, Workers, Workflows, Containers
 3. [Sources de données](01-etat-des-lieux/03-sources-de-donnees.md) — 55 sources, 30 indicateurs MVP
 4. [Géographie et territoire](01-etat-des-lieux/04-geographie-territoire.md) — P-codes, découpages 1885-2015

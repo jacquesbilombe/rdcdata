@@ -8,7 +8,7 @@ Il faut une API stable, documentée et cacheable, utilisable par les développeu
 
 ## Décision
 REST JSON sous `/v1/`, chemins et champs en anglais (ADR 0002), décrite en OpenAPI.
-- Statistique : `/v1/themes`, `/v1/aggregates[/{id}[/data]]` (filtres variable × territoire × période × catégories à la SIDRA, vues plate et cube), `/v1/territories[/{id}]` (`?system=` obligatoire pour résoudre un code), `/v1/sources`, `/v1/licences`, `/v1/releases/{id}`, `/v1/periods`.
+- Statistique : `/v1/themes`, `/v1/aggregates[/{id}[/data]]` (filtres variable × territoire × période × catégories, sélection libre dans le tableau, vues plate et cube), `/v1/territories[/{id}]` (`?system=` obligatoire pour résoudre un code), `/v1/sources`, `/v1/licences`, `/v1/releases/{id}`, `/v1/periods`.
 - Histoire : `/v1/history/aggregates[/{id}[/data]]` ; chaque réponse porte `"status": "historical_reference"`.
 - Connaissance : `/v1/knowledge/entities[/{id}]`, `/v1/knowledge/entities/{id}/claims`, `/v1/knowledge/entities/{id}/estimates` ; seuls les contenus au statut « publié ».
 - Exports : CSV + `datapackage.json`, Parquet ; JSON Lines pour la connaissance ; SDMX-CSV en phase 2.

@@ -6,16 +6,19 @@ sources:
     producteur: ocha
     diffuseur: hdx
     titre: République démocratique du Congo — limites administratives (COD-AB)
-    citation: "OCHA, République démocratique du Congo – Subnational Administrative Boundaries (COD-AB), Humanitarian Data Exchange."
-    attribution: OCHA (COD-AB), via HDX
+    citation: "OCHA, République démocratique du Congo – Subnational Administrative Boundaries (COD-AB), Humanitarian Data Exchange ; d'après GRID3 COD – Health Areas (CIESIN, Columbia University ; MSPHP ; GRID3)."
+    attribution: "OCHA (COD-AB), via HDX ; données d'origine : CIESIN, Columbia University, MSPHP et GRID3 (CC BY 4.0)"
     url: https://data.humdata.org/dataset/cod-ab-cod
     licence: CC-BY-3.0-IGO
     type: compilation
     nature: administratif
     avertissements: >-
       Limites dérivées des aires de santé (GRID3), à afficher comme « limites indicatives ».
-      Conflit de licence : métadonnées CC BY-IGO, mentions CC BY 4.0 dans les avertissements — à clarifier avec OCHA.
-      Format des P-codes changé en 2026 (CD10 → COD.001) ; six codes de zones de santé réattribués.
+      Deux licences : le paquet HDX est publié par OCHA sous CC BY-IGO 3.0 ; les aires de santé dont tout dérive
+      sont sous CC BY 4.0 (GRID3). Toutes deux autorisent la redistribution et l'usage commercial avec attribution :
+      les deux attributions sont reprises (question ouverte 26).
+      Format des P-codes changé en 2026 (CD10 → COD.001) ; six codes de zones de santé v01 réattribués :
+      pcode_v01 n'est enregistré que pour le pays et les provinces.
   - id: hdx.cod-ps-cod
     producteur: ocha
     diffuseur: hdx

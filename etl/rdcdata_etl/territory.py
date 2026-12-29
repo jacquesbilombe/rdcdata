@@ -4,6 +4,15 @@ Les identifiants internes (`cd.prov.kinshasa`, `cd.zs.barumbu`…) sont attribu�
 le registre versionné `catalog/territoire/unites-codab.csv`. À chaque exécution, une unité de la COD-AB est
 retrouvée par son P-code actuel ; si le P-code est connu mais que le nom a changé, l'ETL s'arrête (un code
 réattribué ne doit jamais être rattaché en silence à une autre unité).
+
+Systèmes de codes enregistrés :
+- `pcode_codab_2026` : P-code de la COD-AB (format `COD.001.002`), clé du registre ;
+- `pcode_grid3` : code GRID3 / ministère de la Santé tel que livré dans la COD-AB 2026 (`adm*_srcid`, `CD7201`),
+  valable depuis cette édition ;
+- `pcode_v01` : P-code de la COD-AB v01, seulement pour le pays et les provinces, inchangés entre les deux éditions.
+  Aux niveaux inférieurs, des codes ont été réattribués (six zones de santé, Kolwezi créé, zones déplacées : voir
+  les avertissements du jeu de données) : un code v01 y désignerait parfois une autre unité. Ils ne seront
+  enregistrés qu'avec la table de correspondance v01 → 2026, quand un agrégat en aura besoin.
 """
 
 from __future__ import annotations
@@ -19,7 +28,8 @@ from .paths import CATALOG
 from .util import slugify, sql_lit
 
 REGISTRY = CATALOG / "territoire" / "unites-codab.csv"
-FIELDS = ["id", "kind", "name", "pcode_codab_2026", "pcode_v01"]
+FIELDS = ["id", "kind", "name", "pcode_codab_2026", "pcode_grid3"]
+V01_MAX_LEVEL = 1  # pcode_v01 enregistré jusqu'aux provinces seulement (voir plus haut)
 EXPECTED = {0: 1, 1: 26}
 
 # niveau COD-AB → (type d'unité, niveau territorial, découpage)
@@ -127,7 +137,8 @@ def build(xlsx: Path, *, source_id: str, update_registry: bool) -> Territory:
                 raise TerritoryError(f"COD-AB niveau {lvl} : ligne sans P-code ou sans nom ({pcode!r})")
             name = str(raw_name).strip()
             src = r.get(f"adm{lvl}_srcid")
-            legacy = "CD" if lvl == 0 else (str(src) if src else None)
+            grid3 = str(src) if (lvl > 0 and src) else None
+            v01 = "CD" if lvl == 0 else (grid3 if lvl <= V01_MAX_LEVEL else None)
             if lvl == 0:
                 name = "République démocratique du Congo"  # la COD-AB donne le nom anglais au niveau 0
             reg = by_pcode.get(pcode)
@@ -145,7 +156,7 @@ def build(xlsx: Path, *, source_id: str, update_registry: bool) -> Territory:
                 while uid in used:
                     uid, n = f"{base}-{n}", n + 1
                 used.add(uid)
-                reg = {"id": uid, "kind": kind, "name": name, "pcode_codab_2026": pcode, "pcode_v01": legacy or ""}
+                reg = {"id": uid, "kind": kind, "name": name, "pcode_codab_2026": pcode, "pcode_grid3": grid3 or ""}
                 registry.append(reg)
                 by_pcode[pcode] = reg
                 t.new_ids.append(uid)
@@ -162,8 +173,11 @@ def build(xlsx: Path, *, source_id: str, update_registry: bool) -> Territory:
                             "geom_quality": "derivee_sante", "note": None})
             t.codes.append({"unit_id": uid, "system": "pcode_codab_2026", "code": pcode, "valid_from": valid,
                             "valid_to": None, "source_id": source_id, "source_version": version})
-            if legacy:
-                t.codes.append({"unit_id": uid, "system": "pcode_v01", "code": legacy, "valid_from": "",
+            if grid3:
+                t.codes.append({"unit_id": uid, "system": "pcode_grid3", "code": grid3, "valid_from": valid,
+                                "valid_to": None, "source_id": source_id, "source_version": version})
+            if v01:
+                t.codes.append({"unit_id": uid, "system": "pcode_v01", "code": v01, "valid_from": "",
                                 "valid_to": None, "source_id": source_id, "source_version": version})
             t.names.append({"unit_id": uid, "lang": "fr", "name": name, "name_type": "officiel", "pejorative": 0,
                             "valid_from": None, "valid_to": None, "source": source_id})

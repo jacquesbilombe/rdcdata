@@ -40,5 +40,5 @@ recherche sémantique multilingue, niveau zone de santé.
 
 ## Phase 4 — 2029-2030
 
-Intégration du RGPH-2, niveau territoire, banque de tableaux de type SIDRA complète, découpages historiques
+Intégration du RGPH-2, niveau territoire, banque de tableaux complète, découpages historiques
 1960-1966 reconstruits, partenariats universitaires et ODD (odd-dashboard.cd).
