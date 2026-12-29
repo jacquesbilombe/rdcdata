@@ -77,6 +77,13 @@ poursuites visent la diffamation ou les « fausses nouvelles » [sec].
 santé) dans un PDF natif, donc extractible sans OCR. Plusieurs zones ont de très petits effectifs (2 ou 3 cas) :
 le masquage des petits effectifs s'applique. Les noms des responsables cités en fin de rapport ne sont pas repris.
 
+Collecte automatisée à l'INSP (`insp.cd/robots.txt`, lu le 2026-12-29) : robots génériques autorisés
+(`User-agent: *`, `Allow: /`), robots d'IA nommés exclus ; signal de contenu `search=yes, ai-train=no,
+use=reference`, `ai-input` non précisé ; plan du site `sitemap.xml`. Aucune page de conditions d'utilisation ni
+mentions légales dans le pied de page. Un script est donc admis, sous les règles du projet : une requête par jour
+sur la liste des rapports, téléchargement des seuls nouveaux PDF, cache local, agent utilisateur `rdcdata-etl`,
+aucun usage des PDF pour entraîner un modèle, et l'extraction relue (étape E8).
+
 **Corrections au rapport 03** : l'ITIE-RDC est sous ODC-By, pas « droits réservés » ; le cadastre minier est
 disponible (par l'ITIE) ; le portail `ins.gouv.cd` existe ; l'annuaire sanitaire 2023 de l'extranet OMS est
 peut-être celui du Burundi.
