@@ -16,6 +16,10 @@ organisations:
     sigle: FMI
     type: multilaterale
     url: https://data.imf.org
+  - id: ministere-budget
+    nom: Ministère du Budget (RDC)
+    type: ministere
+    url: https://budget.gouv.cd
   - id: itie-rdc
     nom: Initiative pour la transparence dans les industries extractives — Comité exécutif RDC
     sigle: ITIE-RDC

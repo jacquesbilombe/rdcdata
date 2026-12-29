@@ -55,8 +55,8 @@ def _key(url: str) -> Path:
     return CACHE / parsed.netloc / f"{digest}-{name}"
 
 
-def fetch(url: str, *, refresh: bool = False, suffix: str = "") -> Cached:
-    """GET avec cache disque : une seule requête par URL."""
+def fetch(url: str, *, refresh: bool = False, suffix: str = "", accept: str | None = None) -> Cached:
+    """GET avec cache disque : une seule requête par URL. `accept` : en-tête Accept (négociation SDMX)."""
     base = _key(url)
     path = base.with_name(base.name + suffix)
     meta = path.with_name(path.name + ".meta.json")
@@ -66,7 +66,8 @@ def fetch(url: str, *, refresh: bool = False, suffix: str = "") -> Cached:
 
     path.parent.mkdir(parents=True, exist_ok=True)
     print(f"  ↓ GET {url}")
-    resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT, stream=True)
+    headers = {"User-Agent": USER_AGENT} | ({"Accept": accept} if accept else {})
+    resp = requests.get(url, headers=headers, timeout=TIMEOUT, stream=True)
     resp.raise_for_status()
     tmp = path.with_name(path.name + ".part")
     with tmp.open("wb") as fh:

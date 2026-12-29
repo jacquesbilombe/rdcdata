@@ -30,5 +30,7 @@
 12. [Culture, arts, religions, peuples, sciences](01-etat-des-lieux/12-culture-arts-religions.md)
 13. [Sources publiques congolaises : accès et réutilisation sans entité](01-etat-des-lieux/13-sources-publiques-congolaises.md)
 
+Guides : [export mensuel des données de la BCC](06-guides/export-mensuel-bcc.md).
+
 Conventions des rapports : **[confirmé]** (documentation officielle lue), **[extrait]**, **[source secondaire]**,
 **[non vérifié]**. Un rapport est une photographie datée ; les décisions vivent dans les ADR.

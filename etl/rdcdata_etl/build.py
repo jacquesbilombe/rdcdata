@@ -17,7 +17,7 @@ from .cache import Cached
 from .catalog import Catalog
 from .series import DIR as SERIES_DIR
 from .series import Registry, series_key
-from .sources import hdx, worldbank
+from .sources import fmi, hdx, worldbank
 from .territory import Territory
 
 NULLS = {None, "", "<Null>", "NULL", "..", "-"}
@@ -91,7 +91,31 @@ class Builder:
                for r in data["rows"] if r["indicator"] in ex["indicateurs"] and r["value"] is not None]
         return out, [(src, f) for f in data["files"]]
 
-    ADAPTERS = {"hdx.cod_ps": _rows_hdx_cod_ps, "banque_mondiale.wdi": _rows_wdi}
+    def _rows_fmi(self, a: dict) -> tuple[list[tuple], list[tuple[str, Cached]]]:
+        """Une requête SDMX par entrée de `requetes` ; la série est repérée par les codes de ses dimensions hors
+        COUNTRY et FREQUENCY, joints par « . » (ex. ER : « XDC_USD.PA_RT »)."""
+        ex = a["extraction"]
+        unit, src = ex["territoire"]["unite"], a["sources"][0]["id"]
+        out, files = [], []
+        for req in ex["requetes"]:
+            c, lignes = fmi.donnees(req["flux"], req["cle"], self.refresh)
+            files.append((req.get("source", src), c))
+            vues = set()
+            for r in lignes:
+                code = ".".join(v for k, v in r.items() if k not in ("COUNTRY", "FREQUENCY", "periode", "valeur"))
+                var = req["series"].get(code)
+                if var is None or r["valeur"] is None:
+                    continue
+                if req.get("depuis") and periods.bounds(r["periode"])[0] < periods.bounds(req["depuis"])[0]:
+                    continue
+                vues.add(code)
+                out.append((var, {}, unit, r["periode"], r["valeur"], c))
+            absentes = set(req["series"]) - vues
+            if absentes:
+                raise QualityError(f"Agrégat {a['id']} : séries FMI absentes de la réponse {req['flux']} : {sorted(absentes)}")
+        return out, files
+
+    ADAPTERS = {"hdx.cod_ps": _rows_hdx_cod_ps, "banque_mondiale.wdi": _rows_wdi, "fmi.sdmx": _rows_fmi}
 
     # -- construction -----------------------------------------------------------------
     def build(self, a: dict) -> Built:

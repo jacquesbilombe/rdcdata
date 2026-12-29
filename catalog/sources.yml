@@ -181,3 +181,19 @@ sources:
       Export CSV ou Excel fait à la main : incidence de la pauvreté par province (ECVM 2024, ADR 0025), IPC
       hebdomadaire et mensuel, comptes nationaux, dette, IDE, mines. Fichier source Indicateurs_cles.xlsx ; période
       de référence à confirmer contre les rapports. La moyenne nationale affichée n'est pas pondérée : non reprise.
+  - id: budget.execution-transferts
+    producteur: ministere-budget
+    titre: État de suivi budgétaire — charges transférées en province
+    citation: "Ministère du Budget (RDC), État de suivi budgétaire des charges transférées en province, https://budget.gouv.cd/execution-mensuelle/."
+    attribution: "Ministère du Budget (RDC), https://budget.gouv.cd/execution-mensuelle/"
+    url: https://budget.gouv.cd/execution-mensuelle/
+    licence: LicenseRef-Non-specifiee
+    type: administratif
+    nature: officiel
+    statut: prevu
+    avertissements: >-
+      PDF natifs mensuels, montants cumulés depuis janvier, en CDF, par province (26 et services centraux) :
+      crédits votés, prévisions, engagements, liquidations, ordonnancements, paiements. Situations provisoires.
+      Complet pour 2024 ; 2025 partiel (janvier-mars, juillet-août). Extraction en E8 avec contrôle des totaux
+      (rapport 13 §3.3).
+

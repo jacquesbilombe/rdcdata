@@ -7,3 +7,5 @@ unites_mesure:
   - [pour_1000_naissances_vivantes, Pour 1 000 naissances vivantes, "‰"]
   - [pour_100000_naissances_vivantes, Pour 100 000 naissances vivantes, null]
   - [usd_courants, Dollars des États-Unis courants, USD]
+  - [cdf_courants, Francs congolais courants, CDF]
+  - [cdf_par_usd, Francs congolais par dollar des États-Unis, CDF/USD]

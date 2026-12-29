@@ -142,6 +142,31 @@ Le « Broad Money » du FMI n'est donc pas le M2 de la BCC : il sera publié sou
 la BCC. La base monétaire est disponible au FMI jusqu'à 2026-M03 par `NDMBM_MAI` (et non 2024-M09 comme MFS_CBS).
 Les valeurs de la BCC vont jusqu'à 2026-11 (taux) et 2026-12 (M2 : 55 734,62 Mds CDF).
 
+### 3.3 Budget : transferts aux provinces (lu le 2026-12-29)
+
+`https://budget.gouv.cd/execution-mensuelle/` renvoie vers une page par exercice (`/exercice-2019/` à
+`/exercice-2026-2/`). Chaque mois publié contient un dossier `transfert/` avec quatre PDF : charges transférées
+par province, par province et rubrique, par rubrique, par rubrique et province. Modèle d'adresse :
+`/wp-content/uploads/execution/esb{année}/{mois}/transfert/esb_charges_trans_par_province.pdf`.
+
+Disponibilité des transferts par province : 2024, les douze mois (décembre = exercice complet) ; 2025, janvier,
+février, mars, juillet et août seulement, puis une situation « format FMI » au 31 décembre 2025 sans détail
+provincial ; 2026, rien. Années 2019 à 2023 : pages présentes, non ouvertes.
+
+PDF lu : exécution au 31/08/2025, situation provisoire (2 pages, produit par « Microsoft: Print To PDF »,
+**texte extractible**, pas de scan). Une ligne par province (26, numérotées 01 à 26) et une ligne « Services
+centraux », en CDF, cumul depuis janvier, six colonnes : crédits votés, prévisions linéaires, engagements,
+liquidations, ordonnancements, paiements. Les sommes des lignes égalent le « TOTAL GENERAL » à quelques francs
+près (arrondis) ; total des paiements : 3 889 milliards de CDF, dont 1 104 pour Kinshasa.
+
+Conséquences :
+- indicateur possible : transferts payés par province et par habitant, par exercice (décembre) ;
+- les montants sont cumulés : un mois se déduit par différence entre deux situations ;
+- « situation provisoire » : la version définitive peut différer ; garder la date de publication ;
+- noms de provinces en majuscules (« VILLE-PROVINCE DE KINSHASA ») : rapprochement avec le registre territorial ;
+- extraction en E8 (PDF natif, contrôle des totaux automatique) ; fiche au catalogue `budget.execution-transferts`
+  (statut `prevu`, licence non spécifiée, `link_only`, ADR 0024).
+
 ## 4. Voies internationales, plus sûres juridiquement
 
 Chiffres officiels congolais republiés sous licence ouverte : OMS GHO (CC BY 4.0), WDI de la Banque mondiale

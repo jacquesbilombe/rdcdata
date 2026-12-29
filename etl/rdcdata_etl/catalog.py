@@ -230,6 +230,11 @@ def validate(cat: Catalog) -> list[str]:
                      f"{f} : colonne {col} : catégorie {dim}={code} inconnue")
         for code, var in (a["extraction"].get("indicateurs") or {}).items():
             need(var in a["variables"], f"{f} : indicateur {code} → variable hors agrégat")
+        agg_srcs = {s["id"] for s in a["sources"]}
+        for req in a["extraction"].get("requetes") or []:
+            need(req.get("source", a["sources"][0]["id"]) in agg_srcs, f"{f} : requête {req.get('flux')} → source hors agrégat")
+            for code, var in (req.get("series") or {}).items():
+                need(var in a["variables"], f"{f} : série {code} → variable hors agrégat")
     cat.errors = errs
     return errs
 

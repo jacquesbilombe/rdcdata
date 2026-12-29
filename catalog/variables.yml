@@ -22,3 +22,8 @@ variables:
     type: pourcentage
     decimales: 1
     additivite: [false, false]
+  - {id: 16, code: taux_change_cdf_usd_moyen, nom: Taux de change du franc congolais (moyenne de la période), definition: "Francs congolais pour un dollar des États-Unis, moyenne de la période.", unite: cdf_par_usd, type: ratio, decimales: 2, additivite: [false, false]}
+  - {id: 17, code: taux_change_cdf_usd_fin, nom: Taux de change du franc congolais (fin de période), definition: "Francs congolais pour un dollar des États-Unis, fin de période.", unite: cdf_par_usd, type: ratio, decimales: 2, additivite: [false, false]}
+  - {id: 18, code: taux_directeur, nom: Taux directeur de la Banque centrale du Congo, unite: pourcentage_par_an, type: taux, decimales: 2, additivite: [false, false]}
+  - {id: 19, code: base_monetaire, nom: Base monétaire, definition: Base monétaire selon la définition nationale (BCC)., unite: cdf_courants, type: montant, decimales: 0, additivite: [true, true]}
+  - {id: 20, code: monnaie_sens_large_fmi, nom: Monnaie au sens large (définition du FMI), definition: "Agrégat « Broad Money » des statistiques monétaires du FMI ; ce n'est pas le M2 publié par la BCC (écart de 2,1 % en mars 2026).", unite: cdf_courants, type: montant, decimales: 0, additivite: [true, true]}

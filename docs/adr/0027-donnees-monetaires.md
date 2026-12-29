@@ -50,6 +50,11 @@ demande. Vérifié le 2026-12-29 pour la RDC :
 - Codes du FMI vérifiés contre la BCC le 2026-12-29 (rapport 13 §3.2).
 - Coût humain : quelques minutes par mois d'export manuel pour le porteur.
 
+## Mise en œuvre (2026-12-29)
+- Adaptateur `fmi.sdmx` (`etl/rdcdata_etl/sources/fmi.py`) et agrégat 13001 (statut `brouillon`) : trois
+  requêtes (ER, MFS_IR, MFS_MA), mises en cache ; taux de change repris à partir de juillet 1998.
+- Guide de l'export manuel : `docs/06-guides/export-mensuel-bcc.md`.
+
 ## Sources
 Rapport `docs/01-etat-des-lieux/13-sources-publiques-congolaises.md` ; https://www.bcc.cd/mentions-legales ;
 https://www.bcc.cd/statistiques/secteur-exterieur/cours-de-change ; https://www.imf.org/en/About/copyright-and-terms

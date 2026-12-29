@@ -1,0 +1,51 @@
+id: 13001
+code: monnaie-change-fmi
+titre: Taux de change, taux directeur et agrégats monétaires (FMI)
+operation: fmi-sdmx
+base: economie
+theme_principal: finances.monnaie-change
+periodicite: M
+nature: officiel
+statut: brouillon
+traitement: {niveau: mineur, description: Valeurs reprises telles que publiées par le FMI ; périodes AAAA-Mmm converties en AAAA-MM.}
+statut_obs_defaut: A
+sources:
+  - {id: fmi.er, role: principale}
+  - {id: fmi.mfs, role: principale}
+variables: [taux_change_cdf_usd_moyen, taux_change_cdf_usd_fin, taux_directeur, base_monetaire, monnaie_sens_large_fmi]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}]
+notes:
+  - type: methodologie
+    texte: >-
+      Séries transmises par la Banque centrale du Congo au FMI et republiées par lui (ADR 0027). Taux directeur et
+      base monétaire identiques aux valeurs de la BCC (vérification du 2026-12-29, rapport 13 §3.2). La monnaie au
+      sens large du FMI n'est pas le M2 de la BCC. Les valeurs les plus récentes viennent de l'export manuel de la
+      BCC (guide docs/06-guides/export-mensuel-bcc.md).
+  - type: rupture
+    texte: >-
+      Taux de change publiés à partir de juillet 1998, après l'introduction du franc congolais (30 juin 1998). Le FMI
+      exprime les périodes antérieures (zaïre, nouveau zaïre) en francs congolais actuels, valeurs sans usage pour
+      la lecture ; elles ne sont pas reprises.
+extraction:
+  adaptateur: fmi.sdmx
+  territoire: {unite: cd}
+  requetes:
+    - flux: IMF.STA/ER
+      cle: COD.XDC_USD.*.M
+      source: fmi.er
+      depuis: "1998-07"   # franc congolais introduit le 30 juin 1998 ; avant, valeurs du FMI converties (1,7e-13 en 1960)
+      series:
+        XDC_USD.PA_RT: taux_change_cdf_usd_moyen
+        XDC_USD.EOP_RT: taux_change_cdf_usd_fin
+    - flux: IMF.STA/MFS_IR
+      cle: COD.MFS166_RT_PT_A_PT.M
+      source: fmi.mfs
+      series:
+        MFS166_RT_PT_A_PT: taux_directeur
+    - flux: IMF.STA/MFS_MA
+      cle: COD.*.XDC.M
+      source: fmi.mfs
+      series:
+        NDMBM_MAI.XDC: base_monetaire
+        BM_MAI.XDC: monnaie_sens_large_fmi
