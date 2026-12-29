@@ -1,0 +1,70 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/variables.schema.json",
+ "title": "variables",
+ "type": "object",
+ "properties": {
+  "variables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "code": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "nom": {
+      "type": "string"
+     },
+     "definition": {
+      "type": "string"
+     },
+     "unite": {
+      "type": "string"
+     },
+     "multiplicateur": {
+      "type": "integer"
+     },
+     "decimales": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "type": {
+      "type": "string"
+     },
+     "codelist_valeurs": {
+      "type": "string"
+     },
+     "additivite": {
+      "type": "array",
+      "items": {
+       "type": "boolean"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "ponderation": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "code",
+     "nom",
+     "unite",
+     "type",
+     "additivite"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "variables"
+ ],
+ "additionalProperties": false
+}

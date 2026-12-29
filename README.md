@@ -1,90 +1,141 @@
-# rdcdata.org — protótipo
+<div align="center">
 
-Portal de dados abertos sobre a RD Congo. Esta é a primeira etapa: o pipeline
-**HDX + Banco Mundial → R2/D1**, rodando **só localmente** (D1 e R2 do wrangler local).
+# rdcdata.org
 
-## Pré-requisitos
-- Node 20+ e `npm install` (instala o wrangler local)
-- [uv](https://docs.astral.sh/uv/) (Python 3.12; o ambiente do ETL fica isolado em `etl/.venv`)
+**Les données de la République démocratique du Congo, ouvertes, sourcées et accessibles à tous.**
 
-## Uso
+*Open, sourced and accessible data on the Democratic Republic of the Congo.*
+
+[![Licence du code : Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
+[![Documentation : CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.fr)
+[![CI](https://github.com/jacquesbilombe/rdcdata/actions/workflows/ci.yml/badge.svg)](https://github.com/jacquesbilombe/rdcdata/actions/workflows/ci.yml)
+![Statut : en développement](https://img.shields.io/badge/statut-en%20d%C3%A9veloppement-orange.svg)
+
+</div>
+
+---
+
+## Pourquoi rdcdata.org
+
+Les chiffres sur le Congo existent, mais ils sont dispersés : rapports d'organisations internationales, annuaires en
+PDF, jeux de données aux codes géographiques incompatibles, séries qui se contredisent sans que personne ne
+l'explique. Le pays n'a pas de portail public de données ouvertes, et son dernier recensement date de 1984.
+
+rdcdata.org veut devenir **le point de référence des données sur le Congo** : un seul endroit pour trouver,
+comparer, comprendre et réutiliser les statistiques, la géographie, l'histoire et les savoirs du pays, en
+**français, lingala, swahili et anglais**.
+
+## Ce que le portail rassemble
+
+| | Contenu | Exemples |
+|---|---|---|
+| **Statistiques** | séries chiffrées par province, territoire, sexe, âge, période | population, santé, éducation, économie, mines, énergie, agriculture, climat |
+| **Histoire** | séries anciennes, toujours signalées comme *référence historique* et tenues à part | traites, recensements coloniaux, découpages administratifs successifs |
+| **Connaissances** | fiches sourcées et reliées entre elles | langues, peuples et patrimoine, conflits et épidémies, gouvernements, élections, arts, musique, cuisine |
+
+Le tout est organisé en 25 domaines et plus de 700 thèmes et sous-thèmes, du recensement à la philosophie,
+de l'économie informelle à la diaspora.
+
+## Nos principes
+
+- **Chaque chiffre a une source.** Producteur, citation, licence, date de collecte et méthode accompagnent chaque
+  valeur, sur le site comme dans l'API et les fichiers téléchargés.
+- **Rien n'est effacé en silence.** Chaque publication est un millésime daté ; l'ancienne valeur d'une donnée
+  corrigée est conservée, avec la date de sa révision.
+- **Les écarts sont expliqués, pas cachés.** Quand deux sources divergent, les deux sont montrées et l'écart est
+  documenté.
+- **Les licences sont respectées.** Une donnée n'est redistribuée que si sa licence le permet.
+- **Une charte éthique s'applique.** Aucun décompte ethnique ; aucune donnée sur des personnes privées ; pas de
+  localisation fine d'événements sensibles récents. Voir la [charte](docs/adr/0016-charte-ethique.md).
+- **Une initiative indépendante.** rdcdata.org rassemble, harmonise et cite ; il ne remplace pas la statistique
+  officielle et ne se présente jamais comme telle ([positionnement](docs/adr/0017-positionnement-non-officiel.md)).
+
+## Où en est le projet
+
+> **Phase de fondation.** Le site n'est pas encore en ligne ; tout fonctionne aujourd'hui en environnement de
+> développement.
+
+Déjà en place :
+
+- le **catalogue** : taxonomie complète, sources, licences, classifications, périodes historiques ;
+- le **référentiel territorial** : pays, 26 provinces, 165 villes et territoires, 519 zones de santé et
+  9 566 aires de santé, avec les correspondances entre anciens et nouveaux codes ;
+- un **pipeline de données** qui télécharge, contrôle, versionne et publie ;
+- une **API publique v1** et ses tests ;
+- les premiers jeux de données : population par province, sexe et âge ; indicateurs nationaux de démographie,
+  de santé, de pauvreté et d'économie.
+
+Prochaine étape : une première version publique avec une trentaine d'indicateurs par province, l'axe historique et
+les premières fiches de connaissances. Détail dans la [feuille de route](docs/03-feuille-de-route.md).
+
+## Comment c'est construit
+
+```
+ sources ouvertes         pipeline (Python)               Cloudflare                      public
+ ────────────────    ───────────────────────────    ────────────────────────────    ────────────────
+ OCHA / HDX          téléchargement unique         R2 : fichiers bruts et          site web
+ Banque mondiale ──▶ contrôles de qualité     ──▶       exports (Parquet, CSV) ──▶  API /v1
+ annuaires…          millésimes et révisions       D1 : catalogue, statistiques,   fichiers ouverts
+                                                         histoire, connaissances
+```
+
+Le catalogue est entièrement **déclaratif** : ajouter un tableau, c'est décrire en YAML sa source, ses variables et
+ses catégories, puis laisser le pipeline faire le reste. Les choix d'architecture sont expliqués et justifiés dans
+22 [décisions d'architecture](docs/adr/).
+
+## Pour les développeurs
+
+Prérequis : Node.js 24+ et [uv](https://docs.astral.sh/uv/) (Python 3.12).
 
 ```bash
 npm install
-npm run etl        # baixa o que falta (cache em data/cache/), harmoniza e carrega D1/R2 locais
-npm run dev        # API em http://127.0.0.1:8787
+npm run db:migrate     # crée les bases locales
+npm run etl            # récupère les sources (une seule fois, mises en cache), contrôle et charge
+npm run dev            # API sur http://127.0.0.1:8787
 ```
 
-`npm run etl:dry` gera SQL/CSV/Parquet em `data/out/` sem chamar o wrangler.
-`uv run --project etl rdcdata-etl --refresh` ignora o cache e baixa de novo: são 6 requisições.
+Quelques requêtes :
 
-### Endpoints (protótipo)
-| Rota | O que devolve |
+```
+GET /v1/themes?level=1                                   domaines de la taxonomie
+GET /v1/aggregates?theme=population                      tableaux d'un domaine
+GET /v1/aggregates/1001/data?SEXE=F&level=ADM1           population féminine par province
+GET /v1/aggregates/1001/data?format=csv                  le même tableau en CSV
+GET /v1/territories/resolve?system=pcode_v01&code=CD10   retrouver une province par son ancien code
+```
+
+Référence : [API](docs/02-architecture/api.md) · [pipeline](docs/02-architecture/pipeline-etl.md) ·
+[modèle de données](docs/02-architecture/modele-de-donnees.md) · [catalogue](catalog/README.md) ·
+[toute la documentation](docs/README.md).
+
+| Dossier | Rôle |
 |---|---|
-| `/api/themes` | temas = bancos D1 |
-| `/api/areas?level=1` | P-codes (COD-AB): 0 país, 1 províncias (26), 2 territórios/villes |
-| `/api/{tema}/datasets` | fonte, licença, atribuição, datas |
-| `/api/{tema}/indicators[/{id}]` | indicadores; o detalhe traz licença e fonte |
-| `/api/{tema}/observations?indicator=wb:SP.POP.TOTL&pcode=COD&from=2000&to=2025` | série |
-| `/files/{chave}` | arquivos brutos/processados no R2 |
+| [`catalog/`](catalog/) | catalogue déclaratif (YAML validés par JSON Schema) |
+| [`db/`](db/) | schémas des bases et topologie |
+| [`etl/`](etl/) | pipeline de données |
+| [`apps/api/`](apps/api/) | API publique |
+| [`apps/web/`](apps/web/) | site public (à venir) |
+| [`docs/`](docs/) | études préalables, architecture, décisions, feuille de route |
 
-## Estrutura
+## Contribuer
 
-```
-migrations/0001_init.sql   esquema: datasets, areas, indicators, observations
-wrangler.jsonc             Worker + 3 D1 (population, health, economy) + R2 rdcdata-files
-worker/src/index.ts        API pública (Workers + D1 + R2)
-etl/rdcdata_etl/
-  cache.py                 GET com cache em disco: uma requisição por URL, nunca repetida
-  config.py                fontes, indicadores, temas, licenças
-  sources/hdx.py           CKAN package_show → COD-AB (P-codes) e COD-PS 2020 (população por província)
-  sources/worldbank.py     API v2, WDI: 14 indicadores nacionais numa chamada (+1 em francês)
-  harmonize.py             checagens (26 províncias, pais/filhos) e conversão de P-codes antigos
-  load.py                  SQL por tema → `wrangler d1 execute --local`; arquivos → `wrangler r2 object put --local`
-```
+Les contributions sont les bienvenues, en particulier pour :
 
-Layout no R2: `raw/{fonte}/{dataset}/{data-do-download}/{arquivo}` e `processed/{tema}/observations.{parquet,csv}`.
+- **signaler une source** de données sur le Congo ([formulaire](https://github.com/jacquesbilombe/rdcdata/issues/new?template=nouvelle-source.yml)) ;
+- **signaler une erreur** dans une donnée ([formulaire](https://github.com/jacquesbilombe/rdcdata/issues/new?template=erreur-donnee.yml)) ;
+- **traduire et relire** en lingala, swahili, kikongo ya leta ou tshiluba ;
+- **améliorer le code** ou la documentation.
 
-## Decisões e o que as embasa
-- **Um D1 por tema**: a área de referência (COD-AB) é copiada em cada banco, para que as
-  chaves estrangeiras valham dentro de cada um. Limites (doc D1 *Limits*): 10 GB por banco,
-  100 KB por statement. Por isso os INSERTs são gerados em lotes de 100 linhas.
-- **Somente local**: `load.py` recusa qualquer chamada ao wrangler sem `--local` ou com
-  `--remote`. Os `database_id` em `wrangler.jsonc` são marcadores; funcionam localmente
-  (a doc não dizia isso; foi testado). `npm run deploy` está bloqueado de propósito.
-- **Banco Mundial**: a chamada com vários indicadores separados por `;` exige `source=` e
-  aceita até 60 indicadores (doc *API Basic Call Structures*). O endpoint de metadados
-  `/v2/indicator/A;B` **não** aceita `;`: foi testado e devolve o erro 120. Os nomes em EN e FR vêm
-  então da própria resposta de dados (`/v2/fr/...`). A API devolve `unit` vazio, então a
-  unidade está em `config.py`. Licença: CC BY 4.0 (termos de datasets do Banco Mundial).
-- **HDX**: API CKAN `package_show`, sem chave. A licença vem de `license_id`/`license_url`
-  de cada dataset; as ressalvas (`caveats`) vão para `datasets.notes`.
-- **Nomes em LN/SW**: as colunas existem, mas ficam vazias. Precisam de tradutores; não
-  geramos traduções automáticas.
+Lisez d'abord le [guide de contribution](CONTRIBUTING.md). Le projet est rédigé en français.
 
-## Achados nos dados (para revisão)
-1. **P-codes mudaram.** A COD-AB atual (v. 2026-11-26) usa `COD`, `COD.001`… O código antigo
-   (`CD`, `CD10`…) ficou em `adm*_srcid` e está guardado em `areas.legacy_pcode`. A COD-PS 2020
-   ainda usa os códigos antigos: as 130 observações foram convertidas, sem nenhum órfão.
-   ACLED, DHS etc. provavelmente também usam os antigos.
-2. **Licença divergente na COD-AB.** Os metadados do HDX dizem CC BY-IGO 3.0, mas as ressalvas
-   do próprio dataset dizem "Licence CC BY 4.0: cite CIESIN, Columbia University, MSPHP and
-   GRID3". Gravamos a dos metadados; precisa de confirmação.
-3. **Totais diferentes.** População 2020: soma das províncias na COD-PS = 103,2 milhões;
-   Banco Mundial = 96,0 milhões. O portal deve sempre mostrar a fonte junto do número.
-4. COD-PS 2020, Equateur: população feminina = masculina (1 224 568), um provável artefato
-   de estimativa. As colunas `*_adulte`/`*_agee` ficaram de fora porque a fonte não define as faixas etárias.
+## Citer
 
-## Licenças
-- **Código:** [Apache-2.0](LICENSE).
-- **Documentação:** CC BY 4.0.
-- **Dados:** cada dataset mantém a licença da fonte, registrada em `datasets.license_id`
-  (ex.: CC BY 4.0 no Banco Mundial, CC BY-IGO 3.0 no HDX). Os dados **não** são versionados
-  neste repositório (`data/` está no `.gitignore`). Fontes com redistribuição restrita
-  (ACLED, ou a parte CC BY-NC do SlaveVoyages) nunca entram no git.
+Pour citer le projet, voir [`CITATION.cff`](CITATION.cff). Pour une donnée, citez aussi sa source d'origine,
+indiquée sur chaque série.
 
-## Próximos passos sugeridos
-- Indicador "canônico" (uma página por indicador) que agrupe séries de várias fontes.
-- Eixo de períodos históricos e flag `is_historical` (já no esquema) para a parte de história.
-- Mover o ETL para Cloudflare Containers + Workflows/Cron (fase de produção, com aprovação).
-- Acelerar a carga: hoje cada `wrangler` é um processo separado (~3 min por execução completa).
+## Licences
+
+- **Code** : [Apache-2.0](LICENSE).
+- **Documentation** : [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
+- **Données** : chaque jeu de données conserve la licence de sa source, indiquée dans le catalogue et dans chaque
+  réponse de l'API.

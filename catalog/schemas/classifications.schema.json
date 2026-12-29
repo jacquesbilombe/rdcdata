@@ -1,0 +1,114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/classifications.schema.json",
+ "title": "classifications",
+ "type": "object",
+ "properties": {
+  "classifications": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+     },
+     "nom": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "nominale",
+       "ordinale",
+       "intervalle"
+      ]
+     },
+     "codelists": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "version": {
+         "type": "string"
+        },
+        "debut": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        },
+        "source_url": {
+         "type": "string"
+        },
+        "licence": {
+         "type": "string"
+        },
+        "territoriale": {
+         "type": "boolean"
+        },
+        "categories": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+           },
+           "libelle": {
+            "type": "string"
+           },
+           "parent": {
+            "type": "string"
+           },
+           "total": {
+            "type": "boolean"
+           },
+           "bornes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "entite": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "code",
+           "libelle"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "id",
+        "version",
+        "categories"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "id",
+     "nom",
+     "type",
+     "codelists"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "classifications"
+ ],
+ "additionalProperties": false
+}

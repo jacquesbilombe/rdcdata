@@ -1,76 +1,61 @@
-"""Banco Mundial, API v2 (World Development Indicators, source=2).
+"""Banque mondiale, API v2 (World Development Indicators, source=2).
 
-Duas chamadas no total: dados + nomes em inglês, e a mesma consulta em /fr/ só pelos
-nomes em francês. O endpoint de metadados /v2/indicator/ não aceita vários códigos
-separados por ';' (testado: erro 120), por isso os nomes vêm da resposta de dados.
+Deux appels au total pour tous les indicateurs : données + noms anglais, puis la même requête en /fr/ pour
+les noms français. Une réponse déjà en cache pour le même ensemble de codes est réutilisée. Le point d'accès des métadonnées /v2/indicator/ refuse les listes séparées par « ; »
+(erreur 120, testé), d'où l'usage de la réponse de données. Les codes sont triés : l'URL est stable.
 """
 
 from __future__ import annotations
 
-from .. import config
-from ..cache import fetch
-from ..model import Bundle, Dataset, Indicator, Observation
+import json
 
-COUNTRY_PCODE = "COD"  # P-code nível 0 no formato atual da COD-AB
+from ..cache import Cached, fetch
+from ..paths import CACHE
+
+URL = ("https://api.worldbank.org/v2/{lang}country/COD/indicator/{codes}"
+       "?source=2&format=json&per_page=20000")
+MAX_CODES = 60  # limite documentée par appel (API Basic Call Structures)
 
 
-def _get(lang: str, refresh: bool):
-    codes = ";".join(config.WB_INDICATORS)
-    c = fetch(config.WB_DATA_URL.format(lang=lang, codes=codes), refresh=refresh, suffix=".json")
+def _cached_url(lang: str, codes: list[str]) -> str | None:
+    """URL déjà en cache pour le même ensemble d'indicateurs, quel que soit l'ordre (évite une requête)."""
+    prefix = f"https://api.worldbank.org/v2/{lang}country/COD/indicator/"
+    for meta in (CACHE / "api.worldbank.org").glob("*.meta.json"):
+        url = json.loads(meta.read_text())["url"]
+        if url.startswith(prefix) and url.endswith("?" + URL.split("?", 1)[1]):
+            if set(url[len(prefix):].split("?", 1)[0].split(";")) == set(codes):
+                return url
+    return None
+
+
+def _get(lang: str, codes: list[str], refresh: bool) -> tuple[Cached, dict, list]:
+    url = (None if refresh else _cached_url(lang, codes)) or URL.format(lang=lang, codes=";".join(codes))
+    c = fetch(url, refresh=refresh, suffix=".json")
     body = c.json()
     if not isinstance(body, list) or len(body) < 2:
-        raise RuntimeError(f"Resposta inesperada do Banco Mundial: {str(body)[:300]}")
+        raise RuntimeError(f"Réponse inattendue de la Banque mondiale : {str(body)[:300]}")
     header, rows = body[0], body[1] or []
     if header.get("pages", 1) != 1:
-        # per_page=20000 cobre ~60 anos x 60 indicadores; se um dia não couber, falhar alto.
-        raise RuntimeError(f"Resposta paginada ({header}); aumente per_page ou trate paginação.")
+        raise RuntimeError(f"Réponse paginée ({header}) : augmenter per_page ou gérer la pagination")
     return c, header, rows
 
 
-def wdi(refresh: bool = False) -> Bundle:
-    en, header, rows = _get("", refresh)
-    _, _, rows_fr = _get("fr/", refresh)
+def wdi(codes: list[str], refresh: bool = False) -> dict:
+    codes = sorted(set(codes))
+    if len(codes) > MAX_CODES:
+        raise RuntimeError(f"Plus de {MAX_CODES} indicateurs : découper les appels")
+    en, header, rows = _get("", codes, refresh)
+    fr, _, rows_fr = _get("fr/", codes, refresh)
     names_fr = {r["indicator"]["id"]: r["indicator"]["value"] for r in rows_fr}
-
-    # Um registro de dataset por tema, porque cada tema vive num banco D1 próprio.
-    key = f"raw/worldbank/wdi/{en.retrieved_at[:10]}/cod_indicators_en.json"
-    datasets = {
-        theme: Dataset(
-            id="wb-wdi", source="world_bank", title="World Development Indicators",
-            landing_url=config.WB_LANDING, api_url=en.url,
-            license_id=config.WB_LICENSE[0], license_url=config.WB_LICENSE[1],
-            attribution=config.WB_ATTRIBUTION,
-            reference_period=None, source_updated=header.get("lastupdated"),
-            retrieved_at=en.retrieved_at, theme=theme, raw_object_key=key,
-        )
-        for theme in {t for t, _ in config.WB_INDICATORS.values()}
-    }
-
-    seen: dict[str, Indicator] = {}
-    obs: list[Observation] = []
-    years = []
+    names_en, data = {}, []
     for r in rows:
         code = r["indicator"]["id"]
-        theme, unit = config.WB_INDICATORS[code]
-        if code not in seen:
-            seen[code] = Indicator(
-                id=f"wb:{code}", dataset_id="wb-wdi", source_code=code, theme=theme,
-                name_en=r["indicator"]["value"], name_fr=names_fr.get(code),
-                unit=unit, admin_level=0,
-            )
-        if r["value"] is None:
-            continue
+        names_en[code] = r["indicator"]["value"]
         if r["countryiso3code"] != "COD":
-            raise RuntimeError(f"País inesperado na resposta: {r['countryiso3code']}")
-        obs.append(Observation(f"wb:{code}", COUNTRY_PCODE, str(r["date"]), float(r["value"])))
-        years.append(str(r["date"]))
-
-    for ds in datasets.values():
-        ds.reference_period = f"{min(years)}/{max(years)}" if years else None
-    missing = set(config.WB_INDICATORS) - set(seen)
+            raise RuntimeError(f"Pays inattendu dans la réponse : {r['countryiso3code']}")
+        data.append({"indicator": code, "year": str(r["date"]), "value": r["value"]})
+    missing = set(codes) - set(names_en)
     if missing:
-        raise RuntimeError(f"Indicadores sem resposta do Banco Mundial: {sorted(missing)}")
-
-    return Bundle(datasets=list(datasets.values()), indicators=list(seen.values()),
-                  observations=obs, raw_files=[(key, en.path)])
-
+        raise RuntimeError(f"Indicateurs sans réponse de la Banque mondiale : {sorted(missing)}")
+    return {"files": [en, fr], "last_updated": header.get("lastupdated"), "rows": data,
+            "names_en": names_en, "names_fr": names_fr}

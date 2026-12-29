@@ -1,0 +1,21 @@
+{
+  "$comment": "Source unique de la topologie D1 (ADR 0006). Bases physiques : nom, schéma de migrations, binding, état. Bases logiques : nom utilisé dans aggregate.db_name et theme.db_name → base physique. Scinder = déplacer une base logique vers une nouvelle base physique. 'active': false = schéma versionné, base créée seulement au besoin (revue M15).",
+  "physiques": [
+    {"nom": "catalogue",    "schema": "catalogue",    "binding": "DB_CATALOGUE",    "active": true},
+    {"nom": "stats",        "schema": "stats",        "binding": "DB_STATS",        "active": true},
+    {"nom": "histoire",     "schema": "stats",        "binding": "DB_HISTOIRE",     "active": true},
+    {"nom": "connaissance", "schema": "connaissance", "binding": "DB_CONNAISSANCE", "active": true},
+    {"nom": "extraction",   "schema": "extraction",   "binding": "DB_EXTRACTION",   "active": false},
+    {"nom": "geo",          "schema": "geo",          "binding": "DB_GEO",          "active": false},
+    {"nom": "recherche",    "schema": "recherche",    "binding": "DB_RECHERCHE",    "active": false},
+    {"nom": "admin",        "schema": "admin",        "binding": "DB_ADMIN",        "active": false}
+  ],
+  "logiques": {
+    "agriculture": "stats", "commerce": "stats", "culture": "stats", "economie": "stats",
+    "education": "stats", "environnement": "stats", "gouvernance": "stats", "infrastructures": "stats",
+    "population": "stats", "ressources": "stats", "sante": "stats", "social": "stats",
+    "histoire": "histoire"
+  },
+  "prefixe": "rdcdata-",
+  "environnements": ["local", "staging", "production"]
+}

@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/methodes.schema.json",
+ "title": "methodes",
+ "type": "object",
+ "properties": {
+  "methodes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+@[0-9]+$"
+     },
+     "libelle": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "citation": {
+      "type": "string"
+     },
+     "annee_reference_modele": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "libelle",
+     "description"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "methodes"
+ ],
+ "additionalProperties": false
+}

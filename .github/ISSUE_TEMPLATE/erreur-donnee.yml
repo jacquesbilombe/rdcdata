@@ -1,0 +1,12 @@
+name: Signaler une erreur dans une donnée
+description: Valeur fausse, libellé erroné, source mal citée
+labels: [correction]
+body:
+  - type: input
+    id: lien
+    attributes: {label: Lien vers la page ou l'appel d'API concerné}
+    validations: {required: true}
+  - type: textarea
+    id: constat
+    attributes: {label: Ce qui est faux, description: "Valeur affichée, valeur attendue, et la source qui le montre"}
+    validations: {required: true}

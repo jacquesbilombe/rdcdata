@@ -1,37 +1,52 @@
-// Configuração do Worker da API pública e dos bindings D1/R2.
+// FICHIER GÉNÉRÉ par scripts/sync-wrangler.mjs depuis db/databases.json — ne pas modifier à la main.
 //
-// SOMENTE LOCAL por enquanto: os database_id abaixo são marcadores, não bancos reais.
-// Nenhum `wrangler deploy`, `d1 create` ou comando `--remote` sem aprovação explícita.
-// Quando formos para produção, `wrangler d1 create rdcdata-<tema>` gera os IDs reais.
+// LOCAL UNIQUEMENT : les database_id sont des marqueurs, pas des bases réelles.
+// Aucun `wrangler deploy`, `d1 create` ni commande `--remote` sans accord explicite du porteur (CLAUDE.md).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "rdcdata-api",
-  "main": "worker/src/index.ts",
+  "main": "apps/api/src/index.ts",
   "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
   "d1_databases": [
     {
-      "binding": "DB_POPULATION",
-      "database_name": "rdcdata-population",
-      "database_id": "00000000-0000-4000-8000-000000000001",
-      "migrations_dir": "migrations"
+      "binding": "DB_CATALOGUE",
+      "database_name": "rdcdata-catalogue",
+      "database_id": "0ea8b4bb-5f3d-4abe-8204-c133b130e25c",
+      "migrations_dir": "db/migrations/catalogue"
     },
     {
-      "binding": "DB_HEALTH",
-      "database_name": "rdcdata-health",
-      "database_id": "00000000-0000-4000-8000-000000000002",
-      "migrations_dir": "migrations"
+      "binding": "DB_STATS",
+      "database_name": "rdcdata-stats",
+      "database_id": "1ecc7c69-0ada-42e3-8d81-034bd9d1ff32",
+      "migrations_dir": "db/migrations/stats"
     },
     {
-      "binding": "DB_ECONOMY",
-      "database_name": "rdcdata-economy",
-      "database_id": "00000000-0000-4000-8000-000000000003",
-      "migrations_dir": "migrations"
+      "binding": "DB_HISTOIRE",
+      "database_name": "rdcdata-histoire",
+      "database_id": "237e24a2-0243-4dc5-874a-8519716e2288",
+      "migrations_dir": "db/migrations/stats"
+    },
+    {
+      "binding": "DB_CONNAISSANCE",
+      "database_name": "rdcdata-connaissance",
+      "database_id": "9013cea3-34dd-4d54-862f-469cc7b34681",
+      "migrations_dir": "db/migrations/connaissance"
     }
   ],
   "r2_buckets": [
     {
-      "binding": "FILES",
-      "bucket_name": "rdcdata-files"
+      "binding": "BRUT",
+      "bucket_name": "rdcdata-brut"
+    },
+    {
+      "binding": "DONNEES",
+      "bucket_name": "rdcdata-donnees"
     }
-  ]
+  ],
+  "vars": {
+    "BASES": "{\"agriculture\":\"DB_STATS\",\"commerce\":\"DB_STATS\",\"culture\":\"DB_STATS\",\"economie\":\"DB_STATS\",\"education\":\"DB_STATS\",\"environnement\":\"DB_STATS\",\"gouvernance\":\"DB_STATS\",\"infrastructures\":\"DB_STATS\",\"population\":\"DB_STATS\",\"ressources\":\"DB_STATS\",\"sante\":\"DB_STATS\",\"social\":\"DB_STATS\",\"histoire\":\"DB_HISTOIRE\"}"
+  }
 }

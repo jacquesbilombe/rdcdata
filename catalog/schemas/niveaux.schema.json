@@ -1,0 +1,40 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/niveaux.schema.json",
+ "title": "niveaux",
+ "type": "object",
+ "properties": {
+  "niveaux": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+     },
+     "nom": {
+      "type": "string"
+     },
+     "famille": {
+      "type": "string"
+     },
+     "rang": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "nom",
+     "famille",
+     "rang"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "niveaux"
+ ],
+ "additionalProperties": false
+}

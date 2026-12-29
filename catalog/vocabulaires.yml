@@ -1,0 +1,277 @@
+# Vocabulaires ouverts (revue du plan, B2) : chaque liste devient une table ref_* semée par l'ETL.
+# Ajouter une valeur = une ligne ici, relue en PR ; jamais une migration. Clé = nom de la table sans « ref_ ».
+# Format d'un terme : [code, libellé] ou {code, libelle, description, …}.
+
+organisation_kind:
+  - [ins, Institut national de statistique]
+  - [ministere, Ministère ou administration]
+  - [banque-centrale, Banque centrale]
+  - [onu, Agence des Nations unies]
+  - [multilaterale, Organisation multilatérale]
+  - [ong, ONG ou fondation]
+  - [universite, Université ou centre de recherche]
+  - [archive, Service d'archives]
+  - [musee, Musée]
+  - [entreprise, Entreprise]
+  - [projet, Projet ou programme]
+  - [autre, Autre]
+
+source_type:
+  - [recensement, Recensement]
+  - [enquete, Enquête par sondage]
+  - [administratif, Données administratives]
+  - [surveillance, "Surveillance (épidémiologique, alimentaire…)"]
+  - [estimation, Estimation]
+  - [projection, Projection]
+  - [modele, Modèle]
+  - [teledetection, Télédétection]
+  - [compilation, Compilation de sources]
+  - [archive, Archive]
+  - [document, "Document (rapport, annuaire)"]
+
+data_nature:   # rapport 09 : une seule nature par série ; requires_uncertainty = type d'incertitude obligatoire
+  - {code: officiel, libelle: Statistique officielle}
+  - {code: estimation_internationale, libelle: Estimation d'une organisation internationale}
+  - {code: enquete_directe, libelle: Enquête directe}
+  - {code: administratif, libelle: Donnée administrative}
+  - {code: surveillance, libelle: Donnée de surveillance}
+  - {code: modelise, libelle: Valeur modélisée, requires_uncertainty: true}
+  - {code: mesure_teledetection, libelle: Mesure par télédétection, requires_uncertainty: true}
+  - {code: mesure_terrain, libelle: Mesure de terrain}
+  - {code: indice_proxy, libelle: Indice indirect (proxy), requires_uncertainty: true}
+  - {code: calcule_rdcdata, libelle: Calcul de rdcdata}
+  - {code: reference_historique, libelle: Référence historique}
+
+operation_kind:
+  - [recensement, Recensement]
+  - [enquete, Enquête]
+  - [registre, Registre administratif]
+  - [surveillance, Système de surveillance]
+  - [estimation, Programme d'estimation]
+  - [compilation, Compilation]
+  - [teledetection, Produit de télédétection]
+
+value_type:
+  - [effectif, Effectif]
+  - [pourcentage, Pourcentage]
+  - [taux, Taux]
+  - [ratio, Ratio]
+  - [indice, Indice]
+  - [montant, Montant monétaire]
+  - [moyenne, Moyenne]
+  - [duree, Durée]
+  - [surface, Surface]
+  - [code, Valeur codée (observation.value_code)]
+
+periodicity:
+  - [A, Annuelle]
+  - [S, Semestrielle]
+  - [Q, Trimestrielle]
+  - [M, Mensuelle]
+  - [W, Hebdomadaire]
+  - [D, Quotidienne]
+  - [pluriannuel, Pluriannuelle]
+  - [irregulier, Irrégulière]
+  - [ponctuel, Ponctuelle]
+
+uncertainty_type:   # rapport 09 rec. 4 ; ne jamais sommer des bornes de types différents
+  - [intervalle_confiance, Intervalle de confiance]
+  - [intervalle_credibilite, Intervalle de crédibilité (bayésien)]
+  - [intervalle_prediction, Intervalle de prédiction]
+  - [fourchette_source, Fourchette publiée par la source]
+  - [plage_sources, Plage entre plusieurs sources]
+
+note_kind:
+  - [methodologie, Méthodologie]
+  - [avertissement, Avertissement]
+  - [rupture, Rupture de série]
+  - [definition, Définition]
+  - [correction, Correction]
+  - [divergence_sources, Divergence entre sources]
+
+target_type:
+  - [theme, Thème]
+  - [aggregate, Agrégat]
+  - [variable, Variable]
+  - [category, Catégorie]
+  - [unit, Unité territoriale]
+  - [series, Série]
+  - [observation, Observation]
+  - [release, Millésime]
+  - [source, Source]
+  - [entity, Entité de la connaissance]
+
+territorial_family:
+  - [administratif, Administratif]
+  - [sanitaire, Sanitaire]
+  - [statistique, Statistique]
+  - [historique, Historique]
+  - [electoral, Électoral]
+  - [educatif, Éducatif]
+  - [religieux, Religieux]
+  - [militaire, Militaire]
+  - [judiciaire, Judiciaire]
+  - [mondial, Pays et régions du monde]
+  - [ponctuel, "Lieux ponctuels (marchés, ports, sites)"]
+
+hierarchy:
+  - [ADM, Découpage administratif]
+  - [SANTE, Découpage sanitaire]
+  - [INS, Découpage statistique de l'INS]
+  - [ELECT, Circonscriptions électorales]
+  - [EDUC, Provinces éducationnelles]
+  - [RELIG, Circonscriptions religieuses]
+  - [MIL, Régions militaires]
+  - [JUD, Ressorts judiciaires]
+  - [HIST, Découpages historiques]
+  - [MONDE, Pays et régions du monde]
+  - [POINTS, Lieux ponctuels]
+
+unit_kind:   # id_prefix : segment de l'identifiant interne (ADR 0005) ; '' pour un pays (code ISO 3166-1 alpha-2)
+  - {code: pays, libelle: Pays, id_prefix: ''}
+  - {code: region_monde, libelle: Région du monde, id_prefix: region}
+  - {code: province, libelle: Province, id_prefix: prov}
+  - {code: ville, libelle: Ville, id_prefix: ville}
+  - {code: territoire, libelle: Territoire, id_prefix: ter}
+  - {code: entite_adm2, libelle: Ville ou territoire (type non fourni par la COD-AB), id_prefix: adm2}
+  - {code: commune, libelle: Commune, id_prefix: com}
+  - {code: secteur, libelle: Secteur, id_prefix: sect}
+  - {code: chefferie, libelle: Chefferie, id_prefix: chef}
+  - {code: zone_sante, libelle: Zone de santé, id_prefix: zs}
+  - {code: aire_sante, libelle: Aire de santé, id_prefix: as}
+  - {code: circonscription, libelle: Circonscription électorale, id_prefix: circ}
+  - {code: province_educationnelle, libelle: Province éducationnelle, id_prefix: proved}
+  - {code: diocese, libelle: Diocèse, id_prefix: dioc}
+  - {code: entite_historique, libelle: Entité historique (province coloniale, provincette, royaume…), id_prefix: hist}
+  - {code: marche, libelle: Marché, id_prefix: marche}
+  - {code: port, libelle: Port, id_prefix: port}
+  - {code: site, libelle: Site (mine, station, site archéologique…), id_prefix: site}
+
+territorial_event_kind:
+  - [creation, Création]
+  - [suppression, Suppression]
+  - [scission, Scission]
+  - [fusion, Fusion]
+  - [transfert_partiel, Transfert partiel]
+  - [renommage, Renommage]
+  - [changement_code, Changement de code]
+  - [changement_chef_lieu, Changement de chef-lieu]
+  - [rectification_limite, Rectification de limite]
+  - [changement_statut, Changement de statut]
+
+# SDMX CL_OBS_STATUS v2.3 (rapports 01 et 06). priorite : 1 = le plus prioritaire (hiérarchie v2.0).
+# Les codes ajoutés en v2.3 (R, X, _U) n'ont pas de rang publié dans nos sources : rang provisoire, à vérifier.
+obs_status:
+  - {code: B, libelle: Rupture de série, priorite: 1}
+  - {code: O, libelle: Valeur manquante, priorite: 2}
+  - {code: M, libelle: "Manquante : la donnée ne peut pas exister", priorite: 3}
+  - {code: L, libelle: "Manquante : existe mais non collectée", priorite: 4}
+  - {code: H, libelle: "Manquante : jour férié ou week-end", priorite: 5}
+  - {code: Q, libelle: "Manquante : supprimée (confidentialité)", priorite: 6}
+  - {code: J, libelle: Dérogation, priorite: 7}
+  - {code: S, libelle: Grève ou autre événement spécial, priorite: 8}
+  - {code: D, libelle: Définition différente, priorite: 9}
+  - {code: K, libelle: Incluse dans une autre catégorie, priorite: 10}
+  - {code: W, libelle: Inclut des données d'une autre catégorie, priorite: 11}
+  - {code: R, libelle: Exclut une ou plusieurs sous-catégories, priorite: 12}
+  - {code: I, libelle: Imputée par un organisme récepteur, priorite: 13}
+  - {code: F, libelle: Prévision, priorite: 14}
+  - {code: E, libelle: Estimée, priorite: 15}
+  - {code: P, libelle: Provisoire, priorite: 16}
+  - {code: N, libelle: Non significative, priorite: 17}
+  - {code: U, libelle: Faible fiabilité, priorite: 18}
+  - {code: V, libelle: Non validée, priorite: 19}
+  - {code: G, libelle: Expérimentale, priorite: 20}
+  - {code: X, libelle: Statut non fourni par l'organisme source, priorite: 21}
+  - {code: _U, libelle: Statut inconnu, priorite: 22}
+  - {code: A, libelle: Valeur normale, priorite: 23}
+
+# SDMX CL_CONF_STATUS v1.4 : seuls F et C sont confirmés dans nos rapports ; liste complète à vérifier.
+conf_status:
+  - [F, Libre]
+  - [C, Confidentiel]
+
+# Vocabulaires de la base connaissance
+entity_kind:   # [code, libellé, classe Wikidata facultative]
+  - [personne, Personne publique, Q5]
+  - [oeuvre, Œuvre]
+  - [organisation, Organisation]
+  - [institution, Institution]
+  - [peuple, "Peuple (patrimoine, langues, géographie)"]
+  - [langue, Langue, Q34770]
+  - [tradition, Tradition ou pratique culturelle]
+  - [plat, Plat ou produit culinaire]
+  - [technique, Technique ou savoir-faire]
+  - [site-patrimoine, Site du patrimoine]
+  - [lieu-historique, Lieu historique]
+  - [element-geographique, "Élément géographique (fleuve, lac, montagne, volcan, forêt)"]
+  - [aire-protegee, Aire protégée]
+  - [espece, "Espèce ou taxon (faune, flore, pathogène)"]
+  - [maladie, Maladie]
+  - [evenement, Événement]
+  - [conflit, Conflit armé]
+  - [epidemie, Épisode épidémique]
+  - [catastrophe, Catastrophe]
+  - [election, Élection]
+  - [gouvernement, Gouvernement]
+  - [regime, Régime politique]
+  - [fonction, Fonction ou mandat]
+  - [constitution, Constitution]
+  - [texte-juridique, "Texte juridique (loi, décret, traité)"]
+  - [accord, Accord ou traité de paix]
+  - [groupe-arme, Groupe armé]
+  - [force-armee, Force armée]
+  - [mission-paix, Mission de paix]
+  - [entite-politique, "Entité politique (royaume, État, colonie)"]
+  - [dynastie, Dynastie]
+  - [religion, Religion ou confession]
+  - [courant-pensee, Courant de pensée]
+  - [genre-musical, Genre musical]
+  - [instrument, Instrument]
+  - [sport, Sport]
+  - [competition, Compétition sportive]
+  - [club, Club ou équipe]
+  - [media, Titre de presse ou média]
+  - [monnaie, Monnaie]
+  - [symbole, Symbole national]
+  - [infrastructure, "Infrastructure (barrage, chemin de fer, port)"]
+  - [gisement, Gisement ou site minier]
+  - [navire, Navire]
+  - [concept, Concept]
+
+measure:   # bilans (rapport 11)
+  - [morts_combat, Morts au combat]
+  - [morts_violentes, Morts violentes]
+  - [deces_exces, Décès excédentaires]
+  - [deces, Décès]
+  - [cas, Cas]
+  - [cas_confirmes, Cas confirmés]
+  - [deplaces, Personnes déplacées]
+  - [refugies, Réfugiés]
+  - [victimes_violences_sexuelles, Victimes de violences sexuelles]
+
+interval_type:
+  - [intervalle_confiance, Intervalle de confiance]
+  - [fourchette_source, Fourchette publiée par la source]
+  - [plage_sources, Plage entre plusieurs sources]
+  - [valeur_unique_source, Valeur unique publiée (borne basse = borne haute)]
+
+perspective:   # rapport 05
+  - [congolaise, Source congolaise]
+  - [coloniale, Source coloniale]
+  - [missionnaire, Source missionnaire]
+  - [academique, Recherche académique]
+  - [journalistique, Presse]
+  - [onu-ong, ONU ou ONG]
+  - [gouvernementale-etrangere, Gouvernement étranger]
+  - [autre, Autre]
+
+# Vocabulaire de la base admin
+task_kind:
+  - [revue_extraction, Revue d'extraction]
+  - [traduction, Traduction]
+  - [validation_ethique, Validation éthique]
+  - [relecture_connaissance, Relecture d'une saisie de la connaissance]
+  - [publication, Publication]
+  - [signalement, Signalement public]
+  - [correction, Correction]

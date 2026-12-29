@@ -1,0 +1,27 @@
+# Classifications (concepts), codelists versionnées et catégories. Codes transversaux SDMX : _T total, _Z sans objet,
+# _U inconnu. bornes : [inf, sup] en années pour les âges ; null si la source ne les documente pas.
+classifications:
+  - id: SEXE
+    nom: Sexe
+    type: nominale
+    codelists:
+      - id: SEXE.STD
+        version: "1.0"
+        description: Sexe, codes SDMX CL_SEX
+        categories:
+          - {code: _T, libelle: Total, total: true}
+          - {code: F, libelle: Femmes}
+          - {code: M, libelle: Hommes}
+  - id: AGE
+    nom: Âge
+    type: intervalle
+    codelists:
+      - id: AGE.CODPS_2020
+        version: "2020"
+        description: Tranches d'âge publiées par la COD-PS 2020 (OCHA/HDX)
+        categories:
+          - {code: _T, libelle: Tous âges, total: true}
+          - {code: Y0T4, libelle: 0 à 4 ans, bornes: [0, 4]}
+          - {code: Y5T19, libelle: 5 à 19 ans, bornes: [5, 19]}
+          - {code: ADULTE, libelle: Adultes (bornes non documentées par la source)}
+          - {code: AGEE, libelle: Personnes âgées (bornes non documentées par la source)}

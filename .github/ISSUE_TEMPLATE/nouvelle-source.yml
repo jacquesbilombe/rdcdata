@@ -1,0 +1,25 @@
+name: Proposer une source de données
+description: Signaler un jeu de données à intégrer
+labels: [source]
+body:
+  - type: input
+    id: url
+    attributes: {label: Page officielle de la source, description: URL du producteur (pas d'un agrégateur)}
+    validations: {required: true}
+  - type: input
+    id: licence
+    attributes: {label: Licence, description: "Telle qu'affichée par le producteur, avec l'URL"}
+    validations: {required: true}
+  - type: input
+    id: theme
+    attributes: {label: Thème, description: "Slug de la taxonomie, ex. sante.maladies-transmissibles.paludisme"}
+  - type: textarea
+    id: couverture
+    attributes: {label: Couverture, description: "Territoire (pays, provinces…), période, désagrégations"}
+  - type: checkboxes
+    id: ethique
+    attributes:
+      label: Charte éthique
+      options:
+        - label: Le jeu ne contient ni décompte ethnique ni donnée nominative sur des personnes privées
+          required: true

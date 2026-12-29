@@ -1,0 +1,3 @@
+operations:
+  - {id: cod-ps, titre: Statistiques de population infranationales (COD-PS), type: estimation, producteur: ocha}
+  - {id: wdi, titre: Indicateurs du développement dans le monde, type: compilation, producteur: banque-mondiale, periodicite: A}

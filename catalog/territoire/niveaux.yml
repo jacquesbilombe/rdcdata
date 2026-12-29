@@ -1,0 +1,6 @@
+niveaux:
+  - {id: ADM0, nom: Pays, famille: administratif, rang: 0}
+  - {id: ADM1, nom: Province, famille: administratif, rang: 1}
+  - {id: ADM2, nom: Ville ou territoire, famille: administratif, rang: 2}
+  - {id: ZS, nom: Zone de santé, famille: sanitaire, rang: 3}
+  - {id: AS, nom: Aire de santé, famille: sanitaire, rang: 4}

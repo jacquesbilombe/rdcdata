@@ -1,0 +1,17 @@
+# Versions de découpage (ADR 0005). Les unités sont générées par l'ETL depuis la COD-AB et enregistrées dans
+# territoire/unites-codab.csv (registre versionné : identifiants internes stables).
+decoupages:
+  - id: adm-2015
+    hierarchie: ADM
+    libelle: Découpage administratif en 26 provinces (2015)
+    debut: "2015-06-30"
+    texte_legal: "Constitution de 2006, art. 2 ; loi de programmation n° 15/004 du 28 février 2015 ; loi organique n° 15/006 du 25 mars 2015"
+    source_url: https://data.humdata.org/dataset/cod-ab-cod
+    fiabilite: officiel
+    note: Date de début à confirmer (installation des provinces en 2015, rapport 04). Limites numériques dérivées des aires de santé (COD-AB) — limites indicatives.
+  - id: sante-codab-2026
+    hierarchie: SANTE
+    libelle: Zones et aires de santé (COD-AB 2026)
+    debut: "2026-11-26"
+    source_url: https://data.humdata.org/dataset/cod-ab-cod
+    fiabilite: operationnel

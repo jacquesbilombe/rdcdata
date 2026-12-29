@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/couverture.schema.json",
+ "title": "couverture",
+ "type": "object",
+ "properties": {
+  "demandes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$"
+    }
+   }
+  }
+ },
+ "required": [
+  "demandes"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+id: 6001
+code: pauvrete-nationale-wdi
+titre: Pauvreté monétaire nationale (Banque mondiale, WDI)
+operation: wdi
+base: social
+theme_principal: conditions-vie.pauvrete
+periodicite: irregulier
+nature: estimation_internationale
+traitement: {niveau: mineur, description: Valeurs reprises telles que publiées.}
+statut_obs_defaut: X
+sources: [{id: banque-mondiale.wdi, role: principale}]
+variables: [taux_pauvrete_extreme]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}]
+extraction:
+  adaptateur: banque_mondiale.wdi
+  territoire: {unite: cd}
+  indicateurs:
+    SI.POV.DDAY: taux_pauvrete_extreme

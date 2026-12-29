@@ -1,0 +1,61 @@
+id: 1001
+code: population-provinces-sexe-age-cod-ps
+titre: Population estimée par province, sexe et grand groupe d'âge (COD-PS)
+description: >-
+  Estimations de population par province publiées par OCHA dans les statistiques de population
+  infranationales (COD-PS), année de référence 2020.
+operation: cod-ps
+base: population
+theme_principal: population.structure.age-sexe
+themes_secondaires: [population.effectifs.estimations-projections]
+periodicite: ponctuel
+nature: estimation_internationale
+traitement:
+  niveau: mineur
+  description: Pivot des colonnes par sexe et âge ; codes P-code v01 (CD10…) résolus vers les identifiants internes.
+statut_obs_defaut: E
+sources:
+  - {id: hdx.cod-ps-cod, role: principale}
+variables: [population_estimee]
+dimensions:
+  - {dimension: SEXE, codelist: SEXE.STD}
+  - {dimension: AGE, codelist: AGE.CODPS_2020}
+niveaux:
+  - {niveau: ADM1, decoupage: adm-2015}
+extraction:
+  adaptateur: hdx.cod_ps
+  ressource: cod_admpop_adm1_2020.csv
+  periode: "2020"
+  territoire: {systeme: pcode_v01, colonne: admin1Pcode}
+  colonnes:
+    T_TL:    {variable: population_estimee, SEXE: _T, AGE: _T}
+    F_TL:    {variable: population_estimee, SEXE: F,  AGE: _T}
+    M_TL:    {variable: population_estimee, SEXE: M,  AGE: _T}
+    T_00_04: {variable: population_estimee, SEXE: _T, AGE: Y0T4}
+    F_00_04: {variable: population_estimee, SEXE: F,  AGE: Y0T4}
+    M_00_04: {variable: population_estimee, SEXE: M,  AGE: Y0T4}
+    T_05_19: {variable: population_estimee, SEXE: _T, AGE: Y5T19}
+    F_05_19: {variable: population_estimee, SEXE: F,  AGE: Y5T19}
+    M_05_19: {variable: population_estimee, SEXE: M,  AGE: Y5T19}
+    T_adulte: {variable: population_estimee, SEXE: _T, AGE: ADULTE}
+    F_adulte: {variable: population_estimee, SEXE: F,  AGE: ADULTE}
+    M_adulte: {variable: population_estimee, SEXE: M,  AGE: ADULTE}
+    T_agee:  {variable: population_estimee, SEXE: _T, AGE: AGEE}
+    F_agee:  {variable: population_estimee, SEXE: F,  AGE: AGEE}
+    M_agee:  {variable: population_estimee, SEXE: M,  AGE: AGEE}
+qualite:
+  couverture: {niveau: ADM1, decoupage: adm-2015, attendu: 26}
+  sommes:
+    - {variable: population_estimee, dimension: AGE, total: _T, tolerance: 0.08}
+    - {variable: population_estimee, dimension: SEXE, total: _T, tolerance: 0.001}
+notes:
+  - type: avertissement
+    texte: >-
+      Les sommes des groupes d'âge diffèrent des totaux publiés (jusqu'à environ 7 %). Les totaux sont
+      conservés tels que publiés. Les bornes des groupes « adultes » et « personnes âgées » ne sont pas documentées.
+  - type: divergence_sources
+    texte: >-
+      Le total national 2020 de la COD-PS (environ 103,2 millions) dépasse l'estimation de la Banque mondiale
+      (environ 96,0 millions) pour la même année.
+  - type: avertissement
+    texte: "Équateur : effectifs féminins et masculins identiques dans la source."

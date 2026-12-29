@@ -1,0 +1,40 @@
+# Sources = une publication d'un producteur (≈ « origin » OWID). Une source a une seule licence et une nature.
+# nature : officiel | estimation_internationale | enquete_directe | administratif | modelise |
+#          mesure_teledetection | mesure_terrain | indice_proxy | calcule_rdcdata | reference_historique
+sources:
+  - id: hdx.cod-ab-cod
+    producteur: ocha
+    diffuseur: hdx
+    titre: République démocratique du Congo — limites administratives (COD-AB)
+    citation: "OCHA, République démocratique du Congo – Subnational Administrative Boundaries (COD-AB), Humanitarian Data Exchange."
+    attribution: OCHA (COD-AB), via HDX
+    url: https://data.humdata.org/dataset/cod-ab-cod
+    licence: CC-BY-3.0-IGO
+    type: compilation
+    nature: administratif
+    avertissements: >-
+      Limites dérivées des aires de santé (GRID3), à afficher comme « limites indicatives ».
+      Conflit de licence : métadonnées CC BY-IGO, mentions CC BY 4.0 dans les avertissements — à clarifier avec OCHA.
+      Format des P-codes changé en 2026 (CD10 → COD.001) ; six codes de zones de santé réattribués.
+  - id: hdx.cod-ps-cod
+    producteur: ocha
+    diffuseur: hdx
+    titre: République démocratique du Congo — statistiques de population infranationales (COD-PS)
+    citation: "OCHA, République démocratique du Congo – Subnational Population Statistics (COD-PS), Humanitarian Data Exchange."
+    attribution: OCHA (COD-PS), via HDX
+    url: https://data.humdata.org/dataset/cod-ps-cod
+    licence: CC-BY-3.0-IGO
+    type: estimation
+    nature: estimation_internationale
+    avertissements: >-
+      Les sommes par âge diffèrent des totaux publiés de 1,6 % à 7 %. Total national 2020 : 103,2 M
+      contre 96,0 M pour la Banque mondiale. Équateur : effectifs féminins et masculins identiques.
+  - id: banque-mondiale.wdi
+    producteur: banque-mondiale
+    titre: Indicateurs du développement dans le monde (WDI)
+    citation: "Banque mondiale, World Development Indicators."
+    attribution: "The World Bank: World Development Indicators"
+    url: https://databank.worldbank.org/source/world-development-indicators
+    licence: CC-BY-4.0
+    type: compilation
+    nature: estimation_internationale

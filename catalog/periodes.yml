@@ -1,0 +1,147 @@
+# Axe des périodes historiques (rapport 05 §3). Dates en EDTF (ISO 8601-2) : « ~ » approximatif, « ? » incertain,
+# « .. » ouvert. per_07a commence avant son parent (octobre 1996) : chevauchement documenté, décision ouverte.
+periodes:
+- id: per_01_peuplements
+  parent: null
+  type: axe
+  position: 1
+  libelle: Peuplements anciens et expansions bantoues
+  libelle_en: Early settlement and Bantu expansions
+  edtf: ../1380~
+  source: rapport 05 §3
+- id: per_02_royaumes
+  parent: null
+  type: axe
+  position: 2
+  libelle: Royaumes et sociétés précoloniales
+  libelle_en: Kingdoms and precolonial societies
+  edtf: 1380~/1885-02-26
+  source: rapport 05 §3
+- id: per_03_eic
+  parent: null
+  type: axe
+  position: 3
+  libelle: État indépendant du Congo
+  libelle_en: Congo Free State
+  edtf: 1885-02-26/1908-11-15
+  source: rapport 05 §3
+- id: per_04_congo_belge
+  parent: null
+  type: axe
+  position: 4
+  libelle: Congo belge
+  libelle_en: Belgian Congo
+  edtf: 1908-11-15/1960-06-30
+  source: rapport 05 §3
+- id: per_05_independance_crises
+  parent: null
+  type: axe
+  position: 5
+  libelle: Indépendance et crises (Ire République)
+  libelle_en: Independence and the Congo Crisis (First Republic)
+  edtf: 1960-06-30/1965-11-24
+  source: rapport 05 §3
+- id: per_06_mobutu_zaire
+  parent: null
+  type: axe
+  position: 6
+  libelle: Régime Mobutu et Zaïre (IIe République)
+  libelle_en: Mobutu regime and Zaire (Second Republic)
+  edtf: 1965-11-24/1997-05-17?
+  source: rapport 05 §3
+- id: per_07_guerres_transition
+  parent: null
+  type: axe
+  position: 7
+  libelle: Guerres du Congo et transition
+  libelle_en: Congo Wars and transition
+  edtf: 1997-05-17?/2006-02-18
+  source: rapport 05 §3
+- id: per_08_troisieme_republique
+  parent: null
+  type: axe
+  position: 8
+  libelle: IIIe République
+  libelle_en: Third Republic
+  edtf: 2006-02-18/..
+  source: rapport 05 §3
+- id: per_01a_age_pierre
+  parent: per_01_peuplements
+  type: sous_periode
+  position: 9
+  libelle: Âges de la pierre
+  libelle_en: Stone Age
+  edtf: ../-1000~
+  source: rapport 05 §3
+- id: per_01b_premier_peuplement_bantou
+  parent: per_01_peuplements
+  type: sous_periode
+  position: 10
+  libelle: Premières communautés bantoues de l'âge du fer
+  libelle_en: Early Iron Age Bantu communities
+  edtf: -1000~/0400~
+  source: rapport 05 §3
+- id: per_01c_effondrement
+  parent: per_01_peuplements
+  type: sous_periode
+  position: 11
+  libelle: Effondrement démographique en forêt
+  libelle_en: Rainforest population collapse
+  edtf: 0400~/0600~
+  source: rapport 05 §3
+- id: per_01d_repeuplement
+  parent: per_01_peuplements
+  type: sous_periode
+  position: 12
+  libelle: Repeuplement et premières chefferies
+  libelle_en: Resettlement and early chiefdoms
+  edtf: 0600~/1380~
+  source: rapport 05 §3
+- id: per_06a_congo_mobutu
+  parent: per_06_mobutu_zaire
+  type: sous_periode
+  position: 13
+  libelle: République démocratique du Congo sous Mobutu
+  libelle_en: DR Congo under Mobutu
+  edtf: 1965-11-24/1971-10-27
+  source: rapport 05 §3
+- id: per_06b_zaire
+  parent: per_06_mobutu_zaire
+  type: sous_periode
+  position: 14
+  libelle: République du Zaïre
+  libelle_en: Republic of Zaire
+  edtf: 1971-10-27/1997-05-17?
+  source: rapport 05 §3
+- id: per_07a_premiere_guerre
+  parent: per_07_guerres_transition
+  type: sous_periode
+  position: 15
+  libelle: Première guerre du Congo
+  libelle_en: First Congo War
+  edtf: 1996-10~/1997-05-17?
+  source: rapport 05 §3
+- id: per_07b_entre_deux_guerres
+  parent: per_07_guerres_transition
+  type: sous_periode
+  position: 16
+  libelle: Régime AFDL
+  libelle_en: AFDL regime
+  edtf: 1997-05-17?/1998-08-02?
+  source: rapport 05 §3
+- id: per_07c_deuxieme_guerre
+  parent: per_07_guerres_transition
+  type: sous_periode
+  position: 17
+  libelle: Deuxième guerre du Congo
+  libelle_en: Second Congo War
+  edtf: 1998-08-02?/2003-06-30?
+  source: rapport 05 §3
+- id: per_07d_transition
+  parent: per_07_guerres_transition
+  type: sous_periode
+  position: 18
+  libelle: Transition (1+4)
+  libelle_en: Transition (1+4)
+  edtf: 2003-06-30?/2006-02-18
+  source: rapport 05 §3

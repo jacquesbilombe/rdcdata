@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/vocabulaires.schema.json",
+ "title": "vocabulaires",
+ "type": "object",
+ "additionalProperties": {
+  "type": "array",
+  "items": {
+   "oneOf": [
+    {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 3,
+     "prefixItems": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "object",
+     "required": [
+      "code"
+     ]
+    }
+   ]
+  }
+ }
+}

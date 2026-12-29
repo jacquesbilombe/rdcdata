@@ -1,0 +1,49 @@
+# Organisations productrices ou diffuseuses. type : ins | ministere | banque-centrale | onu | multilaterale |
+# ong | universite | archive | musee | entreprise | projet | autre
+organisations:
+  - id: ins-rdc
+    nom: Institut national de la statistique (RDC)
+    sigle: INS
+    type: ins
+    url: https://ins.cd
+  - id: ocha
+    nom: Bureau de la coordination des affaires humanitaires des Nations unies
+    sigle: OCHA
+    type: onu
+    url: https://www.unocha.org
+  - id: hdx
+    nom: Humanitarian Data Exchange
+    sigle: HDX
+    type: onu
+    url: https://data.humdata.org
+  - id: unfpa
+    nom: Fonds des Nations unies pour la population
+    sigle: UNFPA
+    type: onu
+    url: https://www.unfpa.org
+  - id: banque-mondiale
+    nom: Banque mondiale
+    type: multilaterale
+    url: https://www.worldbank.org
+  - id: ucdp
+    nom: Uppsala Conflict Data Program
+    sigle: UCDP
+    type: universite
+    url: https://ucdp.uu.se
+  - id: worldpop
+    nom: WorldPop (Université de Southampton)
+    type: universite
+    url: https://www.worldpop.org
+  - id: grid3
+    nom: GRID3
+    type: projet
+    url: https://grid3.org
+  - id: dhs-program
+    nom: The DHS Program
+    sigle: DHS
+    type: projet
+    url: https://dhsprogram.com
+  - id: wikidata
+    nom: Wikidata (Fondation Wikimedia)
+    type: ong
+    url: https://www.wikidata.org

@@ -1,0 +1,23 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/plages-agregats.schema.json",
+ "title": "plages-agregats",
+ "type": "object",
+ "properties": {
+  "plages": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "integer"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  }
+ },
+ "required": [
+  "plages"
+ ],
+ "additionalProperties": false
+}

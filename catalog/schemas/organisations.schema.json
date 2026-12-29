@@ -1,0 +1,46 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/organisations.schema.json",
+ "title": "organisations",
+ "type": "object",
+ "properties": {
+  "organisations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "nom": {
+      "type": "string"
+     },
+     "sigle": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "wikidata": {
+      "type": "string",
+      "pattern": "^Q[0-9]+$"
+     }
+    },
+    "required": [
+     "id",
+     "nom",
+     "type"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "organisations"
+ ],
+ "additionalProperties": false
+}

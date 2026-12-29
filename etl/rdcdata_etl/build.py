@@ -1,0 +1,178 @@
+"""Étape « garden » : lignes brutes des adaptateurs → observations du modèle (ADR 0004, 0009).
+
+Le pivot est déclaratif : le bloc `extraction` du YAML de l'agrégat dit quelle colonne (ou quel indicateur)
+alimente quelle variable et quelles catégories. Les contrôles du bloc `qualite` sont bloquants.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+from . import periods
+from .cache import Cached
+from .catalog import Catalog
+from .series import DIR as SERIES_DIR
+from .series import Registry, series_key
+from .sources import hdx, worldbank
+from .territory import Territory
+
+NULLS = {None, "", "<Null>", "NULL", "..", "-"}
+
+
+class QualityError(ValueError):
+    pass
+
+
+@dataclass
+class Built:
+    aggregate: dict
+    observations: list[dict] = field(default_factory=list)   # sans release_id
+    series: list[dict] = field(default_factory=list)
+    series_dimensions: list[dict] = field(default_factory=list)
+    files: list[tuple[str, Cached]] = field(default_factory=list)  # (source_id, fichier)
+    messages: list[str] = field(default_factory=list)
+
+    @property
+    def content_sha256(self) -> str:
+        keys = ("series_id", "unit_id", "period", "value", "value_code", "published_value", "obs_status",
+                "obs_flags", "conf_status", "lower_bound", "upper_bound")
+        rows = sorted((tuple(o[k] for k in keys) for o in self.observations), key=lambda r: (r[0], r[1], r[2]))
+        return hashlib.sha256(json.dumps(rows, ensure_ascii=False).encode()).hexdigest()
+
+
+def _number(raw):
+    if raw in NULLS:
+        return None, (None if raw in (None, "") else str(raw))
+    try:
+        return float(str(raw).replace(" ", "").replace(" ", "")), None
+    except ValueError:
+        return None, str(raw)
+
+
+class Builder:
+    def __init__(self, cat: Catalog, territory: Territory, *, refresh: bool = False,
+                 new_series: bool = False, save_registry: bool = True):
+        self.cat, self.t, self.refresh = cat, territory, refresh
+        self.new_series, self.save_registry = new_series, save_registry
+        self.var_ids = {v["code"]: v["id"] for v in cat["variables.yml"]["variables"]}
+        self._wdi = None
+
+    # -- adaptateurs ------------------------------------------------------------------
+    def _rows_hdx_cod_ps(self, a: dict) -> tuple[list[tuple], list[tuple[str, Cached]]]:
+        ex = a["extraction"]
+        source_id = a["sources"][0]["id"]
+        _, res, meta = hdx.resource(source_id.split(".", 1)[1], ex["ressource"], self.refresh)
+        out = []
+        for row in hdx.read_csv(res.path):
+            unit = self.t.resolve(ex["territoire"]["systeme"], row[ex["territoire"]["colonne"]])
+            for col, spec in ex["colonnes"].items():
+                if col not in row:
+                    raise QualityError(f"Agrégat {a['id']} : colonne {col} absente du fichier source")
+                cats = {k: v for k, v in spec.items() if k != "variable"}
+                out.append((spec["variable"], cats, unit, ex["periode"], row[col], res))
+        return out, [(source_id, res), (source_id, meta)]
+
+    def _wdi_data(self) -> dict:
+        if self._wdi is None:
+            codes = [c for a in self.cat.aggregates if a["extraction"]["adaptateur"] == "banque_mondiale.wdi"
+                     for c in a["extraction"]["indicateurs"]]
+            self._wdi = worldbank.wdi(codes, self.refresh)
+        return self._wdi
+
+    def _rows_wdi(self, a: dict) -> tuple[list[tuple], list[tuple[str, Cached]]]:
+        ex, data = a["extraction"], self._wdi_data()
+        unit = ex["territoire"]["unite"]
+        src = a["sources"][0]["id"]
+        out = [(ex["indicateurs"][r["indicator"]], {}, unit, r["year"], r["value"], data["files"][0])
+               for r in data["rows"] if r["indicator"] in ex["indicateurs"] and r["value"] is not None]
+        return out, [(src, f) for f in data["files"]]
+
+    ADAPTERS = {"hdx.cod_ps": _rows_hdx_cod_ps, "banque_mondiale.wdi": _rows_wdi}
+
+    # -- construction -----------------------------------------------------------------
+    def build(self, a: dict) -> Built:
+        adapter = self.ADAPTERS.get(a["extraction"]["adaptateur"])
+        if adapter is None:
+            raise QualityError(f"Agrégat {a['id']} : adaptateur inconnu {a['extraction']['adaptateur']}")
+        rows, files = adapter(self, a)
+        b = Built(a, files=files)
+        order = [d["dimension"] for d in a["dimensions"]]
+        # Premier chargement d'un agrégat : séries libres ; ensuite, toute série nouvelle exige --registre.
+        reg = Registry(a["id"], allow_new=self.new_series or not (SERIES_DIR / f"{a['id']}.csv").exists())
+        hist = bool(a.get("historique"))
+        status = a.get("statut_obs_defaut", "A")
+        seen_series, seen_obs = set(), set()
+        for var, cats, unit, period, raw, f in rows:
+            vid = self.var_ids[var]
+            key = series_key(cats, order)
+            sid = reg.get(vid, key)
+            if sid not in seen_series:
+                seen_series.add(sid)
+                b.series.append({"id": sid, "aggregate_id": a["id"], "variable_id": vid, "series_key": key})
+                b.series_dimensions += [{"series_id": sid, "dimension_id": d, "category_code": cats[d]} for d in order]
+            start, end = periods.bounds(period, historical=hist)
+            value, published = _number(raw)
+            k = (sid, unit, period)
+            if k in seen_obs:
+                raise QualityError(f"Agrégat {a['id']} : observation en double {k}")
+            seen_obs.add(k)
+            b.observations.append({
+                "series_id": sid, "unit_id": unit, "period": period, "period_start": start, "period_end": end,
+                "value": value, "value_code": None, "published_value": published,
+                "obs_status": status if value is not None else "O", "obs_flags": None, "conf_status": "F",
+                "lower_bound": None, "upper_bound": None, "source_file_sha256": f.sha256,
+                "extraction_cell_id": None, "comment": None})
+        self._check(a, b)
+        if self.save_registry:
+            reg.save()
+        return b
+
+    # -- contrôles qualité (bloquants) --------------------------------------------------
+    def _check(self, a: dict, b: Built) -> None:
+        q = a.get("qualite") or {}
+        if not b.observations:
+            raise QualityError(f"Agrégat {a['id']} : aucune observation")
+        if "couverture" in q:
+            c = q["couverture"]
+            expected = self.t.level_units(c["niveau"], c["decoupage"])
+            if len(expected) != c["attendu"]:
+                raise QualityError(f"Agrégat {a['id']} : {len(expected)} unités {c['niveau']} au référentiel, {c['attendu']} attendues")
+            per = defaultdict(set)
+            for o in b.observations:
+                per[(o["series_id"], o["period"])].add(o["unit_id"])
+            for (sid, period), got in per.items():
+                if got != expected:
+                    raise QualityError(f"Agrégat {a['id']} : série {sid} {period} couvre {len(got & expected)}/"
+                                       f"{len(expected)} unités ; hors niveau : {sorted(got - expected)[:3]}")
+            b.messages.append(f"couverture complète : {len(expected)} unités {c['niveau']}")
+        sdims = {s["id"]: {d["dimension_id"]: d["category_code"] for d in b.series_dimensions if d["series_id"] == s["id"]}
+                 for s in b.series}
+        svar = {s["id"]: s["variable_id"] for s in b.series}
+        for rule in q.get("sommes", []):
+            vid, dim, total, tol = self.var_ids[rule["variable"]], rule["dimension"], rule["total"], rule["tolerance"]
+            groups = defaultdict(lambda: [None, 0.0])
+            for o in b.observations:
+                if svar[o["series_id"]] != vid or o["value"] is None:
+                    continue
+                cats = sdims[o["series_id"]]
+                rest = tuple(sorted((k, v) for k, v in cats.items() if k != dim))
+                g = groups[(o["unit_id"], o["period"], rest)]
+                if cats[dim] == total:
+                    g[0] = o["value"]
+                else:
+                    g[1] += o["value"]
+            worst, no_total = 0.0, 0
+            for key, (tot, parts) in groups.items():
+                if tot is None:
+                    no_total += 1
+                elif tot:
+                    gap = abs(parts - tot) / tot
+                    worst = max(worst, gap)
+                    if gap > tol:
+                        raise QualityError(f"Agrégat {a['id']} : somme {dim} ≠ total pour {key} ({gap:.2%} > {tol:.0%})")
+            b.messages.append(f"somme {rule['variable']} par {dim} : écart maximal {worst:.2%} (tolérance {tol:.1%})"
+                              + (f", {no_total} groupe(s) sans total non contrôlé(s)" if no_total else ""))

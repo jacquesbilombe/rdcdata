@@ -1,0 +1,63 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/periodes.schema.json",
+ "title": "periodes",
+ "type": "object",
+ "properties": {
+  "periodes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^per_[0-9a-z_]+$"
+     },
+     "parent": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "axe",
+       "sous_periode",
+       "thematique"
+      ]
+     },
+     "position": {
+      "type": "integer"
+     },
+     "libelle": {
+      "type": "string"
+     },
+     "libelle_en": {
+      "type": "string"
+     },
+     "edtf": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "type",
+     "libelle",
+     "edtf"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "periodes"
+ ],
+ "additionalProperties": false
+}

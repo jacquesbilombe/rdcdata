@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/collections.schema.json",
+ "title": "collections",
+ "type": "object",
+ "properties": {
+  "collections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "libelle": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "membres": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string"
+        },
+        "id": {
+         "type": [
+          "string",
+          "integer"
+         ]
+        }
+       },
+       "required": [
+        "type",
+        "id"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "id",
+     "libelle"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "collections"
+ ],
+ "additionalProperties": false
+}

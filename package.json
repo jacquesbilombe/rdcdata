@@ -1,17 +1,28 @@
 {
   "name": "rdcdata",
   "private": true,
-  "description": "rdcdata.org — portal de dados abertos sobre a RD Congo",
+  "description": "rdcdata.org — portail de données ouvertes sur la République démocratique du Congo",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "etl": "uv run --project etl rdcdata-etl",
-    "etl:dry": "uv run --project etl rdcdata-etl --dry-run",
-    "db:migrate": "for db in rdcdata-population rdcdata-health rdcdata-economy; do wrangler d1 migrations apply $db --local || exit 1; done",
+    "etl": "uv run --project etl rdcdata-etl executer",
+    "etl:dry": "uv run --project etl rdcdata-etl executer --dry-run",
+    "catalogue": "uv run --project etl rdcdata-etl catalogue",
+    "db:sync": "node scripts/sync-wrangler.mjs",
+    "db:check": "node scripts/sync-wrangler.mjs --check",
+    "db:migrate": "node scripts/d1-local.mjs",
     "dev": "wrangler dev --local",
     "types": "wrangler types",
-    "deploy": "echo 'Bloqueado: nada em produção sem aprovação. Veja README.' && exit 1"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:py": "uv run --project etl pytest",
+    "deploy": "echo 'Bloqué : rien en production sans accord explicite du porteur (CLAUDE.md, ADR 0014).' && exit 1"
   },
   "devDependencies": {
-    "wrangler": "^4.161.0"
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.163.0"
   }
 }

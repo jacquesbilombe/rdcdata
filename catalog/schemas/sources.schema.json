@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/sources.schema.json",
+ "title": "sources",
+ "type": "object",
+ "properties": {
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$"
+     },
+     "producteur": {
+      "type": "string"
+     },
+     "diffuseur": {
+      "type": "string"
+     },
+     "titre": {
+      "type": "string"
+     },
+     "citation": {
+      "type": "string"
+     },
+     "attribution": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "nature": {
+      "type": "string"
+     },
+     "publie_le": {
+      "type": "string"
+     },
+     "version_producteur": {
+      "type": "string"
+     },
+     "avertissements": {
+      "type": "string"
+     },
+     "statut": {
+      "type": "string",
+      "enum": [
+       "prevu",
+       "actif",
+       "suspendu",
+       "obsolete"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "producteur",
+     "titre",
+     "citation",
+     "attribution",
+     "url",
+     "licence",
+     "type",
+     "nature"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "sources"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,24 @@
+# Variables globales. id : entier stable, jamais réutilisé. additivite : [territoire, categories].
+variables:
+  - {id: 1, code: population_estimee, nom: Population estimée, unite: personne, type: effectif, decimales: 0, additivite: [true, true]}
+  - {id: 2, code: population_totale, nom: Population totale, unite: personne, type: effectif, decimales: 0, additivite: [true, true]}
+  - {id: 3, code: croissance_population, nom: Croissance annuelle de la population, unite: pourcentage_par_an, type: taux, decimales: 2, additivite: [false, false]}
+  - {id: 4, code: part_population_urbaine, nom: Part de la population urbaine, unite: pourcentage, type: pourcentage, decimales: 1, additivite: [false, false]}
+  - {id: 5, code: indice_synthetique_fecondite, nom: Indice synthétique de fécondité, unite: naissances_par_femme, type: moyenne, decimales: 2, additivite: [false, false]}
+  - {id: 6, code: esperance_vie_naissance, nom: Espérance de vie à la naissance, unite: annee, type: duree, decimales: 1, additivite: [false, false]}
+  - {id: 7, code: taux_mortalite_infantile, nom: Taux de mortalité infantile, unite: pour_1000_naissances_vivantes, type: taux, decimales: 1, additivite: [false, false]}
+  - {id: 8, code: taux_mortalite_moins_5_ans, nom: Taux de mortalité des moins de 5 ans, unite: pour_1000_naissances_vivantes, type: taux, decimales: 1, additivite: [false, false]}
+  - {id: 9, code: ratio_mortalite_maternelle, nom: Ratio de mortalité maternelle, unite: pour_100000_naissances_vivantes, type: ratio, decimales: 0, additivite: [false, false]}
+  - {id: 10, code: couverture_vaccinale_rougeole, nom: Couverture vaccinale contre la rougeole (12-23 mois), unite: pourcentage, type: pourcentage, decimales: 0, additivite: [false, false]}
+  - {id: 11, code: pib_usd_courants, nom: Produit intérieur brut, unite: usd_courants, type: montant, decimales: 0, additivite: [true, true]}
+  - {id: 12, code: pib_par_habitant_usd_courants, nom: PIB par habitant, unite: usd_courants, type: montant, decimales: 0, additivite: [false, false]}
+  - {id: 13, code: croissance_pib_reel, nom: Croissance du PIB réel, unite: pourcentage_par_an, type: taux, decimales: 1, additivite: [false, false]}
+  - {id: 14, code: inflation_prix_consommation, nom: Inflation des prix à la consommation, unite: pourcentage_par_an, type: taux, decimales: 1, additivite: [false, false]}
+  - id: 15
+    code: taux_pauvrete_extreme
+    nom: Taux de pauvreté au seuil international de pauvreté extrême
+    definition: Part de la population sous le seuil international de pauvreté extrême de la Banque mondiale (seuil et parité de pouvoir d'achat selon la version de la source).
+    unite: pourcentage
+    type: pourcentage
+    decimales: 1
+    additivite: [false, false]

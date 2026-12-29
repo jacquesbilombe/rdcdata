@@ -1,0 +1,1323 @@
+# themes.yml — arborescence thématique rdcdata v0.2.0 (mission 07 + revue du plan, 2026-12-28)
+# id d'un nœud = slugs joints par des points (ex. sante.maladies-transmissibles.paludisme).
+# Les slugs sont immuables une fois publiés ; un nœud retiré reçoit statut: obsolete + remplace_par.
+# base_d1 d'un thème = celle du domaine sauf surcharge ; csa = codes CSA 2.0 ; odd = cibles ODD.
+# nature : statistique (séries -> D1) | connaissance (entités -> graphe Wikidata, missions 11-12) | histoire (référence historique -> base histoire).
+# nature et base_d1 d'un thème héritent du domaine sauf mention ; base_d1: null = pas de séries (graphe uniquement).
+# v0.2.0 : ajout de territoire.frontieres, economie.economie-illicite, histoire.archeologie,
+#   histoire.demographie-historique, histoire.histoires-sectorielles, histoire.climat-environnement-historiques ;
+#   base_d1 « catalogue » remplacée par la base logique « gouvernance » (revue du plan, B3).
+version: 0.2.0
+date: "2026-12-28"   # date de la version (traductions : updated_at)
+domaines:
+- slug: territoire
+  libelles: {fr: Territoire et géographie, en: Territory and geography}
+  meta: {nature: [statistique], base_d1: environnement, csa: ['507', '608']}
+  themes:
+  - slug: decoupage-administratif
+    libelles: {fr: Découpage administratif, en: Administrative divisions}
+    meta: {base_d1: gouvernance, csa: ['507', '608'], odd: ['17.18'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: provinces, fr: Provinces, en: Provinces}
+    - {slug: villes-territoires, fr: Villes et territoires, en: Cities and territories}
+    - {slug: secteurs-chefferies, fr: Secteurs et chefferies, en: Sectors and chiefdoms}
+    - {slug: zones-sante, fr: Zones et aires de santé, en: Health zones and health areas}
+    - {slug: historique-decoupages, fr: Historique des découpages, en: Boundary change history}
+  - slug: geographie-physique
+    libelles: {fr: Géographie physique, en: Physical geography}
+    meta: {csa: ['301'], odd: ['6.5', '15.4']}
+    sous_themes:
+    - {slug: relief, fr: Relief et altitude, en: Relief and elevation}
+    - {slug: hydrographie, fr: 'Fleuves, lacs et bassins versants', en: 'Rivers, lakes and watersheds'}
+    - {slug: zones-climatiques, fr: Zones climatiques, en: Climate zones}
+    - {slug: sols-geologie, fr: Sols et géologie, en: Soils and geology}
+  - slug: occupation-sols
+    libelles: {fr: Occupation et usage des sols, en: Land cover and land use}
+    meta: {csa: ['302'], odd: ['15.1', '15.3', '1.4', 5.a]}
+    sous_themes:
+    - {slug: couverture-terrestre, fr: Couverture terrestre, en: Land cover}
+    - {slug: foncier, fr: Foncier et cadastre, en: Land tenure and cadastre}
+    - {slug: degradation-terres, fr: Dégradation des terres, en: Land degradation}
+  - slug: cartographie
+    libelles: {fr: Cartographie, en: Cartography}
+    meta: {nature: [connaissance], base_d1: null, csa: ['608'], odd: []}
+    sous_themes:
+    - {slug: cartes-reference, fr: Cartes de référence et atlas, en: Reference maps and atlases}
+    - {slug: cartes-anciennes, fr: Cartes anciennes et historiques, en: Old and historical maps}
+    - {slug: imagerie-teledetection, fr: Imagerie et télédétection, en: Imagery and remote sensing}
+    - {slug: geodesie-referentiels, fr: Géodésie et référentiels, en: Geodesy and reference systems}
+  - slug: localites-toponymie
+    libelles: {fr: Localités et toponymie, en: Settlements and place names}
+    meta: {nature: [statistique, connaissance], csa: ['507', '608'], odd: ['11.3']}
+    sous_themes:
+    - {slug: localites, fr: Villages et localités, en: Villages and settlements}
+    - {slug: toponymie, fr: Noms de lieux, en: Place names}
+    - {slug: equipements-geolocalises, fr: Équipements géolocalisés, en: Geolocated facilities}
+  - slug: frontieres
+    libelles: {fr: Frontières internationales, en: International boundaries}
+    meta: {nature: [statistique, connaissance], csa: ['608'], odd: ['16.1']}
+    sous_themes:
+    - {slug: traces-frontaliers, fr: Tracés et longueurs des frontières, en: Boundary lines and lengths}
+    - {slug: traites-limites, fr: Traités et conventions de limites, en: Boundary treaties and conventions}
+    - {slug: differends-frontaliers, fr: Différends frontaliers, en: Boundary disputes}
+    - {slug: postes-frontaliers, fr: Postes et passages frontaliers, en: Border posts and crossings}
+- slug: population
+  libelles: {fr: Population et démographie, en: Population and demography}
+  meta: {nature: [statistique], base_d1: population, csa: ['101']}
+  themes:
+  - slug: effectifs
+    libelles: {fr: Effectifs et estimations, en: Population size and estimates}
+    meta: {csa: ['101', '60401'], odd: ['17.19'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: recensements, fr: Recensements, en: Censuses}
+    - {slug: estimations-projections, fr: Estimations et projections, en: Estimates and projections}
+    - {slug: densite-repartition, fr: Densité et répartition spatiale, en: Density and spatial distribution}
+    - {slug: grilles-population, fr: Grilles de population maillées, en: Gridded population}
+  - slug: structure
+    libelles: {fr: Structure de la population, en: Population structure}
+    meta: {csa: ['101'], odd: ['17.18', '17.19'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: age-sexe, fr: Âge et sexe, en: Age and sex}
+    - {slug: milieu-residence, fr: Milieu de résidence (urbain/rural), en: Urban/rural residence}
+    - {slug: menages-familles, fr: Ménages et familles, en: Households and families}
+    - {slug: etat-matrimonial, fr: État matrimonial et nuptialité, en: Marital status and nuptiality}
+  - slug: natalite-fecondite
+    libelles: {fr: Natalité et fécondité, en: Births and fertility}
+    meta: {csa: ['101'], odd: ['3.7'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: naissances, fr: Naissances, en: Births}
+    - {slug: fecondite, fr: Fécondité, en: Fertility}
+    - {slug: fecondite-adolescentes, fr: Fécondité des adolescentes, en: Adolescent fertility}
+  - slug: mortalite
+    libelles: {fr: Décès et tables de mortalité, en: Deaths and life tables}
+    meta: {csa: ['101'], odd: ['17.19']}
+    sous_themes:
+    - {slug: deces, fr: Décès et taux bruts de mortalité, en: Deaths and crude death rates}
+    - {slug: tables-mortalite, fr: Tables de mortalité, en: Life tables}
+  - slug: etat-civil
+    libelles: {fr: État civil et identité, en: Civil registration and legal identity}
+    meta: {csa: ['101', '60405'], odd: ['16.9', '17.19']}
+    sous_themes:
+    - {slug: enregistrement-naissances, fr: Enregistrement des naissances, en: Birth registration}
+    - {slug: enregistrement-deces, fr: Enregistrement des décès, en: Death registration}
+    - {slug: identite-juridique, fr: Identité juridique et pièces d'identité, en: Legal identity and ID documents}
+- slug: migrations
+  libelles: {fr: 'Migrations, déplacements et diaspora', en: 'Migration, displacement and diaspora'}
+  meta: {nature: [statistique], base_d1: population, csa: ['102']}
+  themes:
+  - slug: migrations-internes
+    libelles: {fr: Migrations internes, en: Internal migration}
+    meta: {csa: ['102'], odd: ['10.7']}
+    sous_themes:
+    - {slug: exode-rural, fr: Migrations rurales-urbaines, en: Rural-urban migration}
+    - {slug: migrations-interprovinciales, fr: Migrations entre provinces, en: Inter-provincial migration}
+    - {slug: mobilite-saisonniere, fr: Mobilité saisonnière et minière, en: Seasonal and mining mobility}
+  - slug: deplacements-forces
+    libelles: {fr: Déplacements forcés, en: Forced displacement}
+    meta: {csa: ['102', '504'], odd: ['10.7', '16.1'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: deplaces-internes, fr: Personnes déplacées internes, en: Internally displaced persons}
+    - {slug: retournes, fr: Retournés, en: Returnees}
+    - {slug: refugies-accueillis, fr: Réfugiés et demandeurs d'asile en RDC, en: Refugees and asylum seekers in the DRC}
+    - {slug: refugies-congolais, fr: Réfugiés congolais à l'étranger, en: Congolese refugees abroad}
+  - slug: migrations-internationales
+    libelles: {fr: Migrations internationales, en: International migration}
+    meta: {csa: ['102'], odd: ['10.7']}
+    sous_themes:
+    - {slug: population-etrangere, fr: Population étrangère et immigrée, en: Foreign and immigrant population}
+    - {slug: emigration, fr: Émigration, en: Emigration}
+    - {slug: flux-frontaliers, fr: Flux aux frontières, en: Border flows}
+  - slug: diaspora
+    libelles: {fr: Diaspora congolaise, en: Congolese diaspora}
+    meta: {csa: ['102'], odd: [10.c, '17.3']}
+    sous_themes:
+    - {slug: diaspora-effectifs, fr: Effectifs et pays de résidence, en: Size and countries of residence}
+    - {slug: transferts-fonds, fr: Transferts de fonds des migrants, en: Migrant remittances}
+    - {slug: diaspora-engagement, fr: Engagement et investissement de la diaspora, en: Diaspora engagement and investment}
+- slug: sante
+  libelles: {fr: Santé, en: Health}
+  meta: {nature: [statistique], base_d1: sante, csa: ['105']}
+  themes:
+  - slug: etat-sante
+    libelles: {fr: 'État de santé, mortalité et causes de décès', en: 'Health status, mortality and causes of death'}
+    meta: {csa: ['105'], odd: ['3.2', '3.4', '3.6', '3.9'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: esperance-vie, fr: Espérance de vie, en: Life expectancy}
+    - {slug: mortalite-infanto-juvenile, fr: Mortalité infantile et infanto-juvénile, en: Infant and under-five mortality}
+    - {slug: causes-deces, fr: Causes de décès, en: Causes of death}
+    - {slug: morbidite, fr: Morbidité, en: Morbidity}
+    - {slug: sante-mentale, fr: Santé mentale, en: Mental health}
+    - {slug: traumatismes, fr: Traumatismes et accidents, en: Injuries and accidents}
+  - slug: maladies-transmissibles
+    libelles: {fr: Maladies transmissibles, en: Communicable diseases}
+    meta: {csa: ['105'], odd: ['3.3'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: paludisme, fr: Paludisme, en: Malaria}
+    - {slug: vih-sida, fr: VIH/sida, en: HIV/AIDS}
+    - {slug: tuberculose, fr: Tuberculose, en: Tuberculosis}
+    - {slug: maladies-epidemiques, fr: 'Maladies épidémiques (Ebola, mpox, choléra, rougeole…)', en: 'Epidemic diseases (Ebola, mpox, cholera,
+        measles…)'}
+    - {slug: maladies-tropicales-negligees, fr: Maladies tropicales négligées, en: Neglected tropical diseases}
+  - slug: maladies-non-transmissibles
+    libelles: {fr: Maladies non transmissibles, en: Non-communicable diseases}
+    meta: {csa: ['105'], odd: ['3.4', '3.5', 3.a]}
+    sous_themes:
+    - {slug: mnt-principales, fr: 'Maladies cardiovasculaires, diabète, cancers', en: 'Cardiovascular disease, diabetes, cancers'}
+    - {slug: drepanocytose, fr: Drépanocytose, en: Sickle cell disease}
+    - {slug: facteurs-risque, fr: 'Tabac, alcool et facteurs de risque', en: 'Tobacco, alcohol and risk factors'}
+  - slug: sante-reproductive
+    libelles: {fr: 'Santé maternelle, néonatale et reproductive', en: 'Maternal, newborn and reproductive health'}
+    meta: {csa: ['105'], odd: ['3.1', '3.2', '3.7', '5.6'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: mortalite-maternelle, fr: Mortalité maternelle, en: Maternal mortality}
+    - {slug: soins-prenatals-accouchement, fr: Soins prénatals et accouchement assisté, en: Antenatal care and skilled birth attendance}
+    - {slug: planification-familiale, fr: Planification familiale, en: Family planning}
+    - {slug: sante-neonatale, fr: Santé néonatale, en: Newborn health}
+  - slug: sante-enfant-nutrition
+    libelles: {fr: Santé de l'enfant et nutrition, en: Child health and nutrition}
+    meta: {csa: ['105'], odd: ['2.2', '3.2', 3.b], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: vaccination, fr: Vaccination, en: Immunization}
+    - {slug: malnutrition, fr: 'Retard de croissance, émaciation, surpoids', en: 'Stunting, wasting, overweight'}
+    - {slug: alimentation-nourrisson, fr: Allaitement et alimentation du nourrisson, en: Breastfeeding and infant feeding}
+    - {slug: carences-micronutriments, fr: Carences en micronutriments et anémie, en: Micronutrient deficiencies and anaemia}
+  - slug: systeme-sante
+    libelles: {fr: Système de santé, en: Health system}
+    meta: {csa: ['105'], odd: ['3.8', 3.c, 3.d]}
+    sous_themes:
+    - {slug: etablissements-sante, fr: Établissements de santé, en: Health facilities}
+    - {slug: personnel-sante, fr: Personnel de santé, en: Health workforce}
+    - {slug: medicaments, fr: Médicaments et produits de santé, en: Medicines and health products}
+    - {slug: medecine-traditionnelle, fr: Médecine traditionnelle et tradipraticiens, en: Traditional medicine and healers}
+    - {slug: utilisation-services, fr: Utilisation des services, en: Service utilization}
+    - {slug: couverture-sante-universelle, fr: Couverture sanitaire universelle, en: Universal health coverage}
+  - slug: financement-sante
+    libelles: {fr: Financement de la santé, en: Health financing}
+    meta: {csa: ['105', '20103'], odd: ['3.8', 1.a]}
+    sous_themes:
+    - {slug: depenses-sante, fr: Dépenses de santé, en: Health expenditure}
+    - {slug: paiements-directs, fr: Paiements directs des ménages, en: Out-of-pocket payments}
+    - {slug: assurance-maladie, fr: Assurance et mutuelles de santé, en: Health insurance and mutual schemes}
+- slug: education
+  libelles: {fr: Éducation et formation, en: Education and training}
+  meta: {nature: [statistique], base_d1: education, csa: ['104']}
+  themes:
+  - slug: acces-participation
+    libelles: {fr: Accès et participation, en: Access and participation}
+    meta: {csa: ['104'], odd: ['4.1', '4.2', '4.3', '4.5']}
+    sous_themes:
+    - {slug: prescolaire, fr: Préscolaire, en: Pre-primary}
+    - {slug: primaire, fr: Primaire, en: Primary}
+    - {slug: secondaire, fr: Secondaire, en: Secondary}
+    - {slug: superieur-universitaire, fr: Enseignement supérieur et universitaire, en: Higher education}
+    - {slug: enfants-hors-ecole, fr: Enfants non scolarisés, en: Out-of-school children}
+  - slug: parcours-resultats
+    libelles: {fr: Parcours et résultats, en: Progression and outcomes}
+    meta: {csa: ['104'], odd: ['4.1']}
+    sous_themes:
+    - {slug: achevement, fr: Achèvement, en: Completion}
+    - {slug: redoublement-abandon, fr: Redoublement et abandon, en: Repetition and dropout}
+    - {slug: examens-nationaux, fr: Examens nationaux, en: National examinations}
+    - {slug: acquis-apprentissage, fr: Acquis d'apprentissage, en: Learning outcomes}
+  - slug: formation-technique
+    libelles: {fr: Formation technique et professionnelle, en: Technical and vocational training}
+    meta: {csa: ['104'], odd: ['4.3', '4.4']}
+    sous_themes:
+    - {slug: etfp, fr: Enseignement technique et professionnel, en: TVET enrolment}
+    - {slug: formation-continue, fr: Formation continue et apprentissage, en: Continuing training and apprenticeship}
+  - slug: alphabetisation-competences
+    libelles: {fr: Alphabétisation et compétences, en: Literacy and skills}
+    meta: {csa: ['104'], odd: ['4.4', '4.6']}
+    sous_themes:
+    - {slug: alphabetisation, fr: Alphabétisation, en: Literacy}
+    - {slug: competences-numeriques, fr: Compétences numériques, en: Digital skills}
+    - {slug: langues-enseignement, fr: Langues d'enseignement, en: Languages of instruction}
+  - slug: ressources-education
+    libelles: {fr: Ressources de l'éducation, en: Education resources}
+    meta: {csa: ['104'], odd: [4.a, 4.c, 1.a]}
+    sous_themes:
+    - {slug: etablissements-scolaires, fr: Établissements scolaires, en: Schools}
+    - {slug: enseignants, fr: Enseignants, en: Teachers}
+    - {slug: infrastructures-scolaires, fr: 'Infrastructures scolaires (eau, électricité, sanitaires)', en: 'School infrastructure (water, power,
+        toilets)'}
+    - {slug: financement-education, fr: Gratuité et financement de l'éducation, en: Free education and education financing}
+    - {slug: reseaux-scolaires, fr: 'Réseaux d''écoles (publiques, conventionnées, privées)', en: 'School networks (public, faith-managed, private)'}
+- slug: travail
+  libelles: {fr: Travail et emploi, en: Labour and employment}
+  meta: {nature: [statistique], base_d1: social, csa: ['103']}
+  themes:
+  - slug: population-active
+    libelles: {fr: Population active, en: Labour force}
+    meta: {csa: ['103'], odd: ['8.5', '8.6']}
+    sous_themes:
+    - {slug: activite, fr: Activité, en: Labour force participation}
+    - {slug: emploi, fr: Emploi, en: Employment}
+    - {slug: chomage-sous-emploi, fr: Chômage et sous-emploi, en: Unemployment and underemployment}
+    - {slug: jeunes-neet, fr: Jeunes ni en emploi ni en formation, en: 'Youth not in employment, education or training'}
+  - slug: emploi-informel
+    libelles: {fr: Emploi informel, en: Informal employment}
+    meta: {csa: ['103', '20204'], odd: ['8.3']}
+    sous_themes:
+    - {slug: taux-informalite, fr: Emploi informel, en: Informal employment rate}
+    - {slug: unites-informelles, fr: Unités de production informelles, en: Informal production units}
+    - {slug: statut-emploi, fr: Statut dans l'emploi, en: Status in employment}
+  - slug: remunerations-conditions
+    libelles: {fr: Rémunérations et conditions de travail, en: Earnings and working conditions}
+    meta: {csa: ['103'], odd: ['8.5', '8.8', '10.4']}
+    sous_themes:
+    - {slug: salaires, fr: Salaires et revenus du travail, en: Wages and labour income}
+    - {slug: salaire-minimum, fr: Salaire minimum, en: Minimum wage}
+    - {slug: duree-travail, fr: Durée du travail, en: Working time}
+    - {slug: securite-travail, fr: Santé et sécurité au travail, en: Occupational safety and health}
+  - slug: travail-enfants-force
+    libelles: {fr: Travail des enfants et travail forcé, en: Child and forced labour}
+    meta: {csa: ['103', '504'], odd: ['8.7'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: travail-enfants, fr: Travail des enfants, en: Child labour}
+    - {slug: travail-force, fr: Travail forcé, en: Forced labour}
+  - slug: emploi-public
+    libelles: {fr: Emploi public, en: Public employment}
+    meta: {csa: ['103', '20103'], odd: ['16.7']}
+    sous_themes:
+    - {slug: effectifs-fonction-publique, fr: Effectifs de la fonction publique, en: Civil service headcount}
+    - {slug: masse-salariale, fr: Masse salariale publique, en: Public wage bill}
+- slug: conditions-vie
+  libelles: {fr: 'Conditions de vie, pauvreté et protection sociale', en: 'Living conditions, poverty and social protection'}
+  meta: {nature: [statistique], base_d1: social, csa: ['505']}
+  themes:
+  - slug: pauvrete
+    libelles: {fr: Pauvreté, en: Poverty}
+    meta: {csa: ['505'], odd: ['1.1', '1.2'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: pauvrete-monetaire, fr: Pauvreté monétaire, en: Monetary poverty}
+    - {slug: pauvrete-multidimensionnelle, fr: Pauvreté multidimensionnelle, en: Multidimensional poverty}
+    - {slug: seuils-pauvrete, fr: Seuils de pauvreté, en: Poverty lines}
+  - slug: inegalites
+    libelles: {fr: Inégalités, en: Inequality}
+    meta: {csa: ['505'], odd: ['10.1', '10.2']}
+    sous_themes:
+    - {slug: inegalites-revenus, fr: Inégalités de revenus et de consommation, en: Income and consumption inequality}
+    - {slug: inegalites-territoriales, fr: Inégalités entre provinces, en: Inequality between provinces}
+    - {slug: indices-developpement, fr: IDH et indices composites, en: HDI and composite indices}
+  - slug: consommation-menages
+    libelles: {fr: Revenus et consommation des ménages, en: Household income and consumption}
+    meta: {csa: ['106'], odd: ['1.1', '10.1']}
+    sous_themes:
+    - {slug: depenses-menages, fr: Dépenses et budget des ménages, en: Household expenditure and budget}
+    - {slug: revenus-menages, fr: Revenus des ménages, en: Household income}
+    - {slug: biens-equipements, fr: Biens durables et équipement des ménages, en: Household durable goods}
+  - slug: protection-sociale
+    libelles: {fr: Protection sociale, en: Social protection}
+    meta: {csa: ['107'], odd: ['1.3']}
+    sous_themes:
+    - {slug: securite-sociale, fr: Sécurité sociale et retraites, en: Social security and pensions}
+    - {slug: transferts-sociaux, fr: Transferts sociaux et filets de sécurité, en: Social transfers and safety nets}
+    - {slug: action-sociale, fr: Action sociale, en: Social assistance services}
+  - slug: emploi-du-temps
+    libelles: {fr: Emploi du temps, en: Time use}
+    meta: {csa: ['110'], odd: ['5.4']}
+    sous_themes:
+    - {slug: travail-non-remunere, fr: Travail domestique et de soins non rémunéré, en: Unpaid domestic and care work}
+    - {slug: corvees-eau-bois, fr: Temps de collecte d'eau et de bois, en: Time spent collecting water and fuelwood}
+  - slug: bien-etre
+    libelles: {fr: Bien-être et perceptions, en: Well-being and perceptions}
+    meta: {csa: ['505'], odd: ['16.6', '16.7']}
+    sous_themes:
+    - {slug: satisfaction-vie, fr: Satisfaction de vie, en: Life satisfaction}
+    - {slug: perceptions-menages, fr: Perceptions des ménages, en: Household perceptions}
+- slug: habitat
+  libelles: {fr: 'Logement, urbanisme et services de base', en: 'Housing, urban development and basic services'}
+  meta: {nature: [statistique], base_d1: social, csa: ['108']}
+  themes:
+  - slug: logement
+    libelles: {fr: Logement, en: Housing}
+    meta: {csa: ['108'], odd: ['11.1', '1.4']}
+    sous_themes:
+    - {slug: parc-logements, fr: Parc et caractéristiques des logements, en: Housing stock and characteristics}
+    - {slug: statut-occupation, fr: Statut d'occupation, en: Tenure status}
+    - {slug: surpeuplement, fr: Surpeuplement, en: Overcrowding}
+    - {slug: materiaux-construction, fr: Matériaux de construction, en: Building materials}
+  - slug: urbanisation
+    libelles: {fr: Urbanisation et villes, en: Urbanisation and cities}
+    meta: {csa: ['108', '507'], odd: ['11.1', '11.3', '11.7']}
+    sous_themes:
+    - {slug: croissance-urbaine, fr: Croissance urbaine, en: Urban growth}
+    - {slug: grandes-villes, fr: 'Grandes villes (Lubumbashi, Mbuji-Mayi, Kisangani, Goma…)', en: 'Major cities (Lubumbashi, Mbuji-Mayi, Kisangani,
+        Goma…)'}
+    - {slug: quartiers-precaires, fr: Quartiers précaires, en: Informal settlements}
+    - {slug: planification-urbaine, fr: Planification et espaces publics, en: Urban planning and public space}
+  - slug: kinshasa
+    libelles: {fr: Kinshasa mégapole, en: Kinshasa megacity}
+    meta: {csa: ['108', '507'], odd: ['11.1', '11.2', '11.5', '11.6']}
+    sous_themes:
+    - {slug: kinshasa-population, fr: Population et extension urbaine, en: Population and urban expansion}
+    - {slug: kinshasa-communes, fr: Communes de Kinshasa, en: Kinshasa communes}
+    - {slug: kinshasa-mobilite, fr: Mobilité urbaine, en: Urban mobility}
+    - {slug: kinshasa-erosions-inondations, fr: Érosions et inondations urbaines, en: Urban erosion and flooding}
+  - slug: eau-potable
+    libelles: {fr: Eau potable, en: Drinking water}
+    meta: {csa: ['305'], odd: ['6.1', '1.4']}
+    sous_themes:
+    - {slug: acces-eau, fr: Accès à l'eau potable, en: Access to drinking water}
+    - {slug: qualite-eau, fr: Qualité de l'eau de boisson, en: Drinking water quality}
+    - {slug: reseau-distribution, fr: Réseau public de distribution, en: Public water supply network}
+  - slug: assainissement-hygiene
+    libelles: {fr: Assainissement et hygiène, en: Sanitation and hygiene}
+    meta: {csa: ['305'], odd: ['6.2', '6.3']}
+    sous_themes:
+    - {slug: assainissement, fr: Accès à l'assainissement, en: Access to sanitation}
+    - {slug: defecation-air-libre, fr: Défécation à l'air libre, en: Open defecation}
+    - {slug: hygiene-mains, fr: Lavage des mains, en: Handwashing}
+    - {slug: wash-etablissements, fr: Eau et assainissement dans les écoles et centres de santé, en: WASH in schools and health facilities}
+  - slug: dechets
+    libelles: {fr: Déchets et salubrité, en: Waste and sanitation services}
+    meta: {csa: ['303', '305'], odd: ['11.6', '12.4', '12.5']}
+    sous_themes:
+    - {slug: dechets-menagers, fr: Collecte des déchets ménagers, en: Municipal waste collection}
+    - {slug: dechets-dangereux, fr: Déchets dangereux et électroniques, en: Hazardous and electronic waste}
+  - slug: acces-services
+    libelles: {fr: Accès aux services de base, en: Access to basic services}
+    meta: {csa: ['108', '505'], odd: ['1.4', '9.1']}
+    sous_themes:
+    - {slug: distance-services, fr: Distance aux services essentiels, en: Distance to essential services}
+    - {slug: equipements-collectifs, fr: Équipements collectifs, en: Community facilities}
+- slug: groupes
+  libelles: {fr: Genre et groupes de population, en: Gender and population groups}
+  meta: {nature: [statistique], base_d1: population, csa: ['503', '504']}
+  themes:
+  - slug: genre
+    libelles: {fr: Égalité femmes-hommes, en: Gender equality}
+    meta: {csa: ['503'], odd: ['5.1', '5.2', '5.5', 5.a, 5.c], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: autonomisation-economique, fr: Autonomisation économique des femmes, en: Women's economic empowerment}
+    - {slug: participation-decision, fr: Femmes dans la prise de décision, en: Women in decision-making}
+    - {slug: violences-basees-genre, fr: Violences basées sur le genre, en: Gender-based violence}
+    - {slug: mariage-enfants, fr: Mariage d'enfants et précoce, en: Child and early marriage}
+  - slug: enfance
+    libelles: {fr: Enfance, en: Children}
+    meta: {csa: ['504'], odd: ['16.2', '4.2', '8.7'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: protection-enfance, fr: Protection de l'enfance, en: Child protection}
+    - {slug: enfants-situation-rue, fr: Enfants en situation de rue, en: Children living and working on the streets}
+    - {slug: enfants-groupes-armes, fr: Enfants associés aux forces et groupes armés, en: Children associated with armed forces and groups}
+    - {slug: petite-enfance, fr: Développement de la petite enfance, en: Early childhood development}
+  - slug: jeunesse
+    libelles: {fr: Jeunesse, en: Youth}
+    meta: {csa: ['504'], odd: ['8.6', '4.4']}
+    sous_themes:
+    - {slug: jeunes-profil, fr: Profil démographique des jeunes, en: Youth demographic profile}
+    - {slug: jeunes-insertion, fr: Insertion des jeunes, en: Youth transition to work}
+    - {slug: jeunes-participation, fr: Participation civique des jeunes, en: Youth civic participation}
+  - slug: handicap
+    libelles: {fr: Handicap, en: Disability}
+    meta: {csa: ['504'], odd: ['4.5', '8.5', '11.2', '16.7']}
+    sous_themes:
+    - {slug: prevalence-handicap, fr: Prévalence du handicap, en: Disability prevalence}
+    - {slug: handicap-acces, fr: Accès des personnes handicapées aux services, en: Access of persons with disabilities to services}
+  - slug: personnes-agees
+    libelles: {fr: Personnes âgées, en: Older persons}
+    meta: {csa: ['504'], odd: ['1.3']}
+    sous_themes:
+    - {slug: vieillissement, fr: Vieillissement, en: Ageing}
+    - {slug: aines-protection, fr: Revenus et protection des aînés, en: Income and protection of older persons}
+  - slug: peuples-autochtones
+    libelles: {fr: Peuples autochtones, en: Indigenous peoples}
+    meta: {csa: ['504', '502'], odd: ['1.4', '2.3', '4.5'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: autochtones-conditions-vie, fr: Conditions de vie des peuples autochtones pygmées, en: Living conditions of indigenous Pygmy peoples}
+    - {slug: autochtones-droits-fonciers, fr: Droits fonciers et accès aux services, en: Land rights and access to services}
+- slug: culture
+  libelles: {fr: 'Culture, patrimoine, langues, religion et sport', en: 'Culture, heritage, languages, religion and sport'}
+  meta: {nature: [statistique], base_d1: culture, csa: ['109']}
+  themes:
+  - slug: patrimoine
+    libelles: {fr: Patrimoine culturel et naturel, en: Cultural and natural heritage}
+    meta: {nature: [statistique, connaissance], csa: ['109'], odd: ['11.4']}
+    sous_themes:
+    - {slug: patrimoine-immateriel, fr: Patrimoine culturel immatériel (rumba congolaise…), en: Intangible cultural heritage (Congolese rumba…)}
+    - {slug: patrimoine-mondial, fr: Sites du patrimoine mondial, en: World Heritage sites}
+    - {slug: monuments-sites, fr: Monuments et sites classés, en: Listed monuments and sites}
+    - {slug: architecture-patrimoine-bati, fr: Architecture et patrimoine bâti, en: Architecture and built heritage}
+    - {slug: archives-bibliotheques, fr: Archives et bibliothèques, en: Archives and libraries}
+  - slug: musees-collections
+    libelles: {fr: Musées et collections, en: Museums and collections}
+    meta: {nature: [statistique, connaissance], csa: ['109'], odd: ['11.4']}
+    sous_themes:
+    - {slug: musees, fr: Musées et fréquentation, en: Museums and attendance}
+    - {slug: restitution-biens-culturels, fr: Restitution et circulation des biens culturels, en: Restitution and circulation of cultural property}
+  - slug: langues
+    libelles: {fr: Langues, en: Languages}
+    meta: {nature: [statistique, connaissance], csa: ['109'], odd: ['4.5']}
+    sous_themes:
+    - {slug: langues-officielle-nationales, fr: Langue officielle et langues nationales, en: Official and national languages}
+    - {slug: diversite-linguistique, fr: Diversité linguistique, en: Linguistic diversity}
+    - {slug: usages-linguistiques, fr: Langues parlées et usages, en: Languages spoken and usage}
+  - slug: arts-industries-culturelles
+    libelles: {fr: Arts et industries culturelles, en: Arts and cultural industries}
+    meta: {nature: [statistique, connaissance], csa: ['109'], odd: ['8.3', '8.9']}
+    sous_themes:
+    - {slug: theatre-danse, fr: Théâtre et danse, en: Theatre and dance}
+    - {slug: cinema-audiovisuel, fr: Cinéma et audiovisuel, en: Film and audiovisual}
+    - {slug: arts-visuels-artisanat, fr: Arts visuels et artisanat, en: Visual arts and crafts}
+    - {slug: livre-edition, fr: Livre et édition, en: Books and publishing}
+    - {slug: mode-design, fr: Mode et design, en: Fashion and design}
+    - {slug: emploi-culturel, fr: Emploi et économie de la culture, en: Cultural employment and economy}
+  - slug: musique
+    libelles: {fr: Musique, en: Music}
+    meta: {nature: [statistique, connaissance], csa: ['109'], odd: ['11.4', '8.3']}
+    sous_themes:
+    - {slug: rumba-genres, fr: Rumba et genres musicaux, en: Rumba and music genres}
+    - {slug: artistes-orchestres, fr: Artistes et orchestres, en: Artists and bands}
+    - {slug: industrie-musicale, fr: Industrie musicale, en: Music industry}
+    - {slug: instruments-traditionnels, fr: Instruments et musiques traditionnels, en: Traditional instruments and music}
+  - slug: cuisine-alimentation
+    libelles: {fr: Cuisine et traditions alimentaires, en: Cuisine and food traditions}
+    meta: {nature: [statistique, connaissance], csa: ['109', '106'], odd: ['11.4', '2.1']}
+    sous_themes:
+    - {slug: plats-traditions-culinaires, fr: Plats et traditions culinaires, en: Dishes and culinary traditions}
+    - {slug: produits-locaux, fr: Produits alimentaires locaux, en: Local food products}
+    - {slug: habitudes-alimentaires, fr: Habitudes alimentaires, en: Dietary habits}
+  - slug: traditions
+    libelles: {fr: Cultures et traditions, en: Cultures and traditions}
+    meta: {nature: [connaissance], base_d1: null, csa: ['109'], odd: ['11.4']}
+    sous_themes:
+    - {slug: rites-ceremonies, fr: Rites et cérémonies, en: Rites and ceremonies}
+    - {slug: fetes-calendrier, fr: Fêtes et calendrier, en: Festivities and calendar}
+    - {slug: jeux-traditionnels, fr: Jeux traditionnels, en: Traditional games}
+    - {slug: habillement-parure, fr: 'Habillement, coiffure et parure', en: 'Dress, hairstyle and adornment'}
+  - slug: pratiques-culturelles
+    libelles: {fr: Pratiques culturelles et loisirs, en: Cultural participation and leisure}
+    meta: {csa: ['109', '110'], odd: ['11.7']}
+    sous_themes:
+    - {slug: participation-culturelle, fr: Participation culturelle, en: Cultural participation}
+    - {slug: festivals-evenements, fr: Festivals et événements, en: Festivals and events}
+  - slug: religion
+    libelles: {fr: Religion et convictions, en: Religion and beliefs}
+    meta: {nature: [statistique, connaissance], csa: ['109', '401'], odd: [16.b], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: appartenance-religieuse, fr: Appartenance religieuse déclarée, en: Self-reported religious affiliation}
+    - {slug: confessions-organisations, fr: Confessions et organisations reconnues, en: Recognised denominations and organisations}
+    - {slug: confessions-services-sociaux, fr: 'Confessions et services sociaux (écoles, santé)', en: 'Faith-based social services (schools, health)'}
+    - {slug: spiritualites-traditionnelles, fr: Religions et spiritualités traditionnelles, en: Traditional religions and spiritualities}
+    - {slug: histoire-religieuse, fr: Histoire religieuse, en: Religious history}
+  - slug: sport
+    libelles: {fr: Sport, en: Sport}
+    meta: {nature: [statistique, connaissance], csa: ['109'], odd: ['3.4', '11.7']}
+    sous_themes:
+    - {slug: pratique-sportive, fr: Pratique sportive, en: Sports participation}
+    - {slug: competitions-resultats, fr: Compétitions et résultats, en: Competitions and results}
+    - {slug: infrastructures-sportives, fr: Infrastructures sportives, en: Sports facilities}
+    - {slug: federations-athletes, fr: Fédérations et athlètes, en: Federations and athletes}
+- slug: gouvernance
+  libelles: {fr: 'Gouvernance, justice, sécurité et droits humains', en: 'Governance, justice, security and human rights'}
+  meta: {nature: [statistique], base_d1: gouvernance, csa: ['4', '502']}
+  themes:
+  - slug: gouvernements-dirigeants
+    libelles: {fr: Gouvernements et dirigeants, en: Governments and leaders}
+    meta: {nature: [connaissance], base_d1: null, csa: ['402', '405'], odd: ['16.6', '16.7']}
+    sous_themes:
+    - {slug: chefs-etat, fr: Chefs d'État, en: Heads of State}
+    - {slug: gouvernements-ministres, fr: Gouvernements et ministres, en: Governments and ministers}
+    - {slug: gouverneurs-provinces, fr: Gouverneurs de province, en: Provincial governors}
+    - {slug: autorites-coutumieres, fr: Autorités coutumières, en: Customary authorities}
+    - {slug: constitutions-textes, fr: Constitutions et textes fondamentaux, en: Constitutions and founding texts}
+    - {slug: symboles-nationaux, fr: Symboles nationaux, en: National symbols}
+  - slug: institutions-elections
+    libelles: {fr: Institutions et participation politique, en: Institutions and political participation}
+    meta: {nature: [statistique, connaissance], csa: ['402'], odd: ['16.7', '5.5']}
+    sous_themes:
+    - {slug: elections, fr: Élections et participation électorale, en: Elections and turnout}
+    - {slug: representation, fr: Composition des institutions, en: Composition of institutions}
+    - {slug: societe-civile, fr: Société civile et associations, en: Civil society and associations}
+  - slug: administration-decentralisation
+    libelles: {fr: Administration publique et décentralisation, en: Public administration and decentralisation}
+    meta: {csa: ['405'], odd: ['16.6', '16.7']}
+    sous_themes:
+    - {slug: decentralisation, fr: Provinces et entités territoriales décentralisées, en: Provinces and decentralised entities}
+    - {slug: services-publics, fr: Accès et satisfaction envers les services publics, en: Access to and satisfaction with public services}
+  - slug: justice
+    libelles: {fr: Justice, en: Justice}
+    meta: {csa: ['404', '40801'], odd: ['16.3']}
+    sous_themes:
+    - {slug: juridictions, fr: Juridictions et activité judiciaire, en: Courts and judicial activity}
+    - {slug: detention, fr: Détention et population carcérale, en: Detention and prison population}
+    - {slug: acces-justice, fr: Accès à la justice et aide juridique, en: Access to justice and legal aid}
+    - {slug: justice-coutumiere, fr: Justice coutumière, en: Customary justice}
+  - slug: securite-criminalite
+    libelles: {fr: Sécurité et criminalité, en: Safety and crime}
+    meta: {csa: ['408', '40801'], odd: ['16.1', '16.3', '16.4']}
+    sous_themes:
+    - {slug: infractions, fr: Infractions enregistrées, en: Recorded offences}
+    - {slug: victimation, fr: Victimation et sentiment de sécurité, en: Victimisation and perceived safety}
+    - {slug: homicides, fr: Homicides, en: Homicides}
+  - slug: conflits-violences
+    libelles: {fr: Conflits armés et violences, en: Armed conflict and violence}
+    meta: {nature: [statistique, connaissance], csa: ['408'], odd: ['16.1'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: evenements-conflits, fr: Événements de conflit et victimes, en: Conflict events and casualties}
+    - {slug: zones-affectees, fr: Zones affectées par les conflits, en: Conflict-affected areas}
+    - {slug: ddr, fr: 'Désarmement, démobilisation et réinsertion', en: 'Disarmament, demobilisation and reintegration'}
+    - {slug: restes-explosifs, fr: Mines et restes explosifs de guerre, en: Landmines and explosive remnants of war}
+  - slug: droits-humains
+    libelles: {fr: Droits humains, en: Human rights}
+    meta: {csa: ['502', '401'], odd: ['16.10', 16.a, 16.b], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: violations-documentees, fr: Violations documentées des droits humains, en: Documented human rights violations}
+    - {slug: libertes-fondamentales, fr: 'Libertés d''expression, de presse et d''association', en: 'Freedom of expression, press and association'}
+    - {slug: institutions-droits-humains, fr: Institution nationale des droits humains, en: National human rights institution}
+    - {slug: memoire-justice-transitionnelle, fr: Mémoire et justice transitionnelle, en: Memory and transitional justice}
+  - slug: defense-securite
+    libelles: {fr: Défense et forces de sécurité, en: Defence and security forces}
+    meta: {nature: [statistique, connaissance], csa: ['408', '20103'], odd: ['16.1', '16.4', 16.a], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: forces-armees, fr: Forces armées, en: Armed forces}
+    - {slug: police-nationale, fr: Police nationale, en: National police}
+    - {slug: depenses-defense, fr: Dépenses de défense et de sécurité, en: Defence and security expenditure}
+    - {slug: armes-legeres, fr: Armes légères et contrôle des armements, en: Small arms and arms control}
+  - slug: relations-internationales
+    libelles: {fr: Relations internationales, en: International relations}
+    meta: {nature: [statistique, connaissance], csa: ['599'], odd: ['16.8', '17.16']}
+    sous_themes:
+    - {slug: diplomatie, fr: Représentations diplomatiques, en: Diplomatic representation}
+    - {slug: traites-accords, fr: Traités et accords internationaux, en: International treaties and agreements}
+    - {slug: organisations-internationales, fr: Organisations internationales et régionales, en: International and regional organisations}
+    - {slug: operations-paix, fr: Opérations de paix, en: Peace operations}
+  - slug: corruption-transparence
+    libelles: {fr: Corruption et transparence, en: Corruption and transparency}
+    meta: {csa: ['406', '403'], odd: ['16.5', '16.10']}
+    sous_themes:
+    - {slug: corruption-experience, fr: Perception et expérience de la corruption, en: Perception and experience of corruption}
+    - {slug: acces-information, fr: Accès à l'information publique, en: Public access to information}
+- slug: crises
+  libelles: {fr: 'Crises, risques et action humanitaire', en: 'Crises, risks and humanitarian action'}
+  meta: {nature: [statistique], base_d1: gouvernance, csa: ['304']}
+  themes:
+  - slug: besoins-humanitaires
+    libelles: {fr: Besoins humanitaires, en: Humanitarian needs}
+    meta: {csa: ['304', '505'], odd: ['1.5'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: personnes-dans-besoin, fr: Personnes dans le besoin, en: People in need}
+    - {slug: acces-humanitaire, fr: Accès et contraintes humanitaires, en: Humanitarian access and constraints}
+  - slug: reponse-humanitaire
+    libelles: {fr: Réponse humanitaire, en: Humanitarian response}
+    meta: {csa: ['304'], odd: ['1.5', '17.2']}
+    sous_themes:
+    - {slug: financements-humanitaires, fr: Financements humanitaires, en: Humanitarian funding}
+    - {slug: presence-operationnelle, fr: Présence opérationnelle, en: Operational presence}
+    - {slug: personnes-assistees, fr: Personnes assistées, en: People reached}
+  - slug: catastrophes
+    libelles: {fr: Catastrophes et aléas, en: Disasters and hazards}
+    meta: {nature: [statistique, connaissance], csa: ['304'], odd: ['1.5', '11.5', '13.1']}
+    sous_themes:
+    - {slug: inondations-glissements, fr: 'Inondations, glissements de terrain et érosions', en: 'Floods, landslides and erosion'}
+    - {slug: volcans-seismes, fr: Volcans et séismes, en: Volcanoes and earthquakes}
+    - {slug: aleas-climatiques, fr: Sécheresses et aléas climatiques, en: Droughts and climate hazards}
+    - {slug: pertes-dommages, fr: Pertes humaines et économiques, en: Human and economic losses}
+  - slug: urgences-sanitaires
+    libelles: {fr: Urgences sanitaires, en: Health emergencies}
+    meta: {csa: ['304', '105'], odd: [3.d]}
+    sous_themes:
+    - {slug: riposte-epidemies, fr: Riposte aux épidémies, en: Epidemic response}
+    - {slug: preparation-urgences, fr: Préparation aux urgences, en: Emergency preparedness}
+  - slug: reduction-risques
+    libelles: {fr: Réduction des risques de catastrophe, en: Disaster risk reduction}
+    meta: {csa: ['304', '306'], odd: ['1.5', 11.b, '13.1']}
+    sous_themes:
+    - {slug: alerte-precoce, fr: Systèmes d'alerte précoce, en: Early warning systems}
+    - {slug: strategies-rrc, fr: Stratégies nationales et locales de réduction des risques, en: National and local DRR strategies}
+- slug: economie
+  libelles: {fr: 'Économie, prix et entreprises', en: 'Economy, prices and business'}
+  meta: {nature: [statistique], base_d1: economie, csa: ['2']}
+  themes:
+  - slug: comptes-nationaux
+    libelles: {fr: Comptes nationaux, en: National accounts}
+    meta: {csa: ['20101'], odd: ['8.1', '8.2', '9.2'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: pib-croissance, fr: PIB et croissance, en: GDP and growth}
+    - {slug: valeur-ajoutee-branches, fr: Valeur ajoutée par branche, en: Value added by industry}
+    - {slug: comptes-provinciaux, fr: Comptes et PIB provinciaux, en: Provincial accounts and GDP}
+    - {slug: demande-finale, fr: Consommation et investissement, en: Consumption and investment}
+  - slug: prix
+    libelles: {fr: Prix, en: Prices}
+    meta: {csa: ['205'], odd: [2.c], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: ipc, fr: Indice des prix à la consommation, en: Consumer price index}
+    - {slug: prix-marches, fr: Prix sur les marchés, en: Market prices}
+    - {slug: prix-carburants, fr: Prix des carburants, en: Fuel prices}
+    - {slug: prix-production, fr: Prix à la production et à l'importation, en: Producer and import prices}
+  - slug: entreprises
+    libelles: {fr: Entreprises, en: Businesses}
+    meta: {csa: ['202'], odd: ['8.3', '9.3']}
+    sous_themes:
+    - {slug: demographie-entreprises, fr: Création et démographie des entreprises, en: Business registrations and demography}
+    - {slug: structure-entreprises, fr: Structure des entreprises, en: Business structure}
+    - {slug: climat-affaires, fr: Climat des affaires, en: Business climate}
+    - {slug: pme-entrepreneuriat, fr: PME et entrepreneuriat, en: SMEs and entrepreneurship}
+  - slug: industrie-construction
+    libelles: {fr: Industrie et construction, en: Industry and construction}
+    meta: {csa: ['20303'], odd: ['9.2', '9.4']}
+    sous_themes:
+    - {slug: production-manufacturiere, fr: Production manufacturière, en: Manufacturing output}
+    - {slug: agro-industrie, fr: Agro-industrie, en: Agro-industry}
+    - {slug: ciment-materiaux, fr: Ciment et matériaux de construction, en: Cement and building materials}
+    - {slug: construction-btp, fr: Bâtiment et travaux publics, en: Construction}
+  - slug: commerce-interieur
+    libelles: {fr: Commerce intérieur et services, en: Domestic trade and services}
+    meta: {csa: ['20307'], odd: ['8.3']}
+    sous_themes:
+    - {slug: commerce-gros-detail, fr: Commerce de gros et de détail, en: Wholesale and retail trade}
+    - {slug: commerce-informel, fr: Commerce informel et petits métiers, en: Informal trade and small trades}
+    - {slug: marches-urbains-ruraux, fr: Marchés urbains et ruraux, en: Urban and rural marketplaces}
+    - {slug: services-marchands, fr: Services marchands, en: Market services}
+  - slug: tourisme
+    libelles: {fr: Tourisme, en: Tourism}
+    meta: {csa: ['20305'], odd: ['8.9']}
+    sous_themes:
+    - {slug: arrivees-touristes, fr: Arrivées de visiteurs, en: Visitor arrivals}
+    - {slug: hebergement-touristique, fr: Hébergement touristique, en: Tourist accommodation}
+    - {slug: ecotourisme, fr: Écotourisme et visites des parcs, en: Ecotourism and park visits}
+  - slug: economie-sociale
+    libelles: {fr: Économie sociale et solidaire, en: Social and solidarity economy}
+    meta: {csa: ['510'], odd: ['8.3']}
+    sous_themes:
+    - {slug: cooperatives, fr: Coopératives, en: Cooperatives}
+    - {slug: mutuelles-associations, fr: Mutuelles et associations économiques, en: Mutuals and economic associations}
+  - slug: economie-illicite
+    libelles: {fr: Économie illicite et fraude, en: Illicit economy and fraud}
+    meta: {csa: ['407'], odd: ['16.4'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: contrebande-fraude, fr: Contrebande et fraude douanière, en: Smuggling and customs fraud}
+    - {slug: trafics-illicites, fr: 'Trafics illicites (stupéfiants, armes, faune)', en: Illicit trafficking}
+    - {slug: flux-financiers-illicites, fr: Flux financiers illicites, en: Illicit financial flows}
+    - {slug: jeux-argent, fr: Jeux d'argent, en: Gambling}
+- slug: finances
+  libelles: {fr: 'Finances publiques, monnaie et aide extérieure', en: 'Public finance, money and external assistance'}
+  meta: {nature: [statistique], base_d1: economie, csa: ['201']}
+  themes:
+  - slug: budget-etat
+    libelles: {fr: Budget de l'État, en: Government budget}
+    meta: {csa: ['20103'], odd: ['16.6', '17.1']}
+    sous_themes:
+    - {slug: recettes-publiques, fr: Recettes publiques, en: Government revenue}
+    - {slug: depenses-publiques, fr: Dépenses publiques par nature et par fonction, en: Government expenditure by type and function}
+    - {slug: execution-budgetaire, fr: Exécution du budget, en: Budget execution}
+    - {slug: finances-provinciales, fr: Finances des provinces et des ETD, en: Provincial and local government finance}
+  - slug: fiscalite
+    libelles: {fr: Fiscalité, en: Taxation}
+    meta: {csa: ['20103'], odd: ['17.1']}
+    sous_themes:
+    - {slug: impots-taxes, fr: 'Impôts, droits et taxes', en: Taxes and duties}
+    - {slug: pression-fiscale, fr: Pression fiscale, en: Tax-to-GDP ratio}
+    - {slug: fiscalite-locale, fr: Fiscalité locale, en: Local taxation}
+  - slug: dette-publique
+    libelles: {fr: Dette publique, en: Public debt}
+    meta: {csa: ['20103'], odd: ['17.4']}
+    sous_themes:
+    - {slug: dette-exterieure, fr: Dette extérieure, en: External debt}
+    - {slug: dette-interieure, fr: Dette intérieure et arriérés, en: Domestic debt and arrears}
+    - {slug: service-dette, fr: Service de la dette, en: Debt service}
+  - slug: monnaie-change
+    libelles: {fr: 'Monnaie, crédit et change', en: 'Money, credit and exchange rates'}
+    meta: {csa: ['20104'], odd: ['8.10']}
+    sous_themes:
+    - {slug: taux-change, fr: Taux de change du franc congolais, en: Congolese franc exchange rate}
+    - {slug: agregats-monetaires, fr: Agrégats monétaires et crédit, en: Monetary aggregates and credit}
+    - {slug: politique-monetaire, fr: Politique monétaire et taux directeur, en: Monetary policy and policy rate}
+    - {slug: dollarisation, fr: Dollarisation, en: Dollarisation}
+  - slug: banques-inclusion
+    libelles: {fr: Banques et inclusion financière, en: Banking and financial inclusion}
+    meta: {csa: ['20306'], odd: ['8.10', 5.a]}
+    sous_themes:
+    - {slug: secteur-bancaire, fr: Secteur bancaire, en: Banking sector}
+    - {slug: microfinance, fr: Microfinance, en: Microfinance}
+    - {slug: monnaie-electronique, fr: Monnaie électronique et mobile money, en: E-money and mobile money}
+    - {slug: assurances, fr: Assurances, en: Insurance}
+  - slug: balance-paiements
+    libelles: {fr: Balance des paiements, en: Balance of payments}
+    meta: {csa: ['20102'], odd: ['17.3', '17.4']}
+    sous_themes:
+    - {slug: compte-courant, fr: Compte courant, en: Current account}
+    - {slug: reserves-change, fr: Réserves de change, en: Foreign exchange reserves}
+    - {slug: investissements-directs, fr: Investissements directs étrangers, en: Foreign direct investment}
+  - slug: aide-exterieure
+    libelles: {fr: Aide au développement et coopération, en: Development assistance and cooperation}
+    meta: {csa: ['204'], odd: ['17.2', '17.3', '17.9']}
+    sous_themes:
+    - {slug: apd-recue, fr: Aide publique au développement reçue, en: Official development assistance received}
+    - {slug: apd-secteurs, fr: Aide par secteur et par province, en: Aid by sector and province}
+    - {slug: projets-partenaires, fr: Projets des partenaires, en: Partner-funded projects}
+    - {slug: cooperation-sud-sud, fr: Coopération Sud-Sud et triangulaire, en: South-South and triangular cooperation}
+- slug: echanges
+  libelles: {fr: Commerce extérieur et intégration régionale, en: International trade and regional integration}
+  meta: {nature: [statistique], base_d1: commerce, csa: ['204']}
+  themes:
+  - slug: commerce-biens
+    libelles: {fr: Commerce de marchandises, en: Trade in goods}
+    meta: {csa: ['204'], odd: ['17.10', '17.11']}
+    sous_themes:
+    - {slug: exportations, fr: Exportations par produit, en: Exports by product}
+    - {slug: importations, fr: Importations par produit, en: Imports by product}
+    - {slug: partenaires-commerciaux, fr: Partenaires commerciaux, en: Trading partners}
+    - {slug: termes-echange, fr: Termes de l'échange, en: Terms of trade}
+  - slug: commerce-services
+    libelles: {fr: Commerce de services, en: Trade in services}
+    meta: {csa: ['204', '20102'], odd: ['17.11']}
+    sous_themes:
+    - {slug: services-exportes, fr: Exportations de services, en: Services exports}
+    - {slug: services-importes, fr: Importations de services, en: Services imports}
+  - slug: commerce-transfrontalier-informel
+    libelles: {fr: Commerce transfrontalier informel, en: Informal cross-border trade}
+    meta: {csa: ['204'], odd: ['17.11']}
+    sous_themes:
+    - {slug: flux-informels, fr: Flux aux postes frontaliers, en: Flows at border crossings}
+    - {slug: acteurs-ctfi, fr: Petits commerçants transfrontaliers, en: Small-scale cross-border traders}
+  - slug: integration-regionale
+    libelles: {fr: Intégration régionale, en: Regional integration}
+    meta: {csa: ['204'], odd: ['17.10', '17.12']}
+    sous_themes:
+    - {slug: communautes-economiques, fr: Communautés économiques régionales, en: Regional economic communities}
+    - {slug: zlecaf, fr: Zone de libre-échange continentale africaine, en: African Continental Free Trade Area}
+  - slug: douanes-facilitation
+    libelles: {fr: Douanes et facilitation des échanges, en: Customs and trade facilitation}
+    meta: {csa: ['204'], odd: ['17.10']}
+    sous_themes:
+    - {slug: delais-couts-dedouanement, fr: Délais et coûts de dédouanement, en: Clearance time and costs}
+    - {slug: tarifs-douaniers, fr: Tarifs douaniers, en: Customs tariffs}
+- slug: agriculture
+  libelles: {fr: 'Agriculture, élevage, pêche, forêt et alimentation', en: 'Agriculture, livestock, fisheries, forestry and food'}
+  meta: {nature: [statistique], base_d1: agriculture, csa: ['20301']}
+  themes:
+  - slug: cultures
+    libelles: {fr: Production végétale, en: Crop production}
+    meta: {csa: ['20301'], odd: ['2.3', '2.4']}
+    sous_themes:
+    - {slug: cultures-vivrieres, fr: Cultures vivrières, en: Food crops}
+    - {slug: cultures-rente, fr: Cultures de rente, en: Cash crops}
+    - {slug: maraichage, fr: Maraîchage et horticulture, en: Market gardening and horticulture}
+    - {slug: superficies-rendements, fr: Superficies et rendements, en: Area and yields}
+    - {slug: ravageurs-maladies-cultures, fr: Ravageurs et maladies des cultures, en: Crop pests and diseases}
+  - slug: elevage
+    libelles: {fr: Élevage, en: Livestock}
+    meta: {csa: ['20301'], odd: ['2.3', '2.5']}
+    sous_themes:
+    - {slug: cheptel, fr: Cheptel, en: Livestock numbers}
+    - {slug: produits-animaux, fr: 'Viande, lait et œufs', en: 'Meat, milk and eggs'}
+    - {slug: sante-animale, fr: Santé animale, en: Animal health}
+  - slug: peche-aquaculture
+    libelles: {fr: Pêche et aquaculture, en: Fisheries and aquaculture}
+    meta: {csa: ['20301'], odd: ['14.4', 14.b, '2.3']}
+    sous_themes:
+    - {slug: peche-continentale, fr: Pêche continentale, en: Inland fisheries}
+    - {slug: peche-maritime, fr: Pêche maritime, en: Marine fisheries}
+    - {slug: aquaculture, fr: Aquaculture, en: Aquaculture}
+  - slug: produits-forestiers
+    libelles: {fr: Forêts et produits forestiers, en: Forestry and forest products}
+    meta: {csa: ['20301'], odd: ['15.2']}
+    sous_themes:
+    - {slug: bois-oeuvre, fr: Bois d'œuvre et concessions forestières, en: Timber and forest concessions}
+    - {slug: bois-energie-production, fr: Bois de chauffe et charbon de bois, en: Fuelwood and charcoal production}
+    - {slug: pfnl, fr: Produits forestiers non ligneux, en: Non-timber forest products}
+  - slug: structures-agricoles
+    libelles: {fr: Structures et moyens de production, en: Agricultural structures and inputs}
+    meta: {csa: ['20301', '60402'], odd: ['2.3', 2.a, 5.a]}
+    sous_themes:
+    - {slug: exploitations-agricoles, fr: Exploitations agricoles, en: Agricultural holdings}
+    - {slug: foncier-agricole, fr: Foncier agricole, en: Agricultural land tenure}
+    - {slug: intrants-mecanisation, fr: Intrants et mécanisation, en: Inputs and mechanisation}
+    - {slug: encadrement-credit, fr: Vulgarisation et crédit agricole, en: Extension and agricultural credit}
+  - slug: securite-alimentaire
+    libelles: {fr: Sécurité alimentaire et nutrition, en: Food security and nutrition}
+    meta: {csa: ['20301', '505'], odd: ['2.1', '2.2']}
+    sous_themes:
+    - {slug: insecurite-alimentaire-aigue, fr: Insécurité alimentaire aiguë, en: Acute food insecurity}
+    - {slug: insecurite-alimentaire-chronique, fr: Sous-alimentation et insécurité alimentaire chronique, en: Undernourishment and chronic food
+        insecurity}
+    - {slug: bilans-alimentaires, fr: Bilans alimentaires, en: Food balances}
+  - slug: commercialisation-agricole
+    libelles: {fr: Commercialisation agricole, en: Agricultural marketing}
+    meta: {csa: ['20301', '205'], odd: [2.c, '12.3']}
+    sous_themes:
+    - {slug: prix-producteurs, fr: Prix aux producteurs, en: Producer prices}
+    - {slug: pertes-apres-recolte, fr: Pertes après récolte, en: Post-harvest losses}
+- slug: mines
+  libelles: {fr: Mines et hydrocarbures, en: Mining and hydrocarbons}
+  meta: {nature: [statistique], base_d1: ressources, csa: ['20303']}
+  themes:
+  - slug: production-miniere
+    libelles: {fr: Production minière, en: Mineral production}
+    meta: {csa: ['20303'], odd: ['8.2', '12.2']}
+    sous_themes:
+    - {slug: cuivre, fr: Cuivre, en: Copper}
+    - {slug: cobalt, fr: Cobalt, en: Cobalt}
+    - {slug: or, fr: Or, en: Gold}
+    - {slug: diamant, fr: Diamant, en: Diamonds}
+    - {slug: etain-tantale-tungstene, fr: 'Étain, tantale (coltan) et tungstène', en: 'Tin, tantalum (coltan) and tungsten'}
+    - {slug: lithium-mineraux-critiques, fr: Lithium et autres minerais critiques, en: Lithium and other critical minerals}
+  - slug: exportations-minieres
+    libelles: {fr: Exportations et valeur des minerais, en: Mineral exports and value}
+    meta: {csa: ['20303', '204'], odd: ['17.11']}
+    sous_themes:
+    - {slug: exportations-minerais, fr: Exportations de minerais, en: Mineral exports}
+    - {slug: cours-metaux, fr: Cours internationaux des métaux, en: International metal prices}
+  - slug: exploitation-artisanale
+    libelles: {fr: Exploitation minière artisanale, en: Artisanal and small-scale mining}
+    meta: {csa: ['20303', '103'], odd: ['8.3', '8.7', '8.8'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: sites-artisanaux, fr: Sites miniers artisanaux, en: Artisanal mining sites}
+    - {slug: creuseurs, fr: Creuseurs et emploi minier artisanal, en: Artisanal miners and employment}
+    - {slug: cooperatives-minieres, fr: Coopératives minières, en: Mining cooperatives}
+    - {slug: zones-exploitation-artisanale, fr: Zones d'exploitation artisanale, en: Artisanal mining zones}
+  - slug: titres-cadastre
+    libelles: {fr: Titres et cadastre minier, en: Mining rights and cadastre}
+    meta: {csa: ['20303'], odd: ['16.6']}
+    sous_themes:
+    - {slug: titres-miniers, fr: Titres miniers et de carrières, en: Mining and quarry rights}
+    - {slug: entreprises-projets-miniers, fr: Entreprises et projets miniers, en: Mining companies and projects}
+  - slug: recettes-transparence
+    libelles: {fr: Recettes minières et transparence, en: Mining revenue and transparency}
+    meta: {csa: ['20303', '20103', '403'], odd: ['17.1', '16.5', '16.6']}
+    sous_themes:
+    - {slug: recettes-minieres, fr: Recettes minières de l'État, en: Government mining revenue}
+    - {slug: itie, fr: Rapports ITIE, en: EITI reports}
+    - {slug: beneficiaires-effectifs, fr: Propriété effective, en: Beneficial ownership}
+    - {slug: redevance-partage, fr: Redevance minière et partage avec provinces et ETD, en: Mining royalties and revenue sharing}
+  - slug: tracabilite-diligence
+    libelles: {fr: Traçabilité et devoir de diligence, en: Traceability and due diligence}
+    meta: {csa: ['20303', '408'], odd: ['12.6', '16.4'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: minerais-conflits, fr: Minerais de conflit, en: Conflict minerals}
+    - {slug: qualification-sites, fr: Qualification et validation des sites, en: Site qualification and validation}
+    - {slug: travail-enfants-mines, fr: Travail des enfants dans les mines, en: Child labour in mining}
+  - slug: hydrocarbures
+    libelles: {fr: Hydrocarbures, en: Hydrocarbons}
+    meta: {csa: ['20302', '20303'], odd: ['7.2', 12.c]}
+    sous_themes:
+    - {slug: petrole-brut, fr: Pétrole brut, en: Crude oil}
+    - {slug: gaz-methane-kivu, fr: Gaz méthane du lac Kivu, en: Lake Kivu methane gas}
+    - {slug: blocs-petroliers, fr: Blocs pétroliers et gaziers, en: Oil and gas blocks}
+  - slug: impacts-miniers
+    libelles: {fr: Impacts environnementaux et sociaux des mines, en: Environmental and social impacts of mining}
+    meta: {csa: ['20303', '302'], odd: ['12.4', '6.3', '15.1'], drapeaux: [sensible]}
+    sous_themes:
+    - {slug: pollution-miniere, fr: Pollution minière, en: Mining pollution}
+    - {slug: reinstallations, fr: Déplacements et réinstallations, en: Displacement and resettlement}
+- slug: energie
+  libelles: {fr: Énergie, en: Energy}
+  meta: {nature: [statistique], base_d1: ressources, csa: ['20302']}
+  themes:
+  - slug: electricite
+    libelles: {fr: Électricité, en: Electricity}
+    meta: {csa: ['20302'], odd: ['7.1', '7.2']}
+    sous_themes:
+    - {slug: production-electrique, fr: Production d'électricité, en: Electricity generation}
+    - {slug: capacite-installee, fr: Capacité installée, en: Installed capacity}
+    - {slug: inga, fr: 'Site d''Inga (Inga I, II, Grand Inga)', en: 'Inga site (Inga I, II, Grand Inga)'}
+    - {slug: reseau-electrique, fr: Réseau de transport et de distribution, en: Transmission and distribution grid}
+    - {slug: mini-reseaux, fr: Mini-réseaux et producteurs indépendants, en: Mini-grids and independent producers}
+  - slug: acces-energie
+    libelles: {fr: Accès à l'énergie, en: Energy access}
+    meta: {csa: ['20302', '505'], odd: ['7.1'], drapeaux: [mvp]}
+    sous_themes:
+    - {slug: acces-electricite, fr: Accès à l'électricité, en: Access to electricity}
+    - {slug: cuisson-propre, fr: Combustibles et technologies de cuisson propres, en: Clean cooking fuels and technologies}
+    - {slug: solaire-hors-reseau, fr: Solaire hors réseau, en: Off-grid solar}
+  - slug: biomasse
+    libelles: {fr: Biomasse et bois-énergie, en: Biomass energy}
+    meta: {csa: ['20302'], odd: ['7.1', '15.2']}
+    sous_themes:
+    - {slug: consommation-bois-energie, fr: Consommation de bois-énergie, en: Fuelwood consumption}
+    - {slug: filieres-charbon-bois, fr: Filières du charbon de bois, en: Charcoal supply chains}
+  - slug: produits-petroliers
+    libelles: {fr: Produits pétroliers, en: Petroleum products}
+    meta: {csa: ['20302'], odd: ['7.3', 12.c]}
+    sous_themes:
+    - {slug: consommation-carburants, fr: Consommation de carburants, en: Fuel consumption}
+    - {slug: importations-produits-petroliers, fr: Importations de produits pétroliers, en: Petroleum product imports}
+  - slug: renouvelables-efficacite
+    libelles: {fr: Énergies renouvelables et efficacité, en: Renewables and efficiency}
+    meta: {csa: ['20302'], odd: ['7.2', '7.3', 7.b]}
+    sous_themes:
+    - {slug: part-renouvelables, fr: Part des renouvelables, en: Renewable share}
+    - {slug: potentiel-hydroelectrique, fr: Potentiel hydroélectrique, en: Hydropower potential}
+    - {slug: intensite-energetique, fr: Intensité énergétique, en: Energy intensity}
+  - slug: bilan-energetique
+    libelles: {fr: Bilan énergétique, en: Energy balance}
+    meta: {csa: ['20302', '20105'], odd: ['7.2', '7.3']}
+    sous_themes:
+    - {slug: bilan-national, fr: Bilan énergétique national, en: National energy balance}
+    - {slug: comptes-energie, fr: Comptes physiques de l'énergie, en: Physical energy accounts}
+- slug: transports
+  libelles: {fr: Transports et infrastructures, en: Transport and infrastructure}
+  meta: {nature: [statistique], base_d1: infrastructures, csa: ['20304']}
+  themes:
+  - slug: fluvial-lacustre
+    libelles: {fr: Transport fluvial et lacustre, en: Inland waterway transport}
+    meta: {csa: ['20304'], odd: ['9.1']}
+    sous_themes:
+    - {slug: voies-navigables, fr: Voies navigables, en: Navigable waterways}
+    - {slug: ports-fluviaux, fr: Ports et trafic fluvial, en: River ports and traffic}
+    - {slug: flotte-fluviale, fr: Flotte fluviale, en: Inland fleet}
+    - {slug: securite-fluviale, fr: Naufrages et sécurité fluviale, en: Shipwrecks and waterway safety}
+  - slug: maritime-ports
+    libelles: {fr: Transport maritime et ports, en: Maritime transport and seaports}
+    meta: {csa: ['20304'], odd: ['9.1']}
+    sous_themes:
+    - {slug: ports-maritimes, fr: Ports maritimes, en: Seaports}
+    - {slug: trafic-maritime, fr: Trafic maritime, en: Maritime traffic}
+  - slug: routier
+    libelles: {fr: Transport routier, en: Road transport}
+    meta: {csa: ['20304'], odd: ['9.1', '3.6', '11.2']}
+    sous_themes:
+    - {slug: reseau-routier, fr: Réseau routier et état des routes, en: Road network and condition}
+    - {slug: parc-vehicules, fr: Parc de véhicules, en: Vehicle fleet}
+    - {slug: securite-routiere, fr: Sécurité routière, en: Road safety}
+    - {slug: accessibilite-rurale, fr: Accessibilité rurale, en: Rural access}
+  - slug: ferroviaire
+    libelles: {fr: Transport ferroviaire, en: Rail transport}
+    meta: {csa: ['20304'], odd: ['9.1']}
+    sous_themes:
+    - {slug: reseau-ferre, fr: Réseau ferroviaire, en: Rail network}
+    - {slug: trafic-ferroviaire, fr: Trafic ferroviaire, en: Rail traffic}
+  - slug: aerien
+    libelles: {fr: Transport aérien, en: Air transport}
+    meta: {csa: ['20304'], odd: ['9.1']}
+    sous_themes:
+    - {slug: aeroports, fr: Aéroports et aérodromes, en: Airports and airfields}
+    - {slug: trafic-aerien, fr: Trafic aérien, en: Air traffic}
+    - {slug: securite-aerienne, fr: Sécurité aérienne, en: Aviation safety}
+  - slug: corridors-logistique
+    libelles: {fr: Corridors et logistique, en: Corridors and logistics}
+    meta: {csa: ['20304'], odd: ['9.1', '17.10']}
+    sous_themes:
+    - {slug: corridors, fr: Corridors de transport, en: Transport corridors}
+    - {slug: temps-couts-transport, fr: Temps et coûts de transport, en: Transport time and costs}
+    - {slug: entreposage, fr: Entreposage, en: Warehousing}
+  - slug: transport-urbain
+    libelles: {fr: Transport urbain, en: Urban transport}
+    meta: {csa: ['20304', '108'], odd: ['11.2']}
+    sous_themes:
+    - {slug: transport-collectif, fr: Transport collectif urbain, en: Urban public transport}
+    - {slug: mobilite-quotidienne, fr: Mobilité quotidienne, en: Daily mobility}
+  - slug: grands-projets
+    libelles: {fr: Grands projets d'infrastructure, en: Major infrastructure projects}
+    meta: {csa: ['20304', '20303'], odd: ['9.1', 9.a]}
+    sous_themes:
+    - {slug: projets-infrastructures, fr: Projets d'infrastructure, en: Infrastructure projects}
+    - {slug: investissements-infrastructures, fr: Investissements en infrastructures, en: Infrastructure investment}
+- slug: numerique
+  libelles: {fr: 'Numérique, télécommunications et médias', en: 'Digital, telecommunications and media'}
+  meta: {nature: [statistique], base_d1: infrastructures, csa: ['508']}
+  themes:
+  - slug: telecommunications
+    libelles: {fr: Télécommunications, en: Telecommunications}
+    meta: {csa: ['508'], odd: [9.c, '17.6']}
+    sous_themes:
+    - {slug: telephonie-mobile, fr: Téléphonie mobile, en: Mobile telephony}
+    - {slug: internet, fr: Accès à internet, en: Internet access}
+    - {slug: couverture-reseaux, fr: Couverture des réseaux mobiles, en: Mobile network coverage}
+    - {slug: infrastructures-telecom, fr: 'Infrastructures (fibre, pylônes, centres de données)', en: 'Infrastructure (fibre, towers, data centres)'}
+    - {slug: tarifs-telecom, fr: Prix des services de télécommunications, en: Telecom service prices}
+    - {slug: coupures-internet, fr: Coupures et restrictions d'Internet, en: Internet shutdowns and restrictions}
+  - slug: usages-numeriques
+    libelles: {fr: Usages numériques, en: Digital use}
+    meta: {csa: ['508'], odd: ['17.8', 5.b, '4.4']}
+    sous_themes:
+    - {slug: tic-menages-individus, fr: Équipement et usage TIC des ménages et individus, en: ICT access and use by households and individuals}
+    - {slug: tic-entreprises, fr: Usage des TIC par les entreprises, en: ICT use by businesses}
+    - {slug: fracture-numerique, fr: Fracture numérique, en: Digital divide}
+  - slug: economie-numerique
+    libelles: {fr: Économie et administration numériques, en: Digital economy and e-government}
+    meta: {csa: ['508'], odd: ['16.6', '16.9', 9.c]}
+    sous_themes:
+    - {slug: e-administration, fr: Administration électronique et identité numérique, en: E-government and digital identity}
+    - {slug: commerce-electronique, fr: Commerce électronique, en: E-commerce}
+    - {slug: cybersecurite, fr: Cybersécurité, en: Cybersecurity}
+  - slug: medias
+    libelles: {fr: Médias, en: Media}
+    meta: {csa: ['508', '109'], odd: ['16.10']}
+    sous_themes:
+    - {slug: radio-television, fr: Radio et télévision, en: Radio and television}
+    - {slug: presse-ecrite, fr: Presse écrite, en: Print press}
+    - {slug: medias-en-ligne, fr: Médias en ligne et réseaux sociaux, en: Online media and social networks}
+    - {slug: securite-journalistes, fr: Sécurité des journalistes, en: Safety of journalists}
+  - slug: postes
+    libelles: {fr: Postes, en: Postal services}
+    meta: {csa: ['508'], odd: ['9.1']}
+    sous_themes:
+    - {slug: reseau-postal, fr: Réseau et trafic postal, en: Postal network and traffic}
+    - {slug: adressage, fr: Adressage, en: Addressing}
+- slug: science
+  libelles: {fr: 'Science, technologie et innovation', en: 'Science, technology and innovation'}
+  meta: {nature: [statistique], base_d1: education, csa: ['206']}
+  themes:
+  - slug: recherche-developpement
+    libelles: {fr: Recherche et développement, en: Research and development}
+    meta: {csa: ['206'], odd: ['9.5']}
+    sous_themes:
+    - {slug: depenses-rd, fr: Dépenses de R&D, en: R&D expenditure}
+    - {slug: chercheurs, fr: Chercheurs, en: Researchers}
+    - {slug: institutions-recherche, fr: Institutions de recherche, en: Research institutions}
+  - slug: production-scientifique
+    libelles: {fr: Production scientifique, en: Scientific output}
+    meta: {csa: ['206'], odd: ['9.5', '17.6']}
+    sous_themes:
+    - {slug: publications-scientifiques, fr: Publications scientifiques, en: Scientific publications}
+    - {slug: cooperation-scientifique, fr: Coopération scientifique, en: Scientific cooperation}
+  - slug: innovation-propriete
+    libelles: {fr: Innovation et propriété intellectuelle, en: Innovation and intellectual property}
+    meta: {csa: ['206'], odd: [9.b]}
+    sous_themes:
+    - {slug: brevets-marques, fr: 'Brevets, marques et propriété intellectuelle', en: 'Patents, trademarks and IP'}
+    - {slug: innovation-entreprises, fr: Innovation dans les entreprises, en: Business innovation}
+    - {slug: startups-incubateurs, fr: Startups et incubateurs, en: Startups and incubators}
+  - slug: savoirs-techniques
+    libelles: {fr: Savoirs et techniques traditionnels, en: Traditional knowledge and techniques}
+    meta: {nature: [histoire, connaissance], base_d1: histoire, csa: ['206', '109'], odd: [], drapeaux: [reference_historique]}
+    sous_themes:
+    - {slug: metallurgie-ancienne, fr: Métallurgie ancienne du fer et du cuivre, en: Ancient iron and copper metallurgy}
+    - {slug: pharmacopee, fr: Pharmacopée traditionnelle, en: Traditional pharmacopoeia}
+    - {slug: architecture-vernaculaire, fr: Architecture vernaculaire, en: Vernacular architecture}
+    - {slug: techniques-fluviales, fr: Navigation et techniques fluviales, en: River navigation and techniques}
+    - {slug: techniques-agricoles-anciennes, fr: Techniques agricoles anciennes, en: Ancient farming techniques}
+  - slug: histoire-sciences
+    libelles: {fr: Histoire des sciences et des techniques, en: History of science and technology}
+    meta: {nature: [histoire, connaissance], base_d1: histoire, csa: ['206'], odd: [], drapeaux: [reference_historique]}
+    sous_themes:
+    - {slug: institutions-historiques, fr: Institutions scientifiques historiques, en: Historical scientific institutions}
+    - {slug: jalons-scientifiques, fr: Jalons scientifiques et techniques, en: Scientific and technical milestones}
+  - slug: formation-scientifique
+    libelles: {fr: Formation scientifique, en: Science education}
+    meta: {csa: ['206', '104'], odd: ['4.3', '9.5']}
+    sous_themes:
+    - {slug: diplomes-stim, fr: Diplômés en sciences et technologies, en: STEM graduates}
+    - {slug: femmes-sciences, fr: Femmes en sciences, en: Women in science}
+- slug: environnement
+  libelles: {fr: 'Environnement, climat et biodiversité', en: 'Environment, climate and biodiversity'}
+  meta: {nature: [statistique], base_d1: environnement, csa: ['3', '506']}
+  themes:
+  - slug: forets
+    libelles: {fr: Forêts et couvert forestier, en: Forests and forest cover}
+    meta: {csa: ['302'], odd: ['15.1', '15.2']}
+    sous_themes:
+    - {slug: couverture-forestiere, fr: Superficie et types de forêts, en: Forest area and types}
+    - {slug: deforestation, fr: Perte de couvert forestier et causes, en: Tree cover loss and drivers}
+    - {slug: degradation-forestiere, fr: Dégradation forestière, en: Forest degradation}
+    - {slug: restauration, fr: Reboisement et restauration, en: Reforestation and restoration}
+  - slug: biodiversite
+    libelles: {fr: Biodiversité, en: Biodiversity}
+    meta: {nature: [statistique, connaissance], csa: ['302', '306'], odd: ['15.1', '15.5', '15.7']}
+    sous_themes:
+    - {slug: especes-menacees, fr: Espèces menacées, en: Threatened species}
+    - {slug: especes-emblematiques, fr: Grands singes et espèces emblématiques, en: Great apes and flagship species}
+    - {slug: aires-protegees, fr: Aires protégées, en: Protected areas}
+    - {slug: braconnage-commerce-faune, fr: Braconnage et commerce illégal d'espèces, en: Poaching and illegal wildlife trade}
+  - slug: bassin-congo
+    libelles: {fr: Bassin du Congo et tourbières, en: Congo Basin and peatlands}
+    meta: {csa: ['302', '506'], odd: ['13.2', '15.1']}
+    sous_themes:
+    - {slug: tourbieres, fr: Tourbières de la Cuvette centrale, en: Cuvette Centrale peatlands}
+    - {slug: carbone-forestier, fr: Stocks de carbone, en: Carbon stocks}
+    - {slug: services-ecosystemiques, fr: Services écosystémiques, en: Ecosystem services}
+  - slug: ressources-eau
+    libelles: {fr: Ressources en eau, en: Water resources}
+    meta: {csa: ['302'], odd: ['6.4', '6.5', '6.6']}
+    sous_themes:
+    - {slug: hydrologie, fr: Débits et niveaux des cours d'eau, en: River flows and levels}
+    - {slug: grands-lacs, fr: Grands lacs, en: Great Lakes}
+    - {slug: qualite-eaux-surface, fr: Qualité des eaux de surface, en: Surface water quality}
+    - {slug: prelevements-eau, fr: Prélèvements et stress hydrique, en: Water withdrawals and stress}
+  - slug: climat
+    libelles: {fr: Climat et changement climatique, en: Climate and climate change}
+    meta: {csa: ['301', '506'], odd: ['13.1', '13.2', 13.a]}
+    sous_themes:
+    - {slug: temperatures-precipitations, fr: Températures et précipitations, en: Temperature and precipitation}
+    - {slug: emissions-ges, fr: Émissions de gaz à effet de serre, en: Greenhouse gas emissions}
+    - {slug: vulnerabilite-adaptation, fr: Vulnérabilité et adaptation, en: Vulnerability and adaptation}
+    - {slug: finance-climat, fr: Finance climat, en: Climate finance}
+  - slug: pollution-qualite
+    libelles: {fr: Pollution et qualité de l'environnement, en: Pollution and environmental quality}
+    meta: {csa: ['301', '303'], odd: ['11.6', '3.9', '12.4']}
+    sous_themes:
+    - {slug: qualite-air, fr: Qualité de l'air, en: Air quality}
+    - {slug: pollution-eaux-sols, fr: Pollution des eaux et des sols, en: Water and soil pollution}
+    - {slug: produits-chimiques-mercure, fr: Produits chimiques et mercure, en: Chemicals and mercury}
+  - slug: gestion-environnement
+    libelles: {fr: Gestion et protection de l'environnement, en: Environmental management and protection}
+    meta: {csa: ['306'], odd: ['15.9', '13.2']}
+    sous_themes:
+    - {slug: evaluations-environnementales, fr: Évaluations environnementales, en: Environmental impact assessments}
+    - {slug: depenses-environnement, fr: Dépenses de protection de l'environnement, en: Environmental protection expenditure}
+    - {slug: engagements-internationaux, fr: 'Engagements internationaux (CDN, REDD+, conventions)', en: 'International commitments (NDC, REDD+,
+        conventions)'}
+  - slug: comptabilite-environnementale
+    libelles: {fr: Comptabilité environnementale, en: Environmental-economic accounting}
+    meta: {csa: ['20105'], odd: ['15.9', '17.19']}
+    sous_themes:
+    - {slug: comptes-seea, fr: 'Comptes SEEA (forêts, eau, énergie)', en: 'SEEA accounts (forests, water, energy)'}
+    - {slug: comptes-ecosystemes, fr: Comptes des écosystèmes, en: Ecosystem accounts}
+- slug: pensee
+  libelles: {fr: 'Pensée, lettres et savoirs', en: 'Thought, letters and knowledge'}
+  meta: {nature: [connaissance], base_d1: null, csa: ['109']}
+  themes:
+  - slug: philosophie
+    libelles: {fr: Philosophie et pensée, en: Philosophy and thought}
+    meta: {csa: ['109'], odd: ['4.7']}
+    sous_themes:
+    - {slug: philosophie-africaine, fr: Philosophie africaine et bantoue, en: African and Bantu philosophy}
+    - {slug: penseurs-oeuvres, fr: Penseurs et œuvres, en: Thinkers and works}
+    - {slug: courants-idees, fr: Courants d'idées, en: Currents of thought}
+  - slug: litterature-oralite
+    libelles: {fr: Littérature et traditions orales, en: Literature and oral traditions}
+    meta: {csa: ['109'], odd: ['4.7', '11.4']}
+    sous_themes:
+    - {slug: oralite, fr: 'Contes, proverbes et épopées', en: 'Tales, proverbs and epics'}
+    - {slug: litterature-ecrite, fr: Littérature écrite, en: Written literature}
+    - {slug: auteurs-oeuvres, fr: Auteurs et œuvres, en: Authors and works}
+  - slug: pensee-politique
+    libelles: {fr: Pensée politique et sociale, en: Political and social thought}
+    meta: {csa: ['402'], odd: ['16.7']}
+    sous_themes:
+    - {slug: mouvements-idees-politiques, fr: Mouvements et idées politiques, en: Political movements and ideas}
+    - {slug: discours-textes-fondateurs, fr: Discours et textes fondateurs, en: Speeches and founding texts}
+- slug: histoire
+  libelles: {fr: Histoire et références historiques, en: History and historical references}
+  meta: {nature: [histoire, connaissance], base_d1: histoire, csa: ['199', '599']}
+  themes:
+  - slug: peuples-origines
+    libelles: {fr: Histoire des peuples et origines, en: History of peoples and origins}
+    meta: {csa: ['109'], odd: [], drapeaux: [sensible, reference_historique]}
+    sous_themes:
+    - {slug: peuplement-ancien, fr: Peuplement ancien et préhistoire, en: Early settlement and prehistory}
+    - {slug: expansions-bantoues, fr: Expansions bantoues, en: Bantu expansions}
+    - {slug: migrations-historiques, fr: Migrations historiques des peuples, en: Historical migrations of peoples}
+    - {slug: aires-culturelles, fr: Aires culturelles et linguistiques, en: Cultural and linguistic areas}
+  - slug: royaumes-etats
+    libelles: {fr: Royaumes et États précoloniaux, en: Precolonial kingdoms and polities}
+    meta: {csa: ['109'], odd: [], drapeaux: [reference_historique]}
+    sous_themes:
+    - {slug: royaume-kongo, fr: Royaume Kongo, en: Kingdom of Kongo}
+    - {slug: royaumes-luba-lunda, fr: Royaumes luba et lunda, en: Luba and Lunda kingdoms}
+    - {slug: royaume-kuba, fr: Royaume kuba, en: Kuba kingdom}
+    - {slug: autres-entites-precoloniales, fr: Autres chefferies et États, en: Other chiefdoms and polities}
+  - slug: traites
+    libelles: {fr: Esclavage et traites, en: Slavery and slave trades}
+    meta: {csa: ['502'], odd: [], drapeaux: [sensible, reference_historique]}
+    sous_themes:
+    - {slug: traite-atlantique, fr: Traite transatlantique, en: Transatlantic slave trade}
+    - {slug: traites-orientales, fr: Traites orientales, en: Eastern slave trades}
+    - {slug: esclavage-afrique-centrale, fr: Esclavage et dépendance en Afrique centrale, en: Slavery and dependency in Central Africa}
+    - {slug: abolitions-memoire, fr: Abolitions et mémoire, en: Abolitions and memory}
+  - slug: conflits-guerres
+    libelles: {fr: Conflits et guerres, en: Conflicts and wars}
+    meta: {csa: ['408'], odd: [], drapeaux: [sensible, reference_historique]}
+    sous_themes:
+    - {slug: guerres-precoloniales, fr: Guerres précoloniales, en: Precolonial wars}
+    - {slug: conquete-resistances, fr: Conquête coloniale et résistances, en: Colonial conquest and resistance}
+    - {slug: guerres-mondiales, fr: Le Congo dans les guerres mondiales, en: Congo in the World Wars}
+    - {slug: guerre-froide, fr: Guerre froide et crise congolaise, en: Cold War and the Congo Crisis}
+    - {slug: guerres-1996-2003, fr: Guerres de 1996-2003, en: Wars of 1996-2003}
+    - {slug: rebellions-secessions, fr: Rébellions et sécessions, en: Rebellions and secessions}
+    - {slug: conflits-depuis-2003, fr: Conflits depuis 2003, en: Conflicts since 2003}
+  - slug: periode-coloniale
+    libelles: {fr: Période coloniale (1885-1960), en: Colonial period (1885-1960)}
+    meta: {csa: ['199'], odd: [], drapeaux: [sensible, reference_historique]}
+    sous_themes:
+    - {slug: etat-independant-congo, fr: État indépendant du Congo (1885-1908), en: Congo Free State (1885-1908)}
+    - {slug: congo-belge, fr: Congo belge (1908-1960), en: Belgian Congo (1908-1960)}
+    - {slug: administration-coloniale, fr: Administration coloniale et gouverneurs généraux, en: Colonial administration and governors-general}
+    - {slug: statistiques-coloniales, fr: Statistiques coloniales, en: Colonial statistics}
+    - {slug: mouvements-anticoloniaux, fr: Mouvements anticoloniaux et marche vers l'indépendance, en: Anti-colonial movements and road to independence}
+  - slug: independance-apres
+    libelles: {fr: Indépendance et après (depuis 1960), en: Independence and after (since 1960)}
+    meta: {csa: ['199'], odd: [], drapeaux: [sensible, reference_historique]}
+    sous_themes:
+    - {slug: premiere-republique, fr: Indépendance et Première République (1960-1965), en: Independence and First Republic (1960-1965)}
+    - {slug: zaire, fr: Deuxième République et Zaïre (1965-1997), en: Second Republic and Zaire (1965-1997)}
+    - {slug: transitions-institutions, fr: Transitions et institutions (depuis 1997), en: Transitions and institutions (since 1997)}
+    - {slug: changements-regime, fr: Changements de régime et coups d'État, en: Regime changes and coups}
+    - {slug: elections-historiques, fr: Élections historiques, en: Historical elections}
+  - slug: economie-historique
+    libelles: {fr: Économie et monnaies historiques, en: Historical economy and currencies}
+    meta: {csa: ['199'], odd: [], drapeaux: [reference_historique]}
+    sous_themes:
+    - {slug: commerce-precolonial, fr: Réseaux commerciaux précoloniaux, en: Precolonial trade networks}
+    - {slug: monnaies-historiques, fr: Monnaies historiques, en: Historical currencies}
+    - {slug: inflation-historique, fr: Inflation et hyperinflations historiques, en: Historical inflation and hyperinflations}
+    - {slug: economie-coloniale, fr: Économie coloniale et travail forcé, en: Colonial economy and forced labour}
+    - {slug: histoire-miniere-industrielle, fr: Histoire minière et industrielle, en: Mining and industrial history}
+  - slug: epidemies-fleaux
+    libelles: {fr: 'Épidémies, famines et fléaux', en: 'Epidemics, famines and scourges'}
+    meta: {csa: ['199', '105'], odd: [], drapeaux: [reference_historique]}
+    sous_themes:
+    - {slug: epidemies-historiques, fr: Épidémies historiques, en: Historical epidemics}
+    - {slug: famines-crises-alimentaires, fr: Famines et crises alimentaires historiques, en: Historical famines and food crises}
+    - {slug: histoire-medecine, fr: Histoire de la médecine et de la santé publique, en: History of medicine and public health}
+  - slug: series-historiques
+    libelles: {fr: Séries statistiques historiques, en: Historical statistical series}
+    meta: {nature: [histoire], csa: ['60401', '60405'], odd: ['17.19'], drapeaux: [reference_historique]}
+    sous_themes:
+    - {slug: recensements-historiques, fr: Recensements et enquêtes historiques, en: Historical censuses and surveys}
+    - {slug: annuaires-anciens, fr: Annuaires statistiques anciens, en: Historical statistical yearbooks}
+    - {slug: decoupages-historiques, fr: Découpages administratifs historiques, en: Historical administrative divisions}
+    - {slug: toponymie-historique, fr: Toponymie historique, en: Historical place names}
+  - slug: archeologie
+    libelles: {fr: Archéologie et préhistoire, en: Archaeology and prehistory}
+    meta: {nature: &id001 [histoire, connaissance], base_d1: histoire, csa: &id002 ['199'], odd: &id003 [], drapeaux: &id004 [reference_historique]}
+    sous_themes:
+    - {slug: sites-prehistoriques, fr: Sites préhistoriques (Ishango…), en: Prehistoric sites}
+    - {slug: age-du-fer, fr: 'Âge du fer (Sanga, Upemba, Katoto…)', en: Iron Age}
+    - {slug: fouilles-collections, fr: Fouilles et collections archéologiques, en: Excavations and collections}
+  - slug: demographie-historique
+    libelles: {fr: Démographie historique, en: Historical demography}
+    meta: {nature: *id001, base_d1: histoire, csa: *id002, odd: *id003, drapeaux: *id004}
+    sous_themes:
+    - {slug: estimations-precoloniales, fr: Estimations de population précoloniales, en: Precolonial population estimates}
+    - {slug: recensements-coloniaux, fr: Dénombrements et recensements coloniaux, en: Colonial counts and censuses}
+    - {slug: chocs-demographiques, fr: Chocs démographiques (1885-1920…), en: Demographic shocks}
+  - slug: histoires-sectorielles
+    libelles: {fr: Histoires sectorielles, en: Sectoral histories}
+    meta: {nature: *id001, base_d1: histoire, csa: *id002, odd: *id003, drapeaux: *id004}
+    sous_themes:
+    - {slug: education-missions, fr: Éducation et écoles missionnaires, en: Education and mission schools}
+    - {slug: transports-historiques, fr: Chemins de fer et navigation fluviale, en: Railways and river navigation}
+    - {slug: presse-medias-historiques, fr: Presse et médias historiques, en: Historical press and media}
+    - {slug: sport-historique, fr: Histoire du sport, en: Sports history}
+    - {slug: sante-historique, fr: Histoire des services de santé, en: History of health services}
+  - slug: climat-environnement-historiques
+    libelles: {fr: Climat et environnement historiques, en: Historical climate and environment}
+    meta: {nature: *id001, base_d1: histoire, csa: *id002, odd: *id003, drapeaux: *id004}
+    sous_themes:
+    - {slug: paleoclimat, fr: Paléoclimat, en: Paleoclimate}
+    - {slug: secheresses-inondations-historiques, fr: Sécheresses et inondations historiques, en: Historical droughts and floods}
+    - {slug: couvert-vegetal-historique, fr: Évolution historique du couvert végétal, en: Historical land cover change}
+- slug: statistique
+  libelles: {fr: Système statistique et métadonnées, en: Statistical system and metadata}
+  meta: {nature: [statistique], base_d1: gouvernance, csa: ['6', '7']}
+  themes:
+  - slug: operations-statistiques
+    libelles: {fr: Opérations statistiques, en: Statistical operations}
+    meta: {csa: ['604'], odd: ['17.18', '17.19']}
+    sous_themes:
+    - {slug: recensements-operations, fr: Recensements, en: Censuses}
+    - {slug: enquetes-menages, fr: Enquêtes auprès des ménages, en: Household surveys}
+    - {slug: enquetes-entreprises, fr: Recensements et enquêtes d'entreprises, en: Business censuses and surveys}
+    - {slug: sources-administratives, fr: Sources administratives, en: Administrative sources}
+  - slug: nomenclatures
+    libelles: {fr: Nomenclatures et classifications, en: Classifications}
+    meta: {csa: ['602'], odd: ['17.18']}
+    sous_themes:
+    - {slug: listes-codes, fr: Listes de codes, en: Code lists}
+    - {slug: correspondances, fr: Tables de correspondance, en: Correspondence tables}
+  - slug: capacite-statistique
+    libelles: {fr: Capacité statistique, en: Statistical capacity}
+    meta: {csa: ['702', '708'], odd: ['17.18', '17.19']}
+    sous_themes:
+    - {slug: indicateurs-capacite, fr: Indicateurs de capacité statistique, en: Statistical capacity indicators}
+    - {slug: strategie-statistique, fr: Stratégie nationale de développement de la statistique, en: National strategy for the development of statistics}
+    - {slug: financement-statistique, fr: Financement de la statistique, en: Statistics funding}
+  - slug: qualite-diffusion
+    libelles: {fr: Qualité et diffusion, en: Quality and dissemination}
+    meta: {csa: ['703', '610'], odd: ['17.18']}
+    sous_themes:
+    - {slug: calendrier-diffusion, fr: Calendrier de diffusion, en: Release calendar}
+    - {slug: qualite-metadonnees, fr: Qualité et métadonnées, en: Quality and metadata}

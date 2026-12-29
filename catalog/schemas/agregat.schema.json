@@ -1,0 +1,209 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/agregat.schema.json",
+ "title": "agregat",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1000
+  },
+  "code": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "titre": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "operation": {
+   "type": "string"
+  },
+  "base": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "theme_principal": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$"
+  },
+  "themes_secondaires": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$"
+   }
+  },
+  "periodicite": {
+   "type": "string"
+  },
+  "nature": {
+   "type": "string"
+  },
+  "methode": {
+   "type": "string"
+  },
+  "incertitude": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string"
+    },
+    "niveau_confiance": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "historique": {
+   "type": "boolean"
+  },
+  "statut": {
+   "type": "string",
+   "enum": [
+    "brouillon",
+    "publie",
+    "obsolete"
+   ]
+  },
+  "traitement": {
+   "type": "object",
+   "properties": {
+    "niveau": {
+     "type": "string",
+     "enum": [
+      "mineur",
+      "majeur"
+     ]
+    },
+    "description": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "niveau"
+   ],
+   "additionalProperties": false
+  },
+  "statut_obs_defaut": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "principale",
+       "complementaire",
+       "ponderation"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "variables": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z0-9_]+$"
+   }
+  },
+  "dimensions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "dimension": {
+      "type": "string"
+     },
+     "codelist": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "dimension",
+     "codelist"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "niveaux": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "niveau": {
+      "type": "string"
+     },
+     "decoupage": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "niveau",
+     "decoupage"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "extraction": {
+   "type": "object",
+   "required": [
+    "adaptateur"
+   ]
+  },
+  "qualite": {
+   "type": "object"
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "texte": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "texte"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "id",
+  "code",
+  "titre",
+  "base",
+  "theme_principal",
+  "periodicite",
+  "nature",
+  "traitement",
+  "sources",
+  "variables",
+  "dimensions",
+  "niveaux",
+  "extraction"
+ ],
+ "additionalProperties": false
+}

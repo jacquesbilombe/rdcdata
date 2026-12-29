@@ -1,0 +1,23 @@
+id: 12001
+code: indicateurs-economiques-nationaux-wdi
+titre: Indicateurs économiques nationaux (Banque mondiale, WDI)
+operation: wdi
+base: economie
+theme_principal: economie.comptes-nationaux
+themes_secondaires: [economie.prix]
+periodicite: A
+nature: estimation_internationale
+traitement: {niveau: mineur, description: Valeurs reprises telles que publiées.}
+statut_obs_defaut: X
+sources: [{id: banque-mondiale.wdi, role: principale}]
+variables: [pib_usd_courants, pib_par_habitant_usd_courants, croissance_pib_reel, inflation_prix_consommation]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}]
+extraction:
+  adaptateur: banque_mondiale.wdi
+  territoire: {unite: cd}
+  indicateurs:
+    NY.GDP.MKTP.CD: pib_usd_courants
+    NY.GDP.PCAP.CD: pib_par_habitant_usd_courants
+    NY.GDP.MKTP.KD.ZG: croissance_pib_reel
+    FP.CPI.TOTL.ZG: inflation_prix_consommation

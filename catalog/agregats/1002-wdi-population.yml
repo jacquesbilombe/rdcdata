@@ -1,0 +1,23 @@
+id: 1002
+code: indicateurs-demographiques-nationaux-wdi
+titre: Indicateurs démographiques nationaux (Banque mondiale, WDI)
+operation: wdi
+base: population
+theme_principal: population.effectifs
+themes_secondaires: [population.natalite-fecondite, population.structure]
+periodicite: A
+nature: estimation_internationale
+traitement: {niveau: mineur, description: Valeurs reprises telles que publiées.}
+statut_obs_defaut: X
+sources: [{id: banque-mondiale.wdi, role: principale}]
+variables: [population_totale, croissance_population, part_population_urbaine, indice_synthetique_fecondite]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}]
+extraction:
+  adaptateur: banque_mondiale.wdi
+  territoire: {unite: cd}
+  indicateurs:
+    SP.POP.TOTL: population_totale
+    SP.POP.GROW: croissance_population
+    SP.URB.TOTL.IN.ZS: part_population_urbaine
+    SP.DYN.TFRT.IN: indice_synthetique_fecondite

@@ -1,0 +1,43 @@
+# Intégration continue : aucune ressource Cloudflare distante, aucun secret, aucun téléchargement de données.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue-et-etl:
+    name: Catalogue et ETL (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Valider le catalogue (JSON Schema + références + couverture)
+        run: uv run --project etl rdcdata-etl catalogue
+      - name: Tests Python
+        run: uv run --project etl pytest
+      - name: Jeu de données des tests de l'API à jour
+        run: |
+          uv run --project etl rdcdata-etl fixtures-api
+          git diff --exit-code apps/api/test/fixtures.ts
+
+  api:
+    name: API (Worker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: wrangler.jsonc généré depuis db/databases.json
+        run: npm run db:check
+      - name: Vérification des types
+        run: npm run typecheck
+      - name: Tests du Worker (Miniflare, local)
+        run: npm test

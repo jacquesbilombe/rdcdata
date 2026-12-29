@@ -1,0 +1,67 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/licences.schema.json",
+ "title": "licences",
+ "type": "object",
+ "properties": {
+  "licences": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^([A-Za-z0-9.+-]+|LicenseRef-[A-Za-z0-9.-]+)$"
+     },
+     "nom": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "classe": {
+      "type": "string",
+      "enum": [
+       "open",
+       "share_alike",
+       "non_commercial",
+       "contractual",
+       "unknown"
+      ]
+     },
+     "redistribution": {
+      "type": "string",
+      "enum": [
+       "full",
+       "aggregate_only",
+       "link_only",
+       "none"
+      ]
+     },
+     "usage_commercial": {
+      "type": "boolean"
+     },
+     "attribution": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "nom",
+     "classe",
+     "redistribution",
+     "usage_commercial"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "licences"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+unites_mesure:
+  - [personne, Personnes, pers.]
+  - [pourcentage, Pourcentage, "%"]
+  - [pourcentage_par_an, Pourcentage par an, "% / an"]
+  - [naissances_par_femme, Naissances par femme, null]
+  - [annee, Années, ans]
+  - [pour_1000_naissances_vivantes, Pour 1 000 naissances vivantes, "‰"]
+  - [pour_100000_naissances_vivantes, Pour 100 000 naissances vivantes, null]
+  - [usd_courants, Dollars des États-Unis courants, USD]

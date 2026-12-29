@@ -1,0 +1,24 @@
+id: 3001
+code: indicateurs-sante-nationaux-wdi
+titre: Indicateurs de santé nationaux (Banque mondiale, WDI)
+operation: wdi
+base: sante
+theme_principal: sante.etat-sante
+themes_secondaires: [sante.sante-reproductive, sante.sante-enfant-nutrition]
+periodicite: A
+nature: estimation_internationale
+traitement: {niveau: mineur, description: Valeurs reprises telles que publiées.}
+statut_obs_defaut: X
+sources: [{id: banque-mondiale.wdi, role: principale}]
+variables: [esperance_vie_naissance, taux_mortalite_infantile, taux_mortalite_moins_5_ans, ratio_mortalite_maternelle, couverture_vaccinale_rougeole]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}]
+extraction:
+  adaptateur: banque_mondiale.wdi
+  territoire: {unite: cd}
+  indicateurs:
+    SP.DYN.LE00.IN: esperance_vie_naissance
+    SP.DYN.IMRT.IN: taux_mortalite_infantile
+    SH.DYN.MORT: taux_mortalite_moins_5_ans
+    SH.STA.MMRT: ratio_mortalite_maternelle
+    SH.IMM.MEAS: couverture_vaccinale_rougeole

@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/decoupages.schema.json",
+ "title": "decoupages",
+ "type": "object",
+ "properties": {
+  "decoupages": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "hierarchie": {
+      "type": "string"
+     },
+     "libelle": {
+      "type": "string"
+     },
+     "debut": {
+      "type": "string"
+     },
+     "fin": {
+      "type": "string"
+     },
+     "texte_legal": {
+      "type": "string"
+     },
+     "source_url": {
+      "type": "string"
+     },
+     "fiabilite": {
+      "type": "string",
+      "enum": [
+       "officiel",
+       "operationnel",
+       "secondaire",
+       "reconstruit"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "hierarchie",
+     "libelle",
+     "debut",
+     "fiabilite"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "decoupages"
+ ],
+ "additionalProperties": false
+}

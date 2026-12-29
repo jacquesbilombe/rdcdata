@@ -1,0 +1,20 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/unites-mesure.schema.json",
+ "title": "unites-mesure",
+ "type": "object",
+ "properties": {
+  "unites_mesure": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 3
+   }
+  }
+ },
+ "required": [
+  "unites_mesure"
+ ],
+ "additionalProperties": false
+}

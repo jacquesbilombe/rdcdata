@@ -1,8 +1,8 @@
-"""Cache local de downloads.
+"""Cache local des téléchargements (étape « snapshot »).
 
-Regra do projeto: chamadas externas mínimas. Cada URL é baixada no máximo uma vez;
-as execuções seguintes leem do disco. Para baixar de novo, apague o arquivo em
-data/cache/ ou passe refresh=True (flag --refresh na CLI).
+Règle du projet : appels externes minimaux. Chaque URL est téléchargée au plus une fois ; les exécutions
+suivantes lisent le disque. Pour retélécharger, supprimer le fichier dans data/cache/ ou passer
+refresh=True (option --refresh de la CLI). Aucune nouvelle tentative automatique.
 """
 
 from __future__ import annotations
@@ -16,9 +16,9 @@ from urllib.parse import urlparse
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[2]
-CACHE_DIR = ROOT / "data" / "cache"
-USER_AGENT = "rdcdata-etl/0.1 (+https://rdcdata.org)"
+from .paths import CACHE
+
+USER_AGENT = "rdcdata-etl/0.2 (+https://rdcdata.org)"
 TIMEOUT = 60
 
 
@@ -26,27 +26,43 @@ TIMEOUT = 60
 class Cached:
     path: Path
     url: str
-    retrieved_at: str  # ISO 8601 UTC, momento do download original
+    retrieved_at: str  # ISO 8601 UTC, moment du téléchargement d'origine
     from_cache: bool
+    last_modified: str | None = None
+    etag: str | None = None
+    content_type: str | None = None
 
     def json(self):
         return json.loads(self.path.read_text(encoding="utf-8"))
+
+    @property
+    def sha256(self) -> str:
+        return sha256_file(self.path)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _key(url: str) -> Path:
     parsed = urlparse(url)
     digest = hashlib.sha256(url.encode()).hexdigest()[:16]
     name = Path(parsed.path).name or "index"
-    return CACHE_DIR / parsed.netloc / f"{digest}-{name}"
+    return CACHE / parsed.netloc / f"{digest}-{name}"
 
 
 def fetch(url: str, *, refresh: bool = False, suffix: str = "") -> Cached:
-    """GET com cache em disco. Um único request por URL, sem retentativas automáticas."""
-    path = _key(url).with_name(_key(url).name + suffix)
+    """GET avec cache disque : une seule requête par URL."""
+    base = _key(url)
+    path = base.with_name(base.name + suffix)
     meta = path.with_name(path.name + ".meta.json")
     if path.exists() and meta.exists() and not refresh:
         m = json.loads(meta.read_text())
-        return Cached(path, url, m["retrieved_at"], True)
+        return Cached(path, url, m["retrieved_at"], True, m.get("last_modified"), m.get("etag"), m.get("content_type"))
 
     path.parent.mkdir(parents=True, exist_ok=True)
     print(f"  ↓ GET {url}")
@@ -58,11 +74,13 @@ def fetch(url: str, *, refresh: bool = False, suffix: str = "") -> Cached:
             fh.write(chunk)
     tmp.replace(path)
     retrieved_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    meta.write_text(json.dumps({
+    info = {
         "url": url,
         "retrieved_at": retrieved_at,
         "status": resp.status_code,
         "content_type": resp.headers.get("Content-Type"),
         "last_modified": resp.headers.get("Last-Modified"),
-    }, indent=2))
-    return Cached(path, url, retrieved_at, False)
+        "etag": resp.headers.get("ETag"),
+    }
+    meta.write_text(json.dumps(info, indent=2))
+    return Cached(path, url, retrieved_at, False, info["last_modified"], info["etag"], info["content_type"])

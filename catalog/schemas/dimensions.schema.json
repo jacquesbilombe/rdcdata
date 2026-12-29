@@ -1,0 +1,39 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://rdcdata.org/schemas/dimensions.schema.json",
+ "title": "dimensions",
+ "type": "object",
+ "properties": {
+  "dimensions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+     },
+     "libelle": {
+      "type": "string"
+     },
+     "classification": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "libelle",
+     "classification"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "dimensions"
+ ],
+ "additionalProperties": false
+}

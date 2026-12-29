@@ -1,0 +1,4 @@
+# Dimension = rôle d'une classification dans un tableau (ADR 0004) ; une classification peut avoir plusieurs rôles.
+dimensions:
+  - {id: SEXE, libelle: Sexe, classification: SEXE}
+  - {id: AGE, libelle: Âge, classification: AGE}
