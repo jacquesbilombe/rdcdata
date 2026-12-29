@@ -81,13 +81,29 @@ licences:
     redistribution: full
     usage_commercial: false
     note: Conditions OMS (rapport 11).
-  - id: ODC-By-1.0
-    nom: Open Data Commons Attribution License 1.0
-    url: https://opendatacommons.org/licenses/by/1-0/
-    classe: open
+  - id: LicenseRef-FMI-donnees-statistiques
+    nom: Conditions d'utilisation des données statistiques du FMI
+    url: https://www.imf.org/en/About/copyright-and-terms
+    classe: non_commercial
     redistribution: full
-    usage_commercial: true
-    note: Données ouvertes de l'ITIE-RDC (politique de données ouvertes de 2017), citation « ITIE-RDC » (rapport 13).
+    usage_commercial: false
+    attribution: "Source : International Monetary Fund, {jeu de données}, {lien}"
+    note: >-
+      « Special Terms for Statistical Data » : téléchargement, extraction, œuvres dérivées et diffusion permis avec
+      l'attribution ci-dessus ; usage commercial sur demande (copyright@imf.org) ; les modifications substantielles
+      sont signalées. Les conditions générales interdisent le téléchargement en masse automatisé sans
+      autorisation : une requête mensuelle par série, avec cache (ADR 0027).
+  - id: LicenseRef-BCC-mentions-legales
+    nom: Mentions légales de la Banque centrale du Congo
+    url: https://www.bcc.cd/mentions-legales
+    classe: non_commercial
+    redistribution: link_only
+    usage_commercial: false
+    attribution: "Source : Banque Centrale du Congo, {date de publication}, https://www.bcc.cd"
+    note: >-
+      Reproduction autorisée « à des fins d'information, d'étude ou de recherche » avec la source et la date ;
+      usage commercial, collecte automatisée, archivage systématique et rediffusion automatisée interdits. Export
+      manuel seulement, chiffres affichés et cités, sans téléchargement en masse ni accès API aux séries (ADR 0027).
   - id: LicenseRef-ACLED-EULA-2025
     nom: Conditions d'utilisation ACLED (2025)
     url: https://acleddata.com/terms-of-use/

@@ -56,3 +56,121 @@ sources:
       lu). Chaque valeur publiée renvoie au rapport d'origine (numéro, date, lien). Petits effectifs par zone de
       santé masqués (ADR 0023, point 6). Collecte : une requête par jour, nouveaux PDF seulement, cache local
       (rapport 13). Les noms des responsables cités dans les rapports ne sont pas repris.
+  - id: itie-rdc.revenus-extractifs
+    producteur: itie-rdc
+    titre: Revenus des industries extractives par secteur, flux et exercice
+    citation: "ITIE-RDC, Données ouvertes — Revenus extractifs, https://www.itierdc.net/open-data/."
+    attribution: "ITIE-RDC (ODC-By 1.0), https://www.itierdc.net/open-data/"
+    url: https://www.itierdc.net/open-data/
+    type: administratif
+    licence: ODC-By-1.0
+    nature: administratif
+    statut: prevu
+    avertissements: >-
+      National seulement, 2020-2023, en USD, 2 secteurs et 107 flux (310 lignes). Export CSV
+      (`/exports/exports-revenus-extractifs/?format=csv`, séparateur « ; », UTF-8 avec BOM) et API publique
+      (`/api/v1/revenus/evolution?de=&a=`, OpenAPI `/api/v1/openapi.yaml`). Licence ODC-By selon la politique de
+      données ouvertes du Comité exécutif (2017), citation « ITIE-RDC » obligatoire ; le pied de page dit encore
+      « Tous droits réservés », la politique prévaut (rapport 13).
+  - id: itie-rdc.statistiques-minieres
+    producteur: itie-rdc
+    titre: Statistiques de production minière par substance et par année
+    citation: "ITIE-RDC, Données ouvertes — Statistiques minières, https://www.itierdc.net/open-data/."
+    attribution: "ITIE-RDC (ODC-By 1.0), https://www.itierdc.net/open-data/"
+    url: https://www.itierdc.net/open-data/
+    type: administratif
+    licence: ODC-By-1.0
+    nature: administratif
+    statut: prevu
+    avertissements: >-
+      National seulement, 2019-2023, 4 substances (20 observations) : quantité, unité et valeur (« valeur des
+      exportations »). Export CSV (`/exports/exports-stats-minieres/?format=csv`) et API (`/api/v1/mines/production?annee=`).
+      À croiser avec les statistiques trimestrielles du ministère des Mines (PDF, rapport 13).
+  - id: itie-rdc.titres-miniers
+    producteur: cami
+    diffuseur: itie-rdc
+    titre: Registre des titres miniers (cadastre minier)
+    citation: "Cadastre minier (CAMI), registre des titres miniers, publié par l'ITIE-RDC, https://www.itierdc.net/open-data/."
+    attribution: "CAMI, via ITIE-RDC (ODC-By 1.0), https://www.itierdc.net/open-data/"
+    url: https://www.itierdc.net/open-data/
+    type: administratif
+    licence: ODC-By-1.0
+    nature: administratif
+    statut: prevu
+    avertissements: >-
+      3 358 titres, 959 titulaires ; export CSV seulement (`/exports/exports-titres-miniers/?format=csv`), absent de
+      l'API. La colonne `localisation` n'est pas normalisée (« Province; Territoire; carré » ou « carré, Province »,
+      « Tanganyka » pour Tanganyika) : la province est rapprochée du registre territorial avant tout agrégat.
+      rdcdata ne publie que des agrégats (titres par province, nature et statut) : environ 115 titulaires n'ont pas
+      de forme sociale et peuvent être des personnes physiques (charte éthique, ADR 0016). Le détail par titulaire
+      reste consultable chez la source.
+  - id: bcc.statistiques
+    producteur: bcc
+    titre: Statistiques de la Banque centrale du Congo (cours de change, taux, monnaie, réserves, prix)
+    citation: "Banque Centrale du Congo, Statistiques, https://www.bcc.cd/statistiques."
+    attribution: "Banque Centrale du Congo, https://www.bcc.cd/statistiques"
+    url: https://www.bcc.cd/statistiques
+    licence: LicenseRef-BCC-mentions-legales
+    type: administratif
+    nature: officiel
+    statut: prevu
+    avertissements: >-
+      Export CSV ou XLSX fait à la main par le porteur depuis les tableaux de bord (cours de change quotidiens de 21
+      devises depuis janvier 2017, taux d'intérêt, situation monétaire, réserves, IPC, Bons BCC), déposé dans
+      `data/cache/bcc/` ; l'ETL lit ces fichiers locaux et n'interroge jamais le site. Seules les séries utilisées
+      sont exportées (pas d'archivage systématique). La BCC précise que seules ses publications officielles « font
+      foi ».
+  - id: fmi.er
+    producteur: fmi
+    titre: FMI — Taux de change (ER)
+    citation: "International Monetary Fund, Exchange Rates (ER), https://data.imf.org."
+    attribution: "Source : International Monetary Fund, Exchange Rates (ER), https://data.imf.org"
+    url: https://data.imf.org
+    licence: LicenseRef-FMI-donnees-statistiques
+    type: compilation
+    nature: officiel
+    statut: prevu
+    avertissements: >-
+      API SDMX 3.0 sans clé (`https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/ER/+/COD.XDC_USD.PA_RT.M`
+      et `EOP_RT`) ; mensuel, CDF par USD, moyenne et fin de période ; dernière période vue : 2026-M01. Chiffres
+      transmis par la BCC.
+  - id: fmi.mfs
+    producteur: fmi
+    titre: FMI — Statistiques monétaires et financières (MFS) et liquidité internationale (IL)
+    citation: "International Monetary Fund, Monetary and Financial Statistics (MFS) ; International Liquidity (IL), https://data.imf.org."
+    attribution: "Source : International Monetary Fund, MFS et IL, https://data.imf.org"
+    url: https://data.imf.org
+    licence: LicenseRef-FMI-donnees-statistiques
+    type: compilation
+    nature: officiel
+    statut: prevu
+    avertissements: >-
+      Taux directeur (MFS_IR, jusqu'à 2026-M06), masse monétaire M2 (MFS_MA, 2026-M03), base monétaire (MFS_CBS,
+      2024-M09), réserves (IL, 2024-M08 ; aucune série IRFCL pour la RDC). Libellés des codes `MFS166_RT_PT_A_PT` et
+      `BM_MAI` à vérifier dans les listes de codes avant publication.
+  - id: fmi.bop
+    producteur: fmi
+    titre: FMI — Balance des paiements (BOP)
+    citation: "International Monetary Fund, Balance of Payments (BOP), https://data.imf.org."
+    attribution: "Source : International Monetary Fund, Balance of Payments (BOP), https://data.imf.org"
+    url: https://data.imf.org
+    licence: LicenseRef-FMI-donnees-statistiques
+    type: compilation
+    nature: officiel
+    statut: prevu
+    avertissements: Trimestriel et annuel, en USD ; dernière période vue 2026-T1.
+
+  - id: ins.portail-statistique
+    producteur: ins-rdc
+    titre: Portail statistique de l'INS (indicateurs clés)
+    citation: "Institut national de la statistique (INS), Portail statistique, https://ins.gouv.cd/statistiques."
+    attribution: "INS (RDC), https://ins.gouv.cd/statistiques"
+    url: https://ins.gouv.cd/statistiques
+    licence: LicenseRef-INS-RDC-non-specifiee
+    type: compilation
+    nature: officiel
+    statut: prevu
+    avertissements: >-
+      Export CSV ou Excel fait à la main : incidence de la pauvreté par province (ECVM 2024, ADR 0025), IPC
+      hebdomadaire et mensuel, comptes nationaux, dette, IDE, mines. Fichier source Indicateurs_cles.xlsx ; période
+      de référence à confirmer contre les rapports. La moyenne nationale affichée n'est pas pondérée : non reprise.

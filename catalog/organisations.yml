@@ -6,6 +6,26 @@ organisations:
     sigle: INS
     type: ins
     url: https://ins.gouv.cd
+  - id: bcc
+    nom: Banque centrale du Congo
+    sigle: BCC
+    type: banque-centrale
+    url: https://www.bcc.cd
+  - id: fmi
+    nom: Fonds monétaire international
+    sigle: FMI
+    type: multilaterale
+    url: https://data.imf.org
+  - id: itie-rdc
+    nom: Initiative pour la transparence dans les industries extractives — Comité exécutif RDC
+    sigle: ITIE-RDC
+    type: autre
+    url: https://www.itierdc.net
+  - id: cami
+    nom: Cadastre minier (RDC)
+    sigle: CAMI
+    type: ministere
+    url: https://www.cami.cd
   - id: insp
     nom: Institut national de santé publique (RDC)
     sigle: INSP

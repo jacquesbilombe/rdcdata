@@ -139,6 +139,10 @@ def validate(cat: Catalog) -> list[str]:
         if not cond:
             errs.append(msg)
 
+    for fichier, cle in (("licences.yml", "licences"), ("organisations.yml", "organisations"), ("sources.yml", "sources")):
+        vus = [x["id"] for x in cat[fichier][cle]]
+        doublons = sorted({i for i in vus if vus.count(i) > 1})
+        need(not doublons, f"{fichier} : identifiant(s) en double {', '.join(doublons)}")
     for o in cat["organisations.yml"]["organisations"]:
         need(o["type"] in codes["organisation_kind"], f"organisation {o['id']} : type inconnu {o['type']}")
     for s in srcs.values():

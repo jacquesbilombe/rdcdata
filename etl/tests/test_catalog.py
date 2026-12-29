@@ -48,6 +48,7 @@ def test_identifiants_d_agregats_dans_leur_plage(cat):
         (lambda c: c["sources.yml"]["sources"][0].update(licence="MIT"), "licence inconnue"),
         (lambda c: c["couverture.yml"]["demandes"].update(test=["nulle.part"]), "thème inexistant"),
         (lambda c: c.aggregates[0].update(nature="modelise"), "exige un type d'incertitude"),
+        (lambda c: c["licences.yml"]["licences"].append(dict(c["licences.yml"]["licences"][0])), "en double"),
     ],
 )
 def test_erreurs_detectees(cat, mutation, message):

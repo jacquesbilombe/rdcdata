@@ -94,6 +94,39 @@ provinces présentes dans le classeur », donc probablement une moyenne non pond
 26 chiffres provinciaux sont repris ; le chiffre national vient du rapport ECVM. La période n'est pas indiquée
 (« dernière enquête ») : à confirmer contre le rapport ECVM 2024 avant publication.
 
+### 3.1 ITIE-RDC en détail (lu le 2026-12-29)
+
+Portail `https://www.itierdc.net/open-data/` : « Usage : données publiques », mise à jour du 29/12/2026, export
+CSV, Excel et JSON pour six jeux. Licence : ODC-By selon la politique de données ouvertes de 2017 (le pied de page
+« Tous droits réservés » est contredit par cette politique, qui prévaut).
+
+| Jeu | Contenu | Accès | Granularité |
+|---|---|---|---|
+| Revenus extractifs | 2020-2023, USD, 2 secteurs, 107 flux (310 lignes) | export CSV ; API `/revenus/evolution?de=&a=` | national |
+| Statistiques minières | 2019-2023, 4 substances, quantité et valeur des exportations (20 lignes) | export CSV ; API `/mines/production?annee=` | national |
+| Titres miniers (CAMI) | 3 358 titres, 959 titulaires, nature, statut, dates, carrés, localisation | export CSV seulement | province, territoire, carré |
+| Contrats miniers, d'hydrocarbures, forestiers | 280, 12 et 54 contrats, liens vers les documents | export CSV | contrat, province |
+
+API publique `https://www.itierdc.net/api/v1` (OpenAPI 3.0.3, `/api/v1/openapi.yaml`, sans clé) : quatre routes
+seulement (`/chiffres-cles?exercice=`, `/revenus/evolution`, `/mines/production`, `health`). Les titres et les
+contrats ne passent que par les exports.
+
+Points d'attention :
+- la colonne `localisation` des titres n'est pas normalisée (« Haut-Katanga; Kipushi; … » ou « S3/28, Sud-Kivu »,
+  orthographe « Tanganyka ») : rapprochement avec le registre territorial avant agrégation ;
+- environ 115 titulaires n'ont pas de forme sociale et peuvent être des personnes physiques : rdcdata ne publie que
+  des agrégats (titres par province, nature, statut), jamais la liste des titulaires (ADR 0016) ;
+- fiches au catalogue : `itie-rdc.revenus-extractifs`, `itie-rdc.statistiques-minieres`, `itie-rdc.titres-miniers`
+  (licence `ODC-By-1.0`, statut `prevu`).
+
+### 3.2 BCC : ce qu'elle publie et comment s'en servir (lu le 2026-12-29)
+
+`https://www.bcc.cd/statistiques` : tableaux de bord par secteur (extérieur, monétaire, réel) avec export CSV et
+XLSX selon la fréquence et la période choisies ; cours de change quotidiens de 21 devises depuis janvier 2017. Les
+mentions légales interdisent toute collecte par script : l'approche retenue (FMI et Banque mondiale en
+automatique, export manuel de la BCC pour ce qu'elle seule publie, IPC par l'INS) est décrite dans l'ADR 0027,
+avec le tableau de couverture du FMI pour la RDC.
+
 ## 4. Voies internationales, plus sûres juridiquement
 
 Chiffres officiels congolais republiés sous licence ouverte : OMS GHO (CC BY 4.0), WDI de la Banque mondiale
