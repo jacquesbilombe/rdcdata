@@ -11,11 +11,12 @@ Contrôle bloquant : pour chaque colonne, provinces + services centraux = TOTAL 
 from __future__ import annotations
 
 import re
-import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import pdfplumber
+
+from ..noms import normaliser
 
 # En-têtes reconnus : premier mot (minuscules, sans accents) → colonne canonique.
 ENTETES = {
@@ -48,11 +49,6 @@ class Etat:
     @property
     def periode(self) -> str:
         return f"{self.exercice}-{self.mois:02d}"
-
-
-def normaliser(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    return re.sub(r"[^A-Z0-9]+", " ", s.upper()).strip()
 
 
 def _cle(texte: str) -> str | None:

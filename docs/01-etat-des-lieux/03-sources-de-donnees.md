@@ -387,6 +387,13 @@ Principes :
    Deux identifiants testés ne sont **pas reconnus** et ont été écartés : `ML_ITNU_C_ITN` et `AN_ANEM_C_ANY`. Les bons codes pour l'usage des moustiquaires et l'anémie sont à rechercher via `/indicators`.
 5. La disponibilité **provinciale effective** de chaque indicateur pour CD2023DHS reste à confirmer par une requête `breakdown=subnational` lors de l'implémentation de l'ETL **[D]**.
 
+   **Confirmée le 2026-12-30** par une requête `breakdown=subnational` et une `breakdown=national`, sans clé
+   (1 000 lignes par page suffisent : 703 et 25 lignes), mises en cache : les 20 identifiants DHS du tableau
+   ont une valeur pour les 26 provinces, sauf `MA_AAFM_W_M2B` à Kinshasa. La réponse provinciale contient aussi
+   les 6 anciennes provinces non découpées (sans `LevelRank`) ; libellés à corriger : Bas-Congo, Haut-Lomani,
+   Lomani, Tanganyka. Mortalité des enfants : dix ans avant l'enquête par province, cinq ans préférés au
+   national. Chargés dans les agrégats 1003, 3002, 4001 et 6002 (adaptateur `dhs.api`).
+
 **Population et société (10)**
 
 | # | Indicateur | Meilleure source provinciale | ID / méthode | Licence | Contrôle |

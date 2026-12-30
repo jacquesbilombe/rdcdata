@@ -18,7 +18,8 @@ from .cache import Cached
 from .catalog import Catalog
 from .series import DIR as SERIES_DIR
 from .series import Registry, series_key
-from .sources import bcc, budget, fmi, hdx, worldbank
+from .noms import normaliser
+from .sources import bcc, budget, dhs, fmi, hdx, worldbank
 from .territory import Territory
 
 NULLS = {None, "", "<Null>", "NULL", "..", "-"}
@@ -61,6 +62,7 @@ class Builder:
         self.new_series, self.save_registry = new_series, save_registry
         self.var_ids = {v["code"]: v["id"] for v in cat["variables.yml"]["variables"]}
         self._wdi = None
+        self._dhs: dict[str, dict] = {}
         self._messages: dict[int, list[str]] = {}
 
     # -- adaptateurs ------------------------------------------------------------------
@@ -176,8 +178,44 @@ class Builder:
                 raise QualityError(f"Agrégat {a['id']} : {e.periode}, {len(vues)} provinces au lieu de 26")
         return out, files
 
+    def _dhs_data(self, enquete: str) -> dict:
+        """Une requête nationale et une provinciale par enquête, avec tous les indicateurs du catalogue (triés, pour
+        que l'URL, donc le cache, ne dépende pas de l'ordre des agrégats)."""
+        if enquete not in self._dhs:
+            ids = sorted({i for a in self.cat.aggregates if a["extraction"]["adaptateur"] == "dhs.api"
+                          and a["extraction"]["enquete"] == enquete for i in a["extraction"]["indicateurs"]})
+            try:
+                c_nat, nat = dhs.donnees(enquete, ids, "national", self.refresh)
+                c_sub, sub = dhs.donnees(enquete, ids, "subnational", self.refresh)
+                provinces = {normaliser(u["name"]): u["id"] for u in self.t.units if u["kind"] == "province"}
+                rows = dhs.selection(nat, sub, provinces)
+            except dhs.DhsError as err:
+                raise QualityError(f"DHS {enquete} : {err}") from None
+            annees = {str(r["SurveyYear"]) for r in nat + sub}
+            if len(annees) != 1:
+                raise QualityError(f"DHS {enquete} : plusieurs années d'enquête {sorted(annees)}")
+            self._dhs[enquete] = {"rows": rows, "national": c_nat, "provincial": c_sub, "annee": annees.pop()}
+        return self._dhs[enquete]
+
+    def _rows_dhs(self, a: dict) -> tuple[list[tuple], list[tuple[str, Cached]]]:
+        ex, src = a["extraction"], a["sources"][0]["id"]
+        d = self._dhs_data(ex["enquete"])
+        out, manquants = [], []
+        for ind, var in ex["indicateurs"].items():
+            lignes = [(u, v) for i, u, v in d["rows"] if i == ind]
+            provinces = {u for u, _ in lignes if u != "cd"}
+            if "cd" not in {u for u, _ in lignes} or len(provinces) < 25:
+                raise QualityError(f"Agrégat {a['id']} : {ind}, {len(provinces)} provinces (25 au moins attendues)")
+            if len(provinces) < 26:
+                manquants.append(f"{ind} : {26 - len(provinces)} province(s) sans valeur dans l'API")
+            out += [(var, {}, u, d["annee"], v, d["national"] if u == "cd" else d["provincial"]) for u, v in lignes]
+        if manquants:
+            self._messages.setdefault(a["id"], []).extend(manquants)
+        return out, [(src, d["national"]), (src, d["provincial"])]
+
     ADAPTERS = {"hdx.cod_ps": _rows_hdx_cod_ps, "banque_mondiale.wdi": _rows_wdi, "fmi.sdmx": _rows_fmi,
-                "bcc.export_manuel": _rows_bcc, "budget.esb_transferts": _rows_budget_esb}
+                "bcc.export_manuel": _rows_bcc, "budget.esb_transferts": _rows_budget_esb,
+                "dhs.api": _rows_dhs}
 
     # -- construction -----------------------------------------------------------------
     def build(self, a: dict) -> Built:

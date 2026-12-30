@@ -1,0 +1,44 @@
+id: 3002
+code: sante-mere-enfant-eds
+titre: "Mortalité des enfants, vaccination, nutrition et santé reproductive par province (EDS-RDC 2023-2024)"
+operation: eds-rdc-2023
+base: sante
+theme_principal: sante.etat-sante.mortalite-infanto-juvenile
+themes_secondaires: [sante.sante-enfant-nutrition.vaccination, sante.sante-enfant-nutrition.malnutrition, sante.sante-reproductive.soins-prenatals-accouchement, sante.sante-reproductive.planification-familiale, sante.maladies-transmissibles.paludisme]
+periodicite: irregulier
+nature: officiel
+statut: brouillon
+traitement: {niveau: mineur, description: "Valeurs reprises telles que publiées par l'API ; libellés de régions rattachés aux provinces du registre."}
+statut_obs_defaut: A
+sources:
+  - {id: dhs.eds-rdc-2023, role: principale}
+variables: [taux_mortalite_neonatale, taux_mortalite_infantile, taux_mortalite_moins_5_ans, enfants_completement_vaccines, retard_croissance_moins_5_ans, emaciation_moins_5_ans, accouchements_assistes_personnel_qualifie, femmes_4_consultations_prenatales, contraception_moderne_femmes_union, menages_au_moins_une_mii]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}, {niveau: ADM1, decoupage: adm-2015}]
+notes:
+  - type: methodologie
+    texte: >-
+      Indicateurs de l'EDS-RDC 2023-2024 (INS, École de santé publique de Kinshasa, ICF) lus dans l'API du programme
+      DHS : valeurs préférées du DHS pour les 26 provinces, et valeur nationale de même période de référence.
+      Terrain d'octobre 2023 à janvier 2024 ; période notée 2023. Intervalles de confiance non fournis par l'API pour
+      ces indicateurs ; effectifs non pondérés de 50 ou plus pour toutes les valeurs provinciales qui en donnent un.
+  - type: methodologie
+    texte: >-
+      Mortalité des enfants : taux sur les dix ans précédant l'enquête, en province comme au national. Le DHS
+      préfère au national la période de cinq ans (néonatale 24, infantile 56, infanto-juvénile 93 pour mille), non
+      comparable aux provinces. Les taux de la Banque mondiale (agrégat 3001) sont des estimations annuelles
+      modélisées : ils diffèrent de ceux de l'enquête.
+extraction:
+  adaptateur: dhs.api
+  enquete: CD2023DHS
+  indicateurs:
+    CM_ECMR_C_NNR: taux_mortalite_neonatale
+    CM_ECMR_C_IMR: taux_mortalite_infantile
+    CM_ECMR_C_U5M: taux_mortalite_moins_5_ans
+    CH_VACC_C_BAS: enfants_completement_vaccines
+    CN_NUTS_C_HA2: retard_croissance_moins_5_ans
+    CN_NUTS_C_WH2: emaciation_moins_5_ans
+    RH_DELA_C_SKP: accouchements_assistes_personnel_qualifie
+    RH_ANCN_W_N4P: femmes_4_consultations_prenatales
+    FP_CUSM_W_MOD: contraception_moderne_femmes_union
+    ML_NETP_H_ITN: menages_au_moins_une_mii

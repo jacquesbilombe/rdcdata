@@ -109,8 +109,9 @@ longues.
 
 **Démarches** :
 
-- comptes et clés gratuits, créés par le porteur : clé API DHS et compte ERA5/CDS pour E2, jeton UCDP pour E3
-  (03 §2.11-2.12) ;
+- comptes et clés gratuits, créés par le porteur : compte ERA5/CDS pour E2, jeton UCDP pour E3 (03 §2.11-2.12).
+  La clé API DHS n'est pas nécessaire : sans clé, l'API rend 1 000 lignes par page, assez pour les 20 indicateurs
+  du MVP (2026-12-30) ; elle se demande par courriel à api@dhsprogram.com si un jour il en faut plus ;
 - glossaire statistique (environ 300 termes en 4 langues), traduit par IA et validé par le porteur (10 R13 ;
   ADR 0023, point 8) ;
 - un historien pour relire l'axe des périodes (bornes de l'EIC, dates 1996-2006 marquées « ? ») (05 Q1-Q2, Q10),
@@ -123,7 +124,7 @@ longues.
 - [x] chaque décision ci-dessus est écrite (ADR 0023, 2026-12-29) ;
 - [x] la liste des indicateurs du MVP est écrite (ADR 0023, annexe) ; la collection `profils-provinciaux` se
       construit en E2 avec les agrégats ;
-- [ ] clés DHS et UCDP et compte ERA5/CDS créés par le porteur.
+- [ ] jeton UCDP et compte ERA5/CDS créés par le porteur (clé DHS inutile, voir ci-dessus).
 
 **Hors périmètre** : tout code de production ; toute ressource Cloudflare distante.
 
@@ -131,8 +132,7 @@ longues.
 
 **Objectif** : charger les 31 indicateurs provinciaux (ADR 0023, annexe ; ADR 0025) et leurs compagnons nationaux, contrôlés et sourcés, en local.
 
-**Entrées** : liste des indicateurs et classe de licence DHS (E1) ; clé DHS ; décision non commerciale (pour les
-sources NC).
+**Entrées** : liste des indicateurs et classe de licence DHS (E1) ; décision non commerciale (pour les sources NC).
 
 **Livrables** :
 

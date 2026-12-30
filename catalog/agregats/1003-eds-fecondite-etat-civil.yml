@@ -1,0 +1,35 @@
+id: 1003
+code: fecondite-nuptialite-etat-civil-eds
+titre: "Fécondité, nuptialité et actes de naissance par province (EDS-RDC 2023-2024)"
+operation: eds-rdc-2023
+base: population
+theme_principal: population.natalite-fecondite.fecondite
+themes_secondaires: [population.structure.etat-matrimonial, population.etat-civil.enregistrement-naissances]
+periodicite: irregulier
+nature: officiel
+statut: brouillon
+traitement: {niveau: mineur, description: "Valeurs reprises telles que publiées par l'API ; libellés de régions rattachés aux provinces du registre."}
+statut_obs_defaut: A
+sources:
+  - {id: dhs.eds-rdc-2023, role: principale}
+variables: [indice_synthetique_fecondite, age_median_premier_mariage_femmes, enfants_acte_naissance]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}, {niveau: ADM1, decoupage: adm-2015}]
+notes:
+  - type: methodologie
+    texte: >-
+      Indicateurs de l'EDS-RDC 2023-2024 (INS, École de santé publique de Kinshasa, ICF) lus dans l'API du programme
+      DHS : valeurs préférées du DHS pour les 26 provinces, et valeur nationale de même période de référence.
+      Terrain d'octobre 2023 à janvier 2024 ; période notée 2023. Intervalles de confiance non fournis par l'API pour
+      ces indicateurs ; effectifs non pondérés de 50 ou plus pour toutes les valeurs provinciales qui en donnent un.
+  - type: methodologie
+    texte: >-
+      Âge médian au premier mariage : pas de valeur pour Kinshasa dans l'API (dans les rapports DHS, la médiane
+      n'est pas donnée quand moins de la moitié des femmes du groupe d'âge sont en union au début du groupe).
+extraction:
+  adaptateur: dhs.api
+  enquete: CD2023DHS
+  indicateurs:
+    FE_FRTR_W_TFR: indice_synthetique_fecondite
+    MA_AAFM_W_M2B: age_median_premier_mariage_femmes
+    CP_BREG_C_CRT: enfants_acte_naissance

@@ -196,4 +196,21 @@ sources:
       crédits votés, prévisions, engagements, liquidations, ordonnancements, paiements. Situations provisoires.
       Situations de décembre publiées pour 2020 à 2024 (pas 2019) ; 2025 s'arrête à août ; 2026 à septembre.
       Extraites par l'agrégat 13003 avec contrôle des totaux (rapport 13 §3.3).
-
+  - id: dhs.eds-rdc-2023
+    producteur: ins-rdc
+    diffuseur: dhs-program
+    titre: EDS-RDC 2023-2024, indicateurs de l'API du programme DHS
+    citation: "The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. Originally funded by the United States Agency for International Development (USAID). Available from api.dhsprogram.com. Enquête : INS et École de santé publique de Kinshasa, EDS-RDC 2023-2024."
+    attribution: "INS, EDS-RDC 2023-2024 ; The DHS Program Indicator Data API (ICF), api.dhsprogram.com"
+    url: https://api.dhsprogram.com/rest/dhs/data?surveyIds=CD2023DHS
+    type: enquete
+    licence: LicenseRef-DHS-API
+    nature: officiel
+    statut: prevu
+    avertissements: >-
+      Indicateurs agrégés seulement, jamais de microdonnées. Terrain d'octobre 2023 à janvier 2024 (période notée
+      2023, année d'enquête du DHS). La réponse provinciale contient aussi les 6 anciennes provinces non découpées
+      (Bandundu, Équateur, Orientale, Katanga, Kasaï-Oriental, Kasaï-Occidental), sans rang de niveau : elles sont
+      écartées. Libellés de la source corrigés : Bas-Congo, Haut-Lomani, Lomani, Tanganyka. Les taux de mortalité
+      provinciaux portent sur les dix ans avant l'enquête ; au niveau national, le DHS préfère la période de cinq
+      ans (24, 56 et 93 pour mille) : rdcdata publie au national la période de dix ans, comparable aux provinces.

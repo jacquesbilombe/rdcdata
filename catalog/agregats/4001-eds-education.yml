@@ -1,0 +1,31 @@
+id: 4001
+code: alphabetisation-frequentation-eds
+titre: "Alphabétisation et fréquentation du primaire par province (EDS-RDC 2023-2024)"
+operation: eds-rdc-2023
+base: education
+theme_principal: education.alphabetisation-competences.alphabetisation
+themes_secondaires: [education.acces-participation.primaire]
+periodicite: irregulier
+nature: officiel
+statut: brouillon
+traitement: {niveau: mineur, description: "Valeurs reprises telles que publiées par l'API ; libellés de régions rattachés aux provinces du registre."}
+statut_obs_defaut: A
+sources:
+  - {id: dhs.eds-rdc-2023, role: principale}
+variables: [alphabetisation_femmes, alphabetisation_hommes, taux_net_frequentation_primaire]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}, {niveau: ADM1, decoupage: adm-2015}]
+notes:
+  - type: methodologie
+    texte: >-
+      Indicateurs de l'EDS-RDC 2023-2024 (INS, École de santé publique de Kinshasa, ICF) lus dans l'API du programme
+      DHS : valeurs préférées du DHS pour les 26 provinces, et valeur nationale de même période de référence.
+      Terrain d'octobre 2023 à janvier 2024 ; période notée 2023. Intervalles de confiance non fournis par l'API pour
+      ces indicateurs ; effectifs non pondérés de 50 ou plus pour toutes les valeurs provinciales qui en donnent un.
+extraction:
+  adaptateur: dhs.api
+  enquete: CD2023DHS
+  indicateurs:
+    ED_LITR_W_LIT: alphabetisation_femmes
+    ED_LITR_M_LIT: alphabetisation_hommes
+    ED_NARP_B_BTH: taux_net_frequentation_primaire

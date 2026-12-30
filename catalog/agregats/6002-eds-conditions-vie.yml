@@ -1,0 +1,32 @@
+id: 6002
+code: conditions-vie-menages-eds
+titre: "Richesse, électricité, eau et assainissement des ménages par province (EDS-RDC 2023-2024)"
+operation: eds-rdc-2023
+base: social
+theme_principal: conditions-vie.pauvrete.pauvrete-multidimensionnelle
+themes_secondaires: [energie.acces-energie.acces-electricite, habitat.eau-potable, habitat.assainissement-hygiene.assainissement]
+periodicite: irregulier
+nature: officiel
+statut: brouillon
+traitement: {niveau: mineur, description: "Valeurs reprises telles que publiées par l'API ; libellés de régions rattachés aux provinces du registre."}
+statut_obs_defaut: A
+sources:
+  - {id: dhs.eds-rdc-2023, role: principale}
+variables: [population_quintile_richesse_plus_bas, menages_electricite, menages_eau_amelioree, menages_assainissement_ameliore]
+dimensions: []
+niveaux: [{niveau: ADM0, decoupage: adm-2015}, {niveau: ADM1, decoupage: adm-2015}]
+notes:
+  - type: methodologie
+    texte: >-
+      Indicateurs de l'EDS-RDC 2023-2024 (INS, École de santé publique de Kinshasa, ICF) lus dans l'API du programme
+      DHS : valeurs préférées du DHS pour les 26 provinces, et valeur nationale de même période de référence.
+      Terrain d'octobre 2023 à janvier 2024 ; période notée 2023. Intervalles de confiance non fournis par l'API pour
+      ces indicateurs ; effectifs non pondérés de 50 ou plus pour toutes les valeurs provinciales qui en donnent un.
+extraction:
+  adaptateur: dhs.api
+  enquete: CD2023DHS
+  indicateurs:
+    HC_WIXQ_P_LOW: population_quintile_richesse_plus_bas
+    HC_ELEC_H_ELC: menages_electricite
+    WS_SRCE_H_IMP: menages_eau_amelioree
+    WS_TLET_H_IMP: menages_assainissement_ameliore
